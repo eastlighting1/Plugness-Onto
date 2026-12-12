@@ -1,50 +1,59 @@
-# Plugness Onto
+<h1 align="center">Plugness Onto</h1>
 
-[![Release](https://img.shields.io/github/v/release/eastlighting1/plugness)](https://github.com/eastlighting1/plugness/releases)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE.md)
-[![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://github.com/eastlighting1/plugness/blob/main/Cargo.toml)
+<p align="center">
+  <strong>Offline RDF/Turtle Ontology Frontend, Bounded Inference, SHACL Validation, and SPARQL Audit Queries for Plugness.</strong>
+</p>
 
-RDF/Turtle ontology frontend, normative vocabulary, bounded inference, SHACL validation, and audit queries for [Plugness](https://github.com/eastlighting1/plugness).
+<p align="center">
+  <a href="https://github.com/eastlighting1/plugness/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/plugness" alt="Release"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="rust-engine">
+  <img src="https://img.shields.io/badge/protocol-FEP_JSON--RPC-0F766E" alt="FEP JSON-RPC">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
 
-`plugness-onto` builds the `plugness-frontend-onto` FEP executable and the `plugness-onto` CLI. It parses project-local Turtle files into a bounded RDF graph, resolves embedded profiles and local import catalogs without network I/O, runs fixed-profile forward-chaining inference and SHACL structural checks, grounds class-level rules into concrete policies, and compiles to/from Plugness's shared canonical Intermediate Representation (IR).
+<p align="center">
+  <a href="#why-plugness-onto">Why Plugness Onto</a> |
+  <a href="#quickstart">Quickstart</a> |
+  <a href="#cli-and-audit-queries">CLI &amp; Queries</a> |
+  <a href="#architecture">Architecture</a>
+</p>
 
-## Highlights
+`Plugness Onto` is the RDF/Turtle ontology frontend (`plugness-frontend-onto`) and inspection CLI (`plugness-onto`) for [Plugness](https://github.com/eastlighting1/plugness). Rather than wrapping YAML in RDF syntax, **Plugness Onto parses project-local Turtle into a bounded RDF graph, runs deterministic fixed-profile inference and SHACL checks, grounds class-level policies into concrete per-tool IR rules, and supports bounded SPARQL security auditing — all offline**.
 
-- **Offline RDF/Turtle Graph Compilation** — Reads `plugness.onto.ttl` and `.plugness/onto/*.ttl` locally. `owl:imports` resolves only bundled modules or project-local catalogs; compilation never fetches remote URLs.
-- **Normative Vocabulary & SHACL Shapes** — Ships five versioned vocabulary modules (`plg-core`, `plg-capability`, `plg-policy`, `plg-enforcement`, `plg-ops`) and three SHACL shape sets (`core`, `policy`, `ops`).
-- **Bounded Inference & Class-Level Policy Grounding** — Deterministic forward chaining over a fixed rule profile (`plugness-rules.json`) infers tool classifications and grounds class-level rules into concrete per-tool IR policies.
-- **Built-in SPARQL Audit Queries** — Evaluates read-only, bounded SPARQL queries over the compiled configuration graph to detect risky combinations (such as unguarded shell tools, secret-plus-network access, or write-plus-web exposure).
-- **Bidirectional IR Conversion** — Compiles to the same canonical IR as `plugness-iac` and supports deterministic export from IR back into Turtle (`plugness convert`), with the Plugness core owning all file writes.
+## Quickstart
 
-## Repositories
+### Install
 
-`plugness-onto` is part of the three-repository Plugness workspace:
+Prebuilt `plugness-frontend-onto` and `plugness-onto` binaries are bundled with the core CLI in the [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness/releases) Windows x64 archive, PyPI wheel, and npm package (hash-pinned via `frontends.lock`):
 
-| Repository | Role | Primary Artifacts |
-| --- | --- | --- |
-| [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness) | Core runtime, CLI, IR, Python & Node bindings, docs, release packaging | `plugness`, PyPI `plugness`, npm `plugness`, Windows x64 bundle |
-| [`eastlighting1/plugness-iac`](https://github.com/eastlighting1/plugness-iac) | Strict YAML frontend, JSON schemas, reusable packs & presets | `plugness-frontend-yaml` |
-| [`eastlighting1/plugness-onto`](https://github.com/eastlighting1/plugness-onto) | RDF/Turtle ontology frontend, vocabulary, SHACL shapes & audit queries | `plugness-frontend-onto`, `plugness-onto` |
+```bash
+pip install plugness
+```
 
-## Usage
+or
 
-Prebuilt `plugness-frontend-onto` and `plugness-onto` binaries are distributed together with the core runtime in the [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness/releases) Windows x64 bundle, PyPI wheel, and npm package (hash-pinned via `frontends.lock`).
+```bash
+npm install -g plugness
+```
 
-### Quick Start
+To build `plugness-frontend-onto` and `plugness-onto` from source, see [Building from Source](#building-from-source).
 
-```sh
+## 30-Second Quickstart
+
+```bash
+# Scaffold an ontology project from a built-in preset
 plugness init --frontend onto --preset code-worker
+
+# Pin pack hashes and validate through inference, SHACL, and IR projection
 plugness pack lock
 plugness validate
+
+# Run a built-in SPARQL audit query on the inferred graph
+plugness-onto query --name shell-without-guard --format table
 ```
 
-To convert a validated Ontology project to YAML via the shared IR:
-
-```sh
-plugness convert --to yaml --out converted-yaml
-```
-
-### Minimal Example
+Or author a minimal two-file Turtle project directly:
 
 `plugness.onto.ttl`
 
@@ -69,70 +78,189 @@ ex:worker a plg:Blueprint ;
     plg:instructions "Read the project and report findings." .
 ```
 
-## Vocabulary, Shapes & Audit Queries
+## Start Here
 
-- **Vocabulary modules** ([`spec/onto/vocabulary/`](spec/onto/vocabulary/)): `plg-core.ttl`, `plg-capability.ttl`, `plg-policy.ttl`, `plg-enforcement.ttl`, `plg-ops.ttl`
-- **SHACL shapes** ([`spec/onto/shapes/`](spec/onto/shapes/)): `core.shapes.ttl`, `policy.shapes.ttl`, `ops.shapes.ttl`
-- **Built-in audit queries** ([`plugness-onto/queries/`](plugness-onto/queries/)): `delegation-reach`, `domain-members`, `effects-by-role`, `reach-egress`, `reach-secret`, `required-levels`, `secret-and-network`, `secret-tools-by-role`, `shell-without-guard`, `tools-without-rule`, `unused-classes`, `write-with-web`
+- Ontology frontend user guide (English): [`plugness-onto/USER-GUIDE.md`](plugness-onto/USER-GUIDE.md)
+- Technical overview: [`plugness-onto/README.md`](plugness-onto/README.md)
+- YAML / Ontology parity notes: [`plugness-onto/docs/parity.md`](plugness-onto/docs/parity.md)
+- Ontology authoring guide (Korean): [`docs/user/ontology.md`](https://github.com/eastlighting1/plugness/blob/main/docs/user/ontology.md)
+- Inference & audit queries guide (Korean): [`docs/user/ontology-advanced.md`](https://github.com/eastlighting1/plugness/blob/main/docs/user/ontology-advanced.md)
+- Vocabulary & SHACL shapes: [`spec/onto/vocabulary/`](spec/onto/vocabulary/) · [`spec/onto/shapes/`](spec/onto/shapes/)
+
+## Why Plugness Onto
+
+Plugness Onto models agent environments as a typed, queryable RDF graph before projecting to Plugness's canonical IR:
+
+```mermaid
+flowchart LR
+    A["Turtle (.ttl)<br/>& local catalog"] --> B["onto-graph<br/>Bounded RDF parser"]
+    B --> C["onto-infer<br/>Fixed-profile rules"]
+    C --> D["onto-shacl<br/>Structural & shape checks"]
+    D --> E["onto-ground<br/>Class-to-tool Policy"]
+    E --> F["onto-project<br/>Canonical IR & export"]
+    F --> G["Plugness Core<br/>Runtime & Trail"]
+    D --> H["onto-query<br/>Bounded SPARQL audit"]
+```
+
+- **Strictly offline.** `owl:imports` resolves only bundled vocabulary modules, embedded profiles, or project-local catalog entries — HTTP IRIs identify resources and are never fetched over the network.
+- **Deterministic fixed-profile inference.** Forward chaining runs a fixed rule set (`plugness-rules.json`) with deterministic first derivations and conflict detection, rather than an unbounded OWL reasoner.
+- **Class-level policy grounding.** Policies written over tool classes (e.g. shell, write, secret-bearing tools) are grounded deterministically into concrete per-tool IR policies based on inferred classifications.
+- **Graph-native security auditing.** Run built-in or custom read-only SPARQL queries across the source or inferred graph to verify invariants before deployment.
+- **Lossless IR round-trip.** Converts cleanly to and from YAML (`plugness convert`) through the shared canonical IR without direct format-to-format shortcuts.
+
+## CLI and Audit Queries
+
+### `plugness-onto` (Standalone Read-Only Inspection CLI)
+
+```bash
+# List all built-in audit queries
+plugness-onto query --list
+
+# Run a named audit query as a table or JSON
+plugness-onto query --name secret-and-network --format table
+plugness-onto query --name write-with-web --json
+
+# Run a custom read-only SPARQL query over the inferred graph
+plugness-onto query --sparql "SELECT ?bp WHERE { ?bp a <https://plugness.dev/onto/core#Blueprint> }" --graph inferred
+
+# Trace provenance and derivations for a compiled resource
+plugness-onto explain Blueprint/worker --trace
+```
+
+### Conversion via `plugness`
+
+```bash
+# Convert an ontology project to YAML via canonical IR
+plugness convert --to yaml --out converted-yaml
+```
+
+### Vocabulary, Shapes & Built-in Queries
+
+| Asset | Location | Contents |
+| --- | --- | --- |
+| Vocabulary modules (5) | [`spec/onto/vocabulary/`](spec/onto/vocabulary/) | `plg-core.ttl`, `plg-capability.ttl`, `plg-policy.ttl`, `plg-enforcement.ttl`, `plg-ops.ttl` |
+| SHACL shapes (3) | [`spec/onto/shapes/`](spec/onto/shapes/) | `core.shapes.ttl`, `policy.shapes.ttl`, `ops.shapes.ttl` |
+| Inference rules | [`plugness-onto/rules/`](plugness-onto/rules/) | `plugness-rules.json` (fixed-profile forward chaining) |
+| Audit queries (12) | [`plugness-onto/queries/`](plugness-onto/queries/) | `delegation-reach`, `domain-members`, `effects-by-role`, `reach-egress`, `reach-secret`, `required-levels`, `secret-and-network`, `secret-tools-by-role`, `shell-without-guard`, `tools-without-rule`, `unused-classes`, `write-with-web` |
+
+## FEP Capabilities
+
+`plugness-frontend-onto` implements the read-only Frontend Extension Protocol (FEP) over JSON-RPC:
+
+| Method | Role |
+| --- | --- |
+| `handshake` / `detect` | Advertise capabilities and detect ontology projects (`plugness.onto.ttl`) |
+| `compile` | Load Turtle, infer, validate SHACL, ground class rules, and project canonical IR |
+| `export` | Project canonical IR into deterministic Turtle file plans |
+| `query` | Execute bounded read-only SPARQL over `source` or `inferred` graph |
+| `init` / `packs.*` / `fmt` / `migrate` / `schema` / `explain` | Preset scaffolding, pack plans, Turtle formatting, diagnostics, and derivation traces |
+
+## Architecture
+
+Plugness Onto contributes seven Rust crates plus normative vocabulary modules, SHACL shapes, inference rules, audit queries, and conformance scenarios to the shared Plugness workspace:
+
+```text
+crates/
+  onto-graph/             ← Bounded RDF graph model, canonicalization, desugaring, offline Turtle parser
+  onto-infer/             ← Fixed-profile, bounded forward-chaining inference with derivation tracking
+  onto-shacl/             ← Structural shape checks and bounded SHACL validation
+  onto-ground/            ← Deterministic class-level to concrete IR policy grounding
+  onto-project/           ← Pure graph-to-IR projection and deterministic IR-to-Turtle export
+  onto-query/             ← Read-only, bounded SPARQL evaluator (no network or filesystem access)
+  plugness-frontend-onto/ ← Offline loader, profile expansion, FEP server & `plugness-onto` CLI
+
+plugness-onto/
+  rules/                  ← Fixed inference rule profile (`plugness-rules.json`)
+  queries/                ← 12 built-in SPARQL audit queries (`.rq`)
+  invariants/             ← Built-in ontology invariants (`builtin.ttl`)
+  docs/                   ← YAML/Ontology parity notes
+  corpus/, fuzz/, tools/  ← Test corpora, fuzz harnesses, and verification scripts
+  vendor/sparesults/      ← Vendored query-results patch
+
+spec/onto/                ← Vocabulary modules, SHACL shapes, and resource JSON Schemas
+conformance/onto/         ← Field-level conformance vectors and end-to-end / round-trip scenarios
+```
+
+### Compilation Pipeline
+
+```text
+plugness.onto.ttl + .plugness/onto/*.ttl + bundled profiles
+    │
+    ▼
+loader::load ──► onto-graph (canonicalize & desugar)
+    │
+    ▼
+onto-infer (pre-pass) ──► onto-shacl (Pre) ──► onto-project::references::resolve
+    │
+    ▼
+onto-infer (full pass) ──► provenance::conflicts ──► onto-shacl (PostShapes)
+    │                                                       │
+    ▼                                                       ▼
+onto-ground (class rules -> concrete policies)         onto-query (SPARQL audit)
+    │
+    ▼
+onto-project (graph -> Canonical IR)
+```
+
+### Crate Dependency Graph
+
+```text
+plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-project ──► onto-graph
+                         ├──► onto-shacl ───┘         │               ▲
+                         ├──► onto-infer ─────────────┼───────────────┘
+                         ├──► onto-query ─────────────┘
+                         └──► (shared workspace: plugness-ir, plugness-types, iac-*)
+```
+
+## Repositories
+
+| Repository | Role | Primary Artifacts |
+| --- | --- | --- |
+| [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness) | Core runtime, CLI, IR, Python & Node bindings, docs, release packaging | `plugness`, PyPI `plugness`, npm `plugness`, Windows x64 bundle |
+| [`eastlighting1/plugness-iac`](https://github.com/eastlighting1/plugness-iac) | Strict YAML declarative frontend, JSON schemas, packs & presets | `plugness-frontend-yaml` |
+| [`eastlighting1/plugness-onto`](https://github.com/eastlighting1/plugness-onto) | RDF/Turtle ontology frontend, vocabulary, SHACL shapes & audit queries | `plugness-frontend-onto`, `plugness-onto` |
 
 ## Building from Source
 
-The Rust crates in this repository share a workspace `Cargo.toml` and `Cargo.lock` with [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness) and [`eastlighting1/plugness-iac`](https://github.com/eastlighting1/plugness-iac). Assemble the shared workspace in a **fresh disposable checkout** before building.
+The crates in this repository share a single workspace `Cargo.toml` and `Cargo.lock` with `plugness` and `plugness-iac`. Assemble the shared workspace in a **fresh disposable checkout** before building.
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
-```sh
+```bash
 git clone https://github.com/eastlighting1/plugness-onto.git plugness-onto-build
 cd plugness-onto-build
 python assemble.py
+
+# Build the FEP server and standalone inspection CLI
 cargo build --release --locked -p plugness-frontend-onto --bin plugness-frontend-onto --bin plugness-onto
-```
 
-To run the Ontology frontend crate tests in the assembled workspace:
-
-```sh
+# Run all Ontology frontend crate tests
 cargo test --locked \
   -p onto-graph -p onto-infer -p onto-shacl \
   -p onto-ground -p onto-project -p onto-query -p plugness-frontend-onto
 ```
 
-## Architecture & Repository Structure
+## Non-goals
 
-| Path | Description |
-| --- | --- |
-| [`crates/`](crates/) | Seven Rust crates implementing the RDF/Turtle ontology frontend pipeline |
-| [`plugness-onto/`](plugness-onto/) | Inference rules (`rules/`), audit queries (`queries/`), invariants (`invariants/`), parity docs, corpus, fuzzing & tools |
-| [`spec/onto/`](spec/onto/) | Versioned ontology vocabulary (`vocabulary/`), SHACL shapes (`shapes/`), and resource schemas |
-| [`conformance/onto/`](conformance/onto/) | Conformance field vectors and end-to-end ontology/round-trip scenarios |
+- **No arbitrary OWL-DL reasoner.** Inference is deliberately restricted to a bounded, fixed rule profile so compilation stays deterministic and auditable.
+- **No remote ontology or vocabulary fetching.** All imports resolve strictly from bundled modules or project-local catalogs.
+- **No direct disk mutations.** `plugness-frontend-onto` returns file plans over JSON-RPC; file writes and backups are owned by the Plugness core.
+- **No ungrounded runtime enforcement.** Classifying a tool in the RDF graph defines declarative policy; actual runtime enforcement remains the responsibility of Plugness Core and the measured host boundary.
 
-### Crates
+## Contributing
 
-| Crate | Purpose |
-| --- | --- |
-| `onto-graph` | Bounded RDF graph model, canonicalization, desugaring, and offline Turtle parser |
-| `onto-infer` | Fixed-profile, bounded forward-chaining inference with deterministic derivations |
-| `onto-shacl` | Structural shape checks and bounded SHACL validation for project invariants |
-| `onto-ground` | Deterministic class-level to concrete IR policy grounding |
-| `onto-project` | Pure graph-to-IR projection and deterministic IR-to-Turtle export |
-| `onto-query` | Read-only, bounded SPARQL query evaluation with no network or filesystem access |
-| `plugness-frontend-onto` | Offline source loader, profile expansion, FEP server (`plugness-frontend-onto`), and CLI (`plugness-onto`) |
-
-## Documentation
-
-- [Ontology Frontend User Guide (English)](plugness-onto/USER-GUIDE.md)
-- [Technical Overview](plugness-onto/README.md) & [YAML/Ontology Parity Notes](plugness-onto/docs/parity.md)
-- [Ontology Authoring Guide (Korean)](https://github.com/eastlighting1/plugness/blob/main/docs/user/ontology.md)
-- [Ontology Inference & Audit Queries (Korean)](https://github.com/eastlighting1/plugness/blob/main/docs/user/ontology-advanced.md)
-- [CLI & Schema Reference](https://github.com/eastlighting1/plugness/blob/main/docs/reference/cli-and-schema.md)
-
-## Contributing & Security
-
-Issues, pull requests, and security reports follow the project-wide guidelines in [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness):
+Contributions follow the guidelines in [`eastlighting1/plugness`](https://github.com/eastlighting1/plugness):
 
 - [Contributing Guide](https://github.com/eastlighting1/plugness/blob/main/CONTRIBUTING.md)
 - [Security Policy](https://github.com/eastlighting1/plugness/blob/main/SECURITY.md)
 - [Code of Conduct](https://github.com/eastlighting1/plugness/blob/main/CODE_OF_CONDUCT.md)
 
+Core constraints for `plugness-onto`:
+
+1. Keep `onto-graph`, `onto-infer`, `onto-shacl`, `onto-ground`, `onto-project`, and `onto-query` completely free of network and filesystem I/O.
+2. Keep inference, SHACL validation, and SPARQL evaluation strictly bounded and deterministic.
+3. Preserve round-trip IR parity with `plugness-iac` through the shared conformance scenarios.
+
 ## License
 
-Dual-licensed under either the [MIT License](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), at your option. See [LICENSE.md](LICENSE.md) for details.
+Dual-licensed under either the [MIT License](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), at your option. See [LICENSE.md](LICENSE.md).
