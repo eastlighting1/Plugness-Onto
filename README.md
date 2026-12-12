@@ -19,6 +19,10 @@
   <a href="#architecture">Architecture</a>
 </p>
 
+<p align="center">
+  <strong>English</strong> | <a href="README.ko.md">한국어</a>
+</p>
+
 `Plugness Onto` is the RDF/Turtle ontology frontend (`plugness-frontend-onto`) and inspection CLI (`plugness-onto`) for [Plugness](https://github.com/eastlighting1/plugness). Rather than wrapping YAML in RDF syntax, **Plugness Onto parses project-local Turtle into a bounded RDF graph, runs deterministic fixed-profile inference and SHACL checks, grounds class-level policies into concrete per-tool IR rules, and supports bounded SPARQL security auditing — all offline**.
 
 ## Quickstart
