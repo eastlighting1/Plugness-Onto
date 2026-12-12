@@ -188,7 +188,7 @@ fn user_guides_two_file_starts_compile_as_written() {
     for (name, exe) in [("yaml", yaml.as_path()), ("ontology", onto)] {
         let root = f.dir(name);
         let guide = fs::read_to_string(
-            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../../docs/guides/{name}.md")),
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../docs/user/{name}.md")),
         )
         .unwrap();
         let mut count = 0;
