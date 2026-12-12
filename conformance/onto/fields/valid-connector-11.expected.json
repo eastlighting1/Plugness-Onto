@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].idempotency",
+  "value": {
+    "key": "request_id"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "Check",
+  "path": "spec.commands[].run",
+  "value": [
+    "echo",
+    "ok"
+  ]
+}

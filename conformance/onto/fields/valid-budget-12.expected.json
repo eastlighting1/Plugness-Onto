@@ -1,0 +1,5 @@
+{
+  "kind": "Budget",
+  "path": "spec.pricing.models{}.cache_write_per_mtok",
+  "value": "0.2"
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "Egress",
+  "path": "spec.allow",
+  "value": [
+    "example.org"
+  ]
+}

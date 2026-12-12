@@ -1,0 +1,5 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent.classify.enabled",
+  "value": true
+}

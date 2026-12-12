@@ -1,0 +1,18 @@
+@prefix ex: <https://example.org/acme#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<https://example.org/acme> a owl:Ontology; owl:imports <https://plugness.dev/onto/plg-tools> .
+ex:acme a plg:Project; plg:hasDomain ex:main; plg:hasClass ex:std .
+ex:main a plg:Domain .
+ex:std a plg:Class; plg:model "sonnet"; plg:maxTurns 40 .
+ex:eg a plg:Egress .
+ex:EmailTool rdfs:subClassOf plg:NetworkTool .
+ex:SendEmail a plg:Tool, plg:NetworkTool, plg:SecretBearingTool; plg:toolRequiresEgress plg:L2 .
+ex:no-secret-tools a plg:Rule; plg:appliesTo plg:SecretBearingTool; plg:decide plg:Deny .
+ex:shell-ask a plg:Rule; plg:appliesTo plg:ShellTool; plg:decide plg:Ask .
+ex:read-ok a plg:Rule; plg:appliesTo plg:ReadTool; plg:decide plg:Allow .
+ex:coder a plg:Blueprint; plg:instructions "Fix the code."; plg:uses plg:Read, plg:Bash, ex:SendEmail; plg:inDomain ex:main .
+ex:lead a plg:Blueprint; plg:instructions "Coordinate."; plg:uses plg:Read; plg:web "on"; plg:egress ex:eg; plg:delegate [plg:delegateTo ex:coder] .
+ex:scribe a plg:Blueprint; plg:instructions "Write notes."; plg:uses plg:Write; plg:web "on"; plg:egress ex:eg; plg:inheritsFrom ex:coder .

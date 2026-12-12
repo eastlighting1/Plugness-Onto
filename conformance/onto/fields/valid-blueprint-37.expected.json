@@ -1,0 +1,5 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.on_unavailable",
+  "value": "warn"
+}

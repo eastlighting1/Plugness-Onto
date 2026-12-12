@@ -1,0 +1,14 @@
+{
+  "kind": "Project",
+  "path": "spec.backends",
+  "value": {
+    "ledger": {
+      "extension": "sample",
+      "options": {
+        "count": 2,
+        "enabled": true,
+        "mode": "fast"
+      }
+    }
+  }
+}

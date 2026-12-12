@@ -1,0 +1,11 @@
+{
+  "kind": "Shield",
+  "path": "spec.output.pii.patterns",
+  "value": [
+    {
+      "id": "pii",
+      "label": "sensitive",
+      "regex": "secret"
+    }
+  ]
+}

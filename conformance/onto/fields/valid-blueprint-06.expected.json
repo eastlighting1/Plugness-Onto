@@ -1,0 +1,7 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.tools",
+  "value": [
+    "Read"
+  ]
+}

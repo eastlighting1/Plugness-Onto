@@ -1,0 +1,5 @@
+{
+  "kind": "Shield",
+  "path": "spec.output.pii.patterns[].label",
+  "value": "sensitive"
+}

@@ -1,0 +1,5 @@
+{
+  "code": "PLG-3107",
+  "kind": "Budget",
+  "path": "spec.pricing.models{}.output_per_mtok"
+}

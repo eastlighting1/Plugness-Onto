@@ -1,0 +1,5 @@
+{
+  "kind": "Connector",
+  "path": "spec.auth.header",
+  "value": "X-Token"
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent.keywords",
+  "value": [
+    {
+      "any": [
+        "review"
+      ],
+      "blueprint": "sample",
+      "id": "review"
+    }
+  ]
+}

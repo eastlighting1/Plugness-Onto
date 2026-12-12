@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].returns",
+  "value": [
+    "output"
+  ]
+}

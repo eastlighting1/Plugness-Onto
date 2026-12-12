@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+ex:demo a plg:Project ; plg:use ( <plugness:pack/starter@1> ) .
+ex:worker a plg:Blueprint ; plg:instructions "Perform the task." ; plg:use ( <plugness:pack/readonly@1> ) .
+ex:Read a plg:ReadTool ; plg:toolName "Read" .
+
+ex:worker plg:check ex:acceptance .
+ex:template a plg:Brief ; plg:briefTemplate "{{goal}} {{base_commit}}" ; plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ] .
+ex:acceptance a plg:Check ; plg:checkSchema "{\"type\":\"object\",\"required\":[\"ok\"],\"properties\":{\"ok\":{\"const\":true}}}"^^plg:JsonText ; plg:autoAccept true .

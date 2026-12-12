@@ -1,0 +1,222 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp: <https://plugness.dev/onto/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+
+shp:Shield a sh:NodeShape ; sh:targetClass plg:Shield ;
+    sh:closed true ;
+    sh:property [ sh:path plg:onFlag ; sh:maxCount 1 ; sh:message "Shield.spec.on_flag" ] ;
+    sh:property [ sh:path plg:inputPattern ; sh:message "Shield.spec.input.patterns" ] ;
+    sh:property [ sh:path plg:inputMaxBytes ; sh:maxCount 1 ; sh:message "Shield.spec.input.max_bytes" ] ;
+    sh:property [ sh:path plg:inputAllowedMime ; sh:message "Shield.spec.input.allowed_mime" ] ;
+    sh:property [ sh:path plg:inputClassifierFlagThreshold ; sh:maxCount 1 ; sh:message "Shield.spec.input.classifier.flag_threshold" ] ;
+    sh:property [ sh:path plg:inputClassifierBlockThreshold ; sh:maxCount 1 ; sh:message "Shield.spec.input.classifier.block_threshold" ] ;
+    sh:property [ sh:path plg:piiPattern ; sh:message "Shield.spec.output.pii.patterns" ] ;
+    sh:property [ sh:path plg:outputExternal ; sh:maxCount 1 ; sh:message "Shield.spec.output.external" ] ;
+    sh:property [ sh:path plg:outputAllowedPath ; sh:message "Shield.spec.output.allowed_paths" ] .
+
+shp:Check a sh:NodeShape ; sh:targetClass plg:Check ;
+    sh:closed true ;
+    sh:property [ sh:path plg:checkSchema ; sh:maxCount 1 ; sh:message "Check.spec.schema" ] ;
+    sh:property [ sh:path plg:checkCommands ; sh:maxCount 1 ; sh:message "Check.spec.commands" ] ;
+    sh:property [ sh:path plg:noProgressSameCall ; sh:maxCount 1 ; sh:message "Check.spec.no_progress.same_call" ] ;
+    sh:property [ sh:path plg:noProgressIdleTurns ; sh:maxCount 1 ; sh:message "Check.spec.no_progress.idle_turns" ] ;
+    sh:property [ sh:path plg:retries ; sh:maxCount 1 ; sh:message "Check.spec.retries" ] ;
+    sh:property [ sh:path plg:autoAccept ; sh:maxCount 1 ; sh:message "Check.spec.auto_accept" ] ;
+    sh:property [ sh:path plg:checkExtension ; sh:message "Check.spec.extensions" ] .
+
+shp:Connector a sh:NodeShape ; sh:targetClass plg:Connector ;
+    sh:closed true ;
+    sh:property [ sh:path plg:connectorType ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Connector.spec.type" ] ;
+    sh:property [ sh:path plg:timeout ; sh:maxCount 1 ; sh:message "Connector.spec.timeout" ] ;
+    sh:property [ sh:path plg:codeSha256 ; sh:maxCount 1 ; sh:message "Connector.spec.code_sha256" ] ;
+    sh:property [ sh:path plg:hasTool ; sh:message "Connector.spec.tools" ] ;
+    sh:property [ sh:path plg:sqlDriver ; sh:maxCount 1 ; sh:message "Connector.spec.driver" ] ;
+    sh:property [ sh:path plg:target ; sh:maxCount 1 ; sh:message "Connector.spec.target" ] ;
+    sh:property [ sh:path plg:baseUrl ; sh:maxCount 1 ; sh:message "Connector.spec.base_url" ] ;
+    sh:property [ sh:path plg:authScheme ; sh:maxCount 1 ; sh:message "Connector.spec.auth.scheme" ] ;
+    sh:property [ sh:path plg:authHeader ; sh:maxCount 1 ; sh:message "Connector.spec.auth.header" ] ;
+    sh:property [ sh:path plg:authSecret ; sh:maxCount 1 ; sh:message "Connector.spec.auth.secret" ] ;
+    sh:property [ sh:path plg:cwd ; sh:maxCount 1 ; sh:message "Connector.spec.cwd" ] ;
+    sh:property [ sh:path plg:env ; sh:message "Connector.spec.env" ] ;
+    sh:property [ sh:path plg:fileRoot ; sh:maxCount 1 ; sh:message "Connector.spec.root" ] ;
+    sh:property [ sh:path plg:serverRun ; sh:maxCount 1 ; sh:message "Connector.spec.server.run" ] ;
+    sh:property [ sh:path plg:serverExtension ; sh:maxCount 1 ; sh:message "Connector.spec.server.extension" ] ;
+    sh:property [ sh:path plg:serverEnv ; sh:message "Connector.spec.server.env" ] ;
+    sh:property [ sh:path plg:transport ; sh:maxCount 1 ; sh:message "Connector.spec.transport" ] .
+
+shp:Egress a sh:NodeShape ; sh:targetClass plg:Egress ;
+    sh:closed true ;
+    sh:property [ sh:path plg:allowHost ; sh:message "Egress.spec.allow" ] ;
+    sh:property [ sh:path plg:allowIp ; sh:message "Egress.spec.allow_ip" ] ;
+    sh:property [ sh:path plg:allowPort ; sh:message "Egress.spec.ports" ] ;
+    sh:property [ sh:path plg:maxResponseBytes ; sh:maxCount 1 ; sh:message "Egress.spec.max_response_bytes" ] ;
+    sh:property [ sh:path plg:maxRequestBytes ; sh:maxCount 1 ; sh:message "Egress.spec.max_request_bytes" ] ;
+    sh:property [ sh:path plg:requires ; sh:maxCount 1 ; sh:message "Egress.spec.requires" ] .
+
+shp:Routes a sh:NodeShape ; sh:targetClass plg:Routes ;
+    sh:closed true ;
+    sh:property [ sh:path plg:intentTaskType ; sh:message "Routes.spec.intent.task_types" ] ;
+    sh:property [ sh:path plg:intentKeywords ; sh:maxCount 1 ; sh:message "Routes.spec.intent.keywords" ] ;
+    sh:property [ sh:path plg:intentClassifyEnabled ; sh:maxCount 1 ; sh:message "Routes.spec.intent.classify.enabled" ] ;
+    sh:property [ sh:path plg:intentClassifyChoice ; sh:message "Routes.spec.intent.classify.choices" ] ;
+    sh:property [ sh:path plg:intentClassifyClass ; sh:maxCount 1 ; sh:message "Routes.spec.intent.classify.class" ] ;
+    sh:property [ sh:path plg:intentOnNoMatch ; sh:maxCount 1 ; sh:message "Routes.spec.intent.on_no_match" ] ;
+    sh:property [ sh:path plg:hubRoutes ; sh:maxCount 1 ; sh:message "Routes.spec.hub.routes" ] ;
+    sh:property [ sh:path plg:hubQueueLimit ; sh:maxCount 1 ; sh:message "Routes.spec.hub.queue_limit" ] ;
+    sh:property [ sh:path plg:hubMaxPayloadBytes ; sh:maxCount 1 ; sh:message "Routes.spec.hub.max_payload_bytes" ] .
+
+shp:Budget a sh:NodeShape ; sh:targetClass plg:Budget ;
+    sh:closed true ;
+    sh:property [ sh:path plg:limitSessionUsd ; sh:maxCount 1 ; sh:message "Budget.spec.limits.session_usd" ] ;
+    sh:property [ sh:path plg:limitTaskUsd ; sh:maxCount 1 ; sh:message "Budget.spec.limits.task_usd" ] ;
+    sh:property [ sh:path plg:limitDomainUsd ; sh:maxCount 1 ; sh:message "Budget.spec.limits.domain_usd" ] ;
+    sh:property [ sh:path plg:limitDayUsd ; sh:maxCount 1 ; sh:message "Budget.spec.limits.day_usd" ] ;
+    sh:property [ sh:path plg:pricingVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Budget.spec.pricing.version" ] ;
+    sh:property [ sh:path plg:priceModel ; sh:message "Budget.spec.pricing.models" ] ;
+    sh:property [ sh:path plg:onExhausted ; sh:maxCount 1 ; sh:message "Budget.spec.on_exhausted" ] ;
+    sh:property [ sh:path plg:waitingTimeout ; sh:maxCount 1 ; sh:message "Budget.spec.waiting_timeout" ] .
+
+shp:Operations a sh:NodeShape ; sh:targetClass plg:Operations ;
+    sh:closed true ;
+    sh:property [ sh:path plg:dispatchMaxConcurrent ; sh:maxCount 1 ; sh:message "Operations.spec.dispatch.max_concurrent" ] ;
+    sh:property [ sh:path plg:dispatchLease ; sh:maxCount 1 ; sh:message "Operations.spec.dispatch.lease" ] ;
+    sh:property [ sh:path plg:dispatchHeartbeat ; sh:maxCount 1 ; sh:message "Operations.spec.dispatch.heartbeat" ] ;
+    sh:property [ sh:path plg:dispatchPolicy ; sh:message "Operations.spec.dispatch.policies" ] ;
+    sh:property [ sh:path plg:scaleMax ; sh:maxCount 1 ; sh:message "Operations.spec.scale.max" ] ;
+    sh:property [ sh:path plg:scaleK ; sh:maxCount 1 ; sh:message "Operations.spec.scale.k" ] ;
+    sh:property [ sh:path plg:scaleInterval ; sh:maxCount 1 ; sh:message "Operations.spec.scale.interval" ] ;
+    sh:property [ sh:path plg:scaleIdleTimeout ; sh:maxCount 1 ; sh:message "Operations.spec.scale.idle_timeout" ] ;
+    sh:property [ sh:path plg:scaleRetriesMax ; sh:maxCount 1 ; sh:message "Operations.spec.scale.retries.max" ] ;
+    sh:property [ sh:path plg:scaleBackoffBase ; sh:maxCount 1 ; sh:message "Operations.spec.scale.retries.backoff_base" ] ;
+    sh:property [ sh:path plg:scaleBackoffCap ; sh:maxCount 1 ; sh:message "Operations.spec.scale.retries.backoff_cap" ] ;
+    sh:property [ sh:path plg:scaleJitterPermille ; sh:maxCount 1 ; sh:message "Operations.spec.scale.retries.jitter_permille" ] .
+
+shp:Knowledge a sh:NodeShape ; sh:targetClass plg:Knowledge ;
+    sh:closed true ;
+    sh:property [ sh:path plg:source ; sh:message "Knowledge.spec.sources" ] ;
+    sh:property [ sh:path plg:chunkingStrategy ; sh:maxCount 1 ; sh:message "Knowledge.spec.chunking.strategy" ] ;
+    sh:property [ sh:path plg:chunkingMaxLines ; sh:maxCount 1 ; sh:message "Knowledge.spec.chunking.max_lines" ] ;
+    sh:property [ sh:path plg:chunkingOverlapLines ; sh:maxCount 1 ; sh:message "Knowledge.spec.chunking.overlap_lines" ] ;
+    sh:property [ sh:path plg:searchMode ; sh:maxCount 1 ; sh:message "Knowledge.spec.search.mode" ] ;
+    sh:property [ sh:path plg:searchTopK ; sh:maxCount 1 ; sh:message "Knowledge.spec.search.top_k" ] ;
+    sh:property [ sh:path plg:searchMinScore ; sh:maxCount 1 ; sh:message "Knowledge.spec.search.min_score" ] ;
+    sh:property [ sh:path plg:searchSnippetMaxChars ; sh:maxCount 1 ; sh:message "Knowledge.spec.search.snippet_max_chars" ] ;
+    sh:property [ sh:path plg:pinIndexVersion ; sh:maxCount 1 ; sh:message "Knowledge.spec.pin.index_version" ] ;
+    sh:property [ sh:path plg:maxFileBytes ; sh:maxCount 1 ; sh:message "Knowledge.spec.max_file_bytes" ] .
+
+shp:Cache a sh:NodeShape ; sh:targetClass plg:Cache ;
+    sh:closed true ;
+    sh:property [ sh:path plg:cacheTaskType ; sh:message "Cache.spec.task_types" ] ;
+    sh:property [ sh:path plg:ttl ; sh:maxCount 1 ; sh:message "Cache.spec.ttl" ] ;
+    sh:property [ sh:path plg:dataVersion ; sh:maxCount 1 ; sh:message "Cache.spec.data_version" ] ;
+    sh:property [ sh:path plg:maxEntries ; sh:maxCount 1 ; sh:message "Cache.spec.max_entries" ] .
+
+shp:Watch a sh:NodeShape ; sh:targetClass plg:Watch ;
+    sh:closed true ;
+    sh:property [ sh:path plg:otlpEnabled ; sh:maxCount 1 ; sh:message "Watch.spec.export.otlp.enabled" ] ;
+    sh:property [ sh:path plg:otlpEndpoint ; sh:maxCount 1 ; sh:message "Watch.spec.export.otlp.endpoint" ] ;
+    sh:property [ sh:path plg:otlpProtocol ; sh:maxCount 1 ; sh:message "Watch.spec.export.otlp.protocol" ] ;
+    sh:property [ sh:path plg:otlpHeader ; sh:message "Watch.spec.export.otlp.headers" ] ;
+    sh:property [ sh:path plg:otlpInterval ; sh:maxCount 1 ; sh:message "Watch.spec.export.otlp.interval" ] ;
+    sh:property [ sh:path plg:alarm ; sh:message "Watch.spec.alarms" ] .
+
+shp:Extension a sh:NodeShape ; sh:targetClass plg:Extension ;
+    sh:closed true ;
+    sh:property [ sh:path plg:extensionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Extension.spec.type" ] ;
+    sh:property [ sh:path plg:extensionRun ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Extension.spec.run" ] ;
+    sh:property [ sh:path plg:timeout ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Extension.spec.timeout" ] ;
+    sh:property [ sh:path plg:protocol ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Extension.spec.protocol" ] ;
+    sh:property [ sh:path plg:extensionMode ; sh:maxCount 1 ; sh:message "Extension.spec.mode" ] ;
+    sh:property [ sh:path plg:extensionEnv ; sh:message "Extension.spec.env" ] ;
+    sh:property [ sh:path plg:cwd ; sh:maxCount 1 ; sh:message "Extension.spec.cwd" ] ;
+    sh:property [ sh:path plg:codeSha256 ; sh:maxCount 1 ; sh:message "Extension.spec.code_sha256" ] ;
+    sh:property [ sh:path plg:startupTimeout ; sh:maxCount 1 ; sh:message "Extension.spec.startup_timeout" ] .
+
+shp:BackendDecl a sh:NodeShape ; sh:targetClass plg:BackendDecl ;
+    plg:structuralOwner plg:backend ;
+    sh:property [ sh:path plg:backendKey ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:BackendOption a sh:NodeShape ; sh:targetClass plg:BackendOption ;
+    plg:structuralOwner plg:backendOption ;
+    sh:property [ sh:path plg:optionName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:HostRange a sh:NodeShape ; sh:targetClass plg:HostRange ;
+    plg:structuralOwner plg:requiresHost ;
+    sh:property [ sh:path plg:hostId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:Delegation a sh:NodeShape ; sh:targetClass plg:Delegation ;
+    plg:structuralOwner plg:delegate ;
+    sh:property [ sh:path plg:delegateTo ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:SecretGrant a sh:NodeShape ; sh:targetClass plg:SecretGrant ;
+    plg:structuralOwner plg:secrets ;
+    sh:property [ sh:path plg:forConnector ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:BriefTypeEntry a sh:NodeShape ; sh:targetClass plg:BriefTypeEntry ;
+    plg:structuralOwner plg:briefType ;
+    sh:property [ sh:path plg:varName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:BriefValueEntry a sh:NodeShape ; sh:targetClass plg:BriefValueEntry ;
+    plg:structuralOwner plg:briefValue ;
+    sh:property [ sh:path plg:varName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:InputPattern a sh:NodeShape ; sh:targetClass plg:InputPattern ;
+    plg:structuralOwner plg:inputPattern ;
+    sh:property [ sh:path plg:patternId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:PiiPattern a sh:NodeShape ; sh:targetClass plg:PiiPattern ;
+    plg:structuralOwner plg:piiPattern ;
+    sh:property [ sh:path plg:patternId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:CheckCommand a sh:NodeShape ; sh:targetClass plg:CheckCommand ;
+    plg:structuralListOwner plg:checkCommands ;
+    sh:property [ sh:path plg:commandId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:ParamEntry a sh:NodeShape ; sh:targetClass plg:ParamEntry ;
+    plg:structuralOwner plg:toolParam, plg:statusParam ;
+    sh:property [ sh:path plg:paramName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:HeaderEntry a sh:NodeShape ; sh:targetClass plg:HeaderEntry ;
+    plg:structuralOwner plg:toolHeader, plg:otlpHeader ;
+    sh:property [ sh:path plg:headerName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:EnvEntry a sh:NodeShape ; sh:targetClass plg:EnvEntry ;
+    plg:structuralOwner plg:env, plg:serverEnv ;
+    sh:property [ sh:path plg:envName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:TaskTypeEntry a sh:NodeShape ; sh:targetClass plg:TaskTypeEntry ;
+    plg:structuralOwner plg:intentTaskType ;
+    sh:property [ sh:path plg:taskType ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:KeywordRule a sh:NodeShape ; sh:targetClass plg:KeywordRule ;
+    plg:structuralListOwner plg:intentKeywords ;
+    sh:property [ sh:path plg:keywordId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:HubRoute a sh:NodeShape ; sh:targetClass plg:HubRoute ;
+    plg:structuralListOwner plg:hubRoutes ;
+    sh:property [ sh:path plg:routeId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:ModelPrice a sh:NodeShape ; sh:targetClass plg:ModelPrice ;
+    plg:structuralOwner plg:priceModel ;
+    sh:property [ sh:path plg:modelName ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:DispatchPolicy a sh:NodeShape ; sh:targetClass plg:DispatchPolicy ;
+    plg:structuralOwner plg:dispatchPolicy ;
+    sh:property [ sh:path plg:dispatchPolicyId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:KnowledgeSource a sh:NodeShape ; sh:targetClass plg:KnowledgeSource ;
+    plg:structuralOwner plg:source ;
+    sh:property [ sh:path plg:sourceId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:WatchAlarm a sh:NodeShape ; sh:targetClass plg:WatchAlarm ;
+    plg:structuralOwner plg:alarm ;
+    sh:property [ sh:path plg:alarmId ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:Achievement a sh:NodeShape ; sh:targetClass plg:Achievement ;
+    plg:structuralOwner plg:achieves ;
+    sh:property [ sh:path plg:component ; sh:minCount 1 ; sh:maxCount 1 ] .

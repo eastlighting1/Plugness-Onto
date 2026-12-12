@@ -1,0 +1,5 @@
+{
+  "kind": "Check",
+  "path": "spec.retries",
+  "value": 2
+}

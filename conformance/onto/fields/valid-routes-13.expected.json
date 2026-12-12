@@ -1,0 +1,15 @@
+{
+  "kind": "Routes",
+  "path": "spec.hub.routes",
+  "value": [
+    {
+      "cross_domain": false,
+      "from": "*@*",
+      "id": "route",
+      "to": "sample@main",
+      "types": [
+        "assign"
+      ]
+    }
+  ]
+}

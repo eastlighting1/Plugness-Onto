@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.server.env",
+  "value": {
+    "TOKEN": "secret://token"
+  }
+}

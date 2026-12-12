@@ -1,0 +1,7 @@
+{
+  "kind": "Extension",
+  "path": "spec.run",
+  "value": [
+    "worker"
+  ]
+}

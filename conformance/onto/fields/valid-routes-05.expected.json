@@ -1,0 +1,7 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent.keywords[].any",
+  "value": [
+    "review"
+  ]
+}

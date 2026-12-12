@@ -1,0 +1,12 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].input",
+  "value": {
+    "properties": {
+      "request_id": {
+        "type": "string"
+      }
+    },
+    "type": "object"
+  }
+}

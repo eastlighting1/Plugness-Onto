@@ -1,0 +1,5 @@
+{
+  "kind": "Extension",
+  "path": "spec.mode",
+  "value": "resident"
+}

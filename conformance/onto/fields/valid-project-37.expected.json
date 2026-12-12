@@ -1,0 +1,11 @@
+{
+  "kind": "Project",
+  "path": "spec.limits.deny_rules",
+  "value": [
+    {
+      "decide": "deny",
+      "id": "deny",
+      "tool": "Write"
+    }
+  ]
+}

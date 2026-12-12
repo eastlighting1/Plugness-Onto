@@ -1,0 +1,5 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.max_file_bytes",
+  "value": 4096
+}

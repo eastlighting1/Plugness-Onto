@@ -1,0 +1,11 @@
+{
+  "kind": "Project",
+  "path": "spec.classes",
+  "value": {
+    "standard": {
+      "effort": "medium",
+      "max_turns": 20,
+      "model": "m"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].write",
+  "value": true
+}

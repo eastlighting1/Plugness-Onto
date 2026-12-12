@@ -1,0 +1,15 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.sources",
+  "value": [
+    {
+      "exclude": [
+        "src/vendor/**"
+      ],
+      "id": "files",
+      "paths": [
+        "src/**"
+      ]
+    }
+  ]
+}

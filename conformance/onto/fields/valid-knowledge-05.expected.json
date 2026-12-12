@@ -1,0 +1,9 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.chunking",
+  "value": {
+    "max_lines": 40,
+    "overlap_lines": 5,
+    "strategy": "lines"
+  }
+}

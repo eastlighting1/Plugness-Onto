@@ -1,0 +1,12 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.links",
+  "value": {
+    "allow": [
+      {
+        "to": "other"
+      }
+    ],
+    "max_depth": 2
+  }
+}

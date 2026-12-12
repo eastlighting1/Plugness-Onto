@@ -1,0 +1,7 @@
+{
+  "kind": "Shield",
+  "path": "spec.input.allowed_mime",
+  "value": [
+    "text/plain"
+  ]
+}

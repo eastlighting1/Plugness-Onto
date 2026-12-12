@@ -1,0 +1,5 @@
+{
+  "kind": "Routes",
+  "path": "spec.hub.routes[].id",
+  "value": "route"
+}

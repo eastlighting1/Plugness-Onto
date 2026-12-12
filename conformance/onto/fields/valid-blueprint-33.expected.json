@@ -1,0 +1,5 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.requires.egress",
+  "value": "L1"
+}

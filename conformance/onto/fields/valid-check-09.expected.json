@@ -1,0 +1,5 @@
+{
+  "kind": "Check",
+  "path": "spec.no_progress.same_call",
+  "value": 3
+}

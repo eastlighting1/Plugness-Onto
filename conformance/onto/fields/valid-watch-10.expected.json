@@ -1,0 +1,5 @@
+{
+  "kind": "Watch",
+  "path": "spec.alarms[].threshold",
+  "value": 100
+}

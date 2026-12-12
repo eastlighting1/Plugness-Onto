@@ -1,0 +1,5 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].max_bytes",
+  "value": 4096
+}

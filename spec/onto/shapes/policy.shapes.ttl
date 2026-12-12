@@ -1,0 +1,22 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp: <https://plugness.dev/onto/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+
+shp:Policy a sh:NodeShape ; sh:targetClass plg:Policy ;
+    sh:closed true ;
+    sh:property [ sh:path plg:policyExtension ; sh:message "Policy.spec.extensions" ] .
+
+shp:Rule a sh:NodeShape ;
+    sh:message "`plg:appliesTo` 1..*; `plg:decide` 1; id matches RuleId; at most one of `match`, `matchArgv`, `matchPath`; `priority` integer; a rule that is a member of `rulesOrdered` has no `plg:priority` effect (warning PLG-3214)" ;
+    sh:targetClass plg:Rule ;
+    sh:property [ sh:path plg:appliesTo ; sh:minCount 1 ] ;
+    sh:property [ sh:path plg:decide ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:Condition a sh:NodeShape ;
+    sh:message "Exactly one of the seven properties; depth <= 8; nodes <= 256; `argv` 1..64 elements and `**` only last; `path` has exactly one of `within`, `globs`; `url` has at least one part; matcher has exactly one operator; regex compiles" ;
+    sh:targetClass plg:Condition, plg:match .

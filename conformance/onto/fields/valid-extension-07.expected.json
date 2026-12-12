@@ -1,0 +1,5 @@
+{
+  "kind": "Extension",
+  "path": "spec.cwd",
+  "value": "plugness_ext/sample"
+}

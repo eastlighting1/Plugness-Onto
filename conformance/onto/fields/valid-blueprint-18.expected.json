@@ -1,0 +1,15 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.delegate",
+  "value": [
+    {
+      "task_types": [
+        "review"
+      ],
+      "to": "other",
+      "tools": [
+        "Read"
+      ]
+    }
+  ]
+}

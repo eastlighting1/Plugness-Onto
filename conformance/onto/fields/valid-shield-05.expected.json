@@ -1,0 +1,5 @@
+{
+  "kind": "Shield",
+  "path": "spec.input.patterns[].regex",
+  "value": "danger"
+}

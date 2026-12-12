@@ -1,0 +1,5 @@
+{
+  "kind": "Cache",
+  "path": "spec.max_entries",
+  "value": 100
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.scale.idle_timeout",
+  "value": "1m"
+}

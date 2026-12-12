@@ -1,0 +1,81 @@
+@prefix inv:  <https://plugness.dev/onto/invariant/> .
+@prefix plg:  <https://plugness.dev/onto/core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+inv:secret-no-web a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Blueprint ;
+    sh:message "A Blueprint that can touch secret data shall not have web access." ;
+    sh:or ( [ sh:path plg:canTouch ; sh:not [ sh:hasValue plg:DataSecret ] ]
+            [ sh:path plg:web ; sh:not [ sh:hasValue "on" ] ] ) .
+
+inv:secret-no-network-tool a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Blueprint ;
+    sh:message "A Blueprint shall not combine secret access with egress." ;
+    sh:not [ sh:and ( [ sh:path plg:canTouch  ; sh:hasValue plg:DataSecret ]
+                      [ sh:path plg:canEffect ; sh:hasValue plg:EffectEgress ] ) ] .
+
+inv:no-broad-egress a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Egress ;
+    sh:property [ sh:path plg:allowHost ;
+                  sh:not [ sh:pattern "^[*][.][a-z0-9-]+$" ] ;
+                  sh:message "A wildcard host needs at least two labels after '*.'." ] .
+
+inv:egress-requires-l2 a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Egress ;
+    sh:property [ sh:path plg:requires ; sh:minCount 1 ;
+                  sh:node [ sh:property [ sh:path plg:levelRank ; sh:minInclusive 2 ] ] ;
+                  sh:message "An Egress shall require at least L2." ] .
+
+inv:blueprint-has-budget a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Blueprint ;
+    sh:property [ sh:path plg:budget ; sh:minCount 1 ; sh:message "A Blueprint shall reference a Budget." ] .
+
+inv:blueprint-has-check a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Blueprint ;
+    sh:property [ sh:path plg:check ; sh:minCount 1 ; sh:message "A Blueprint shall reference a Check." ] .
+
+inv:no-unconditional-shell-allow a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Rule ;
+    sh:message "A rule that allows a shell tool shall have a condition." ;
+    sh:not [ sh:and (
+        [ sh:path plg:decide ; sh:hasValue plg:Allow ]
+        [ sh:path plg:match ; sh:maxCount 0 ]
+        [ sh:path plg:matchArgv ; sh:maxCount 0 ]
+        [ sh:path plg:matchPath ; sh:maxCount 0 ]
+        [ sh:path plg:appliesTo ; sh:qualifiedMinCount 1 ;
+          sh:qualifiedValueShape [ sh:or ( [ sh:hasValue plg:ShellTool ]
+                                           [ sh:path rdfs:subClassOf ; sh:hasValue plg:ShellTool ]
+                                           [ sh:path rdf:type ; sh:hasValue plg:ShellTool ] ) ] ] ) ] .
+
+inv:shield-has-pii a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Shield ;
+    sh:property [ sh:path plg:piiPattern ; sh:minCount 1 ; sh:message "A Shield needs a PII pattern." ] .
+
+inv:class-turn-cap a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Class ;
+    sh:property [ sh:path plg:maxTurns ; sh:maxInclusive 200 ; sh:message "maxTurns is at most 200." ] .
+
+inv:connector-write-idempotent a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:ConnectorTool ;
+    sh:message "A write tool shall have an idempotency key." ;
+    sh:or ( [ sh:path plg:toolWrite ; sh:not [ sh:hasValue true ] ]
+            [ sh:path plg:idempotencyKey ; sh:minCount 1 ] ) .
+
+inv:tool-classified a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Tool ;
+    sh:property [ sh:path rdf:type ; sh:qualifiedMinCount 1 ;
+                  sh:qualifiedValueShape [ sh:not [ sh:hasValue plg:Tool ] ] ;
+                  sh:message "A Tool shall have a class besides plg:Tool." ] .
+
+inv:handle-needs-domain a sh:NodeShape, plg:Invariant ;
+    sh:targetClass plg:Blueprint ;
+    sh:message "A Blueprint with a handle shall be in a Domain." ;
+    sh:or ( [ sh:path plg:handle ; sh:maxCount 0 ]
+            [ sh:path plg:inDomain ; sh:minCount 1 ] ) .
+
+inv:knowledge-no-global-glob a sh:NodeShape, plg:Invariant ;
+    sh:targetSubjectsOf plg:sourcePath ;
+    sh:property [ sh:path plg:sourcePath ; sh:not [ sh:hasValue "**" ] ;
+                  sh:message "A Knowledge source path shall not be '**'." ] .

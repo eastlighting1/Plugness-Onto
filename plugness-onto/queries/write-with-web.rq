@@ -1,0 +1,8 @@
+PREFIX plg: <https://plugness.dev/onto/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?bp ?tool WHERE {
+  ?bp a/rdfs:subClassOf* plg:Blueprint ; plg:web "on" ; plg:uses ?tool .
+  ?tool a/rdfs:subClassOf* plg:MutatingTool .
+}
+ORDER BY ?bp ?tool

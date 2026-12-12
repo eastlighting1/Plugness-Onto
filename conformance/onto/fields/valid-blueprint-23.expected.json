@@ -1,0 +1,9 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.links.allow",
+  "value": [
+    {
+      "to": "other"
+    }
+  ]
+}

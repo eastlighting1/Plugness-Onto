@@ -1,0 +1,18 @@
+{
+  "kind": "Check",
+  "path": "spec.commands",
+  "value": [
+    {
+      "cwd": ".",
+      "id": "test",
+      "ok_exit": [
+        0
+      ],
+      "run": [
+        "echo",
+        "ok"
+      ],
+      "timeout": "1m"
+    }
+  ]
+}

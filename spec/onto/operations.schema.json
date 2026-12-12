@@ -1,0 +1,281 @@
+{
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Operations.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dispatch": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "heartbeat": {
+          "default": "1m",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "DSC",
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.dispatch.heartbeat",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchHeartbeat",
+          "x-plugness-type": "Duration"
+        },
+        "lease": {
+          "default": "10m",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "DSC"
+          ],
+          "x-plugness-irPath": "Operations.spec.dispatch.lease",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchLease",
+          "x-plugness-type": "Duration"
+        },
+        "max_concurrent": {
+          "default": 4,
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "DSC"
+          ],
+          "x-plugness-irPath": "Operations.spec.dispatch.max_concurrent",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchMaxConcurrent"
+        },
+        "policies": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "blueprint": {
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "DSC"
+                ],
+                "x-plugness-irPath": "Operations.spec.dispatch.policies[].blueprint",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchBlueprint",
+                "x-plugness-type": "Name"
+              },
+              "id": {
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "DSC"
+                ],
+                "x-plugness-irPath": "Operations.spec.dispatch.policies[].id",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchPolicyId",
+                "x-plugness-type": "RuleId"
+              },
+              "min_queue": {
+                "default": 1,
+                "maximum": 100000,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "DSC"
+                ],
+                "x-plugness-irPath": "Operations.spec.dispatch.policies[].min_queue",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchMinQueue"
+              }
+            },
+            "required": [
+              "id",
+              "blueprint"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "DSC"
+          ],
+          "x-plugness-irPath": "Operations.spec.dispatch.policies",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#dispatchPolicy",
+          "x-plugness-unique-key": "id"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P3",
+      "x-plugness-component": [
+        "DSC",
+        "SCL"
+      ],
+      "x-plugness-irPath": "Operations.spec.dispatch",
+      "x-plugness-mutability": "free",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#dispatchHeartbeat",
+        "https://plugness.dev/onto/core#dispatchLease",
+        "https://plugness.dev/onto/core#dispatchMaxConcurrent",
+        "https://plugness.dev/onto/core#dispatchPolicy"
+      ]
+    },
+    "scale": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "idle_timeout": {
+          "default": "10m",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.scale.idle_timeout",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleIdleTimeout",
+          "x-plugness-type": "Duration"
+        },
+        "interval": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.scale.interval",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleInterval",
+          "x-plugness-type": "Duration"
+        },
+        "k": {
+          "default": 1,
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.scale.k",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleK"
+        },
+        "max": {
+          "default": 4,
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.scale.max",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleMax"
+        },
+        "retries": {
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "backoff_base": {
+              "default": "5s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P3",
+              "x-plugness-component": [
+                "SCL"
+              ],
+              "x-plugness-irPath": "Operations.spec.scale.retries.backoff_base",
+              "x-plugness-mutability": "free",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleBackoffBase",
+              "x-plugness-type": "Duration"
+            },
+            "backoff_cap": {
+              "default": "5m",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P3",
+              "x-plugness-component": [
+                "SCL"
+              ],
+              "x-plugness-irPath": "Operations.spec.scale.retries.backoff_cap",
+              "x-plugness-mutability": "free",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleBackoffCap",
+              "x-plugness-type": "Duration"
+            },
+            "jitter_permille": {
+              "default": 100,
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer",
+              "x-plugness-apply": "P3",
+              "x-plugness-component": [
+                "SCL"
+              ],
+              "x-plugness-irPath": "Operations.spec.scale.retries.jitter_permille",
+              "x-plugness-mutability": "free",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleJitterPermille"
+            },
+            "max": {
+              "default": 3,
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer",
+              "x-plugness-apply": "P3",
+              "x-plugness-component": [
+                "SCL"
+              ],
+              "x-plugness-irPath": "Operations.spec.scale.retries.max",
+              "x-plugness-mutability": "free",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#scaleRetriesMax"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P3",
+          "x-plugness-component": [
+            "SCL"
+          ],
+          "x-plugness-irPath": "Operations.spec.scale.retries",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#scaleBackoffBase",
+            "https://plugness.dev/onto/core#scaleBackoffCap",
+            "https://plugness.dev/onto/core#scaleJitterPermille",
+            "https://plugness.dev/onto/core#scaleRetriesMax"
+          ]
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P3",
+      "x-plugness-component": [
+        "SCL"
+      ],
+      "x-plugness-irPath": "Operations.spec.scale",
+      "x-plugness-mutability": "free",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#scaleBackoffBase",
+        "https://plugness.dev/onto/core#scaleBackoffCap",
+        "https://plugness.dev/onto/core#scaleIdleTimeout",
+        "https://plugness.dev/onto/core#scaleInterval",
+        "https://plugness.dev/onto/core#scaleJitterPermille",
+        "https://plugness.dev/onto/core#scaleK",
+        "https://plugness.dev/onto/core#scaleMax",
+        "https://plugness.dev/onto/core#scaleRetriesMax"
+      ]
+    }
+  },
+  "title": "Operations spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

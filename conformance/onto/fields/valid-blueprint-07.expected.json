@@ -1,0 +1,12 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.fence",
+  "value": {
+    "fs": "paths",
+    "net": "egress",
+    "paths": [
+      "src"
+    ],
+    "shell": "on"
+  }
+}

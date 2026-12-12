@@ -1,0 +1,16 @@
+{
+  "kind": "Operations",
+  "path": "spec.scale",
+  "value": {
+    "idle_timeout": "1m",
+    "interval": "30s",
+    "k": 2,
+    "max": 4,
+    "retries": {
+      "backoff_base": "1s",
+      "backoff_cap": "1m",
+      "jitter_permille": 100,
+      "max": 2
+    }
+  }
+}

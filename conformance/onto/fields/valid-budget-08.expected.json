@@ -1,0 +1,13 @@
+{
+  "kind": "Budget",
+  "path": "spec.pricing.models",
+  "value": {
+    "m": {
+      "cache_read_per_mtok": "0.1",
+      "cache_write_per_mtok": "0.2",
+      "input_per_mtok": "1",
+      "max_output_tokens": 200,
+      "output_per_mtok": "2"
+    }
+  }
+}

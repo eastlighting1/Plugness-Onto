@@ -1,0 +1,7 @@
+{
+  "kind": "Project",
+  "path": "spec.limits.net.allow",
+  "value": [
+    "example.org"
+  ]
+}

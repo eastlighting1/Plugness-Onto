@@ -1,0 +1,14 @@
+{
+  "kind": "Shield",
+  "path": "spec.input.patterns",
+  "value": [
+    {
+      "action": "flag",
+      "applies_to": [
+        "user"
+      ],
+      "id": "flag",
+      "regex": "danger"
+    }
+  ]
+}

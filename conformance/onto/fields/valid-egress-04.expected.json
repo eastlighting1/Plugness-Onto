@@ -1,0 +1,5 @@
+{
+  "kind": "Egress",
+  "path": "spec.max_response_bytes",
+  "value": 4096
+}

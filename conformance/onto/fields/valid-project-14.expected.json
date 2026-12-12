@@ -1,0 +1,9 @@
+{
+  "kind": "Project",
+  "path": "spec.backends{}.options",
+  "value": {
+    "count": 2,
+    "enabled": true,
+    "mode": "fast"
+  }
+}

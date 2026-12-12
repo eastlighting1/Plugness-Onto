@@ -1,0 +1,10 @@
+PREFIX plg: <https://plugness.dev/onto/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?cls WHERE {
+  ?cls rdfs:subClassOf+ plg:Tool .
+  FILTER (!STRSTARTS(STR(?cls), "https://plugness.dev/onto/"))
+  FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?cls . ?b plg:uses ?t }
+  FILTER NOT EXISTS { ?r plg:appliesTo ?cls }
+}
+ORDER BY ?cls

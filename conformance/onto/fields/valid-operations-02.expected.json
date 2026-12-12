@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.dispatch.max_concurrent",
+  "value": 2
+}

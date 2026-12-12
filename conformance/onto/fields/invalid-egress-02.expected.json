@@ -1,0 +1,5 @@
+{
+  "code": "PLG-3106",
+  "kind": "Egress",
+  "path": "spec.allow_ip"
+}

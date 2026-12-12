@@ -1,0 +1,8 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].argv",
+  "value": [
+    "echo",
+    "done"
+  ]
+}

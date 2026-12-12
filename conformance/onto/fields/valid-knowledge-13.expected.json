@@ -1,0 +1,5 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.search.snippet_max_chars",
+  "value": 800
+}

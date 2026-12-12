@@ -1,0 +1,7 @@
+{
+  "kind": "Shield",
+  "path": "spec.input.patterns[].applies_to",
+  "value": [
+    "user"
+  ]
+}

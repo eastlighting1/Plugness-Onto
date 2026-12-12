@@ -1,0 +1,197 @@
+{
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Extension.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "startup_timeout"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "resident",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "RBL"
+            ],
+            "x-plugness-irPath": "Extension.spec.mode",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#extensionMode"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "startup_timeout": {
+            "default": "5s",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "RBL"
+            ],
+            "x-plugness-irPath": "Extension.spec.startup_timeout",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#startupTimeout"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "code_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "FPR",
+        "PCN",
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.code_sha256",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+      "x-plugness-type": "Sha256"
+    },
+    "cwd": {
+      "maxLength": 240,
+      "minLength": 1,
+      "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "PCN",
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.cwd",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#cwd",
+      "x-plugness-type": "ProjectPath"
+    },
+    "env": {
+      "default": [],
+      "items": {
+        "minLength": 0,
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.env",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#extensionEnv"
+    },
+    "mode": {
+      "default": "command",
+      "enum": [
+        "command",
+        "resident"
+      ],
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.mode",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#extensionMode"
+    },
+    "protocol": {
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.protocol",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#protocol"
+    },
+    "run": {
+      "items": {
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.run",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#extensionRun"
+    },
+    "startup_timeout": {
+      "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.startup_timeout",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#startupTimeout",
+      "x-plugness-type": "Duration"
+    },
+    "timeout": {
+      "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "PCN",
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.timeout",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+      "x-plugness-type": "Duration"
+    },
+    "type": {
+      "enum": [
+        "rule",
+        "connector",
+        "check",
+        "scanner",
+        "classifier",
+        "backend"
+      ],
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RBL"
+      ],
+      "x-plugness-irPath": "Extension.spec.type",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#extensionType"
+    }
+  },
+  "required": [
+    "type",
+    "run",
+    "timeout",
+    "protocol"
+  ],
+  "title": "Extension spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

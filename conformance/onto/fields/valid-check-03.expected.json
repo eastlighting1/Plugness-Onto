@@ -1,0 +1,5 @@
+{
+  "kind": "Check",
+  "path": "spec.commands[].id",
+  "value": "test"
+}

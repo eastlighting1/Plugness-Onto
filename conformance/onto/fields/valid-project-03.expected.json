@@ -1,0 +1,7 @@
+{
+  "kind": "Project",
+  "path": "spec.domains[].paths",
+  "value": [
+    "src"
+  ]
+}

@@ -1,0 +1,2604 @@
+{
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.all",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionAll"
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.any",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionAny"
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.not",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#not"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "argv": {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "any": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "maxItems": 64,
+                        "minItems": 1,
+                        "type": "array",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-component": [],
+                        "x-plugness-irPath": "Project.$defs.condition.argv[].any",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgvAny"
+                      }
+                    },
+                    "required": [
+                      "any"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.argv",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgv",
+              "x-plugness-rest-token": "last-only"
+            }
+          },
+          "required": [
+            "argv"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "within": {
+                      "pattern": "^(workcell|shared|\\./.*)$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.path.within",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionPathWithin"
+                    }
+                  },
+                  "required": [
+                    "within"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "glob": {
+                      "items": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "Glob"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.path.glob",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionPathGlob"
+                    }
+                  },
+                  "required": [
+                    "glob"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.path",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": [
+                "https://plugness.dev/onto/core#defsConditionPathGlob",
+                "https://plugness.dev/onto/core#defsConditionPathWithin"
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "host": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "equals": {
+                          "type": [
+                            "string",
+                            "integer",
+                            "boolean"
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.host.equals",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#equals"
+                        }
+                      },
+                      "required": [
+                        "equals"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "in": {
+                          "items": {
+                            "type": [
+                              "string",
+                              "integer",
+                              "boolean"
+                            ]
+                          },
+                          "maxItems": 256,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.host.in",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlHostIn"
+                        }
+                      },
+                      "required": [
+                        "in"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "glob": {
+                          "maxLength": 255,
+                          "pattern": "^[a-z0-9.*:-]+$",
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.host.glob",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlHostGlob",
+                          "x-plugness-type": "HostPattern"
+                        }
+                      },
+                      "required": [
+                        "glob"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "matches": {
+                          "maxLength": 1024,
+                          "minLength": 1,
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.host.matches",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlHostMatches",
+                          "x-plugness-type": "Regex"
+                        }
+                      },
+                      "required": [
+                        "matches"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.$defs.condition.url.host",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": [
+                    "https://plugness.dev/onto/core#defsConditionUrlHostGlob",
+                    "https://plugness.dev/onto/core#defsConditionUrlHostIn",
+                    "https://plugness.dev/onto/core#defsConditionUrlHostMatches",
+                    "https://plugness.dev/onto/core#equals"
+                  ]
+                },
+                "path": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "equals": {
+                          "type": [
+                            "string",
+                            "integer",
+                            "boolean"
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.path.equals",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#equals"
+                        }
+                      },
+                      "required": [
+                        "equals"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "in": {
+                          "items": {
+                            "type": [
+                              "string",
+                              "integer",
+                              "boolean"
+                            ]
+                          },
+                          "maxItems": 256,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.path.in",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPathIn"
+                        }
+                      },
+                      "required": [
+                        "in"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "glob": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.path.glob",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPathGlob",
+                          "x-plugness-type": "Glob"
+                        }
+                      },
+                      "required": [
+                        "glob"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "matches": {
+                          "maxLength": 1024,
+                          "minLength": 1,
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.path.matches",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPathMatches",
+                          "x-plugness-type": "Regex"
+                        }
+                      },
+                      "required": [
+                        "matches"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.$defs.condition.url.path",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": [
+                    "https://plugness.dev/onto/core#defsConditionUrlPathGlob",
+                    "https://plugness.dev/onto/core#defsConditionUrlPathIn",
+                    "https://plugness.dev/onto/core#defsConditionUrlPathMatches",
+                    "https://plugness.dev/onto/core#equals"
+                  ]
+                },
+                "port": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "equals": {
+                          "type": [
+                            "string",
+                            "integer",
+                            "boolean"
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.port.equals",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#equals"
+                        }
+                      },
+                      "required": [
+                        "equals"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "in": {
+                          "items": {
+                            "type": [
+                              "string",
+                              "integer",
+                              "boolean"
+                            ]
+                          },
+                          "maxItems": 256,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.port.in",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPortIn"
+                        }
+                      },
+                      "required": [
+                        "in"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "glob": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.port.glob",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPortGlob",
+                          "x-plugness-type": "Glob"
+                        }
+                      },
+                      "required": [
+                        "glob"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "matches": {
+                          "maxLength": 1024,
+                          "minLength": 1,
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.port.matches",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlPortMatches",
+                          "x-plugness-type": "Regex"
+                        }
+                      },
+                      "required": [
+                        "matches"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.$defs.condition.url.port",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": [
+                    "https://plugness.dev/onto/core#defsConditionUrlPortGlob",
+                    "https://plugness.dev/onto/core#defsConditionUrlPortIn",
+                    "https://plugness.dev/onto/core#defsConditionUrlPortMatches",
+                    "https://plugness.dev/onto/core#equals"
+                  ]
+                },
+                "scheme": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "equals": {
+                          "type": [
+                            "string",
+                            "integer",
+                            "boolean"
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.scheme.equals",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#equals"
+                        }
+                      },
+                      "required": [
+                        "equals"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "in": {
+                          "items": {
+                            "type": [
+                              "string",
+                              "integer",
+                              "boolean"
+                            ]
+                          },
+                          "maxItems": 256,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.scheme.in",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlSchemeIn"
+                        }
+                      },
+                      "required": [
+                        "in"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "glob": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.scheme.glob",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlSchemeGlob",
+                          "x-plugness-type": "Glob"
+                        }
+                      },
+                      "required": [
+                        "glob"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "matches": {
+                          "maxLength": 1024,
+                          "minLength": 1,
+                          "type": "string",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-component": [],
+                          "x-plugness-irPath": "Project.$defs.condition.url.scheme.matches",
+                          "x-plugness-mutability": "immutable",
+                          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionUrlSchemeMatches",
+                          "x-plugness-type": "Regex"
+                        }
+                      },
+                      "required": [
+                        "matches"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.$defs.condition.url.scheme",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": [
+                    "https://plugness.dev/onto/core#defsConditionUrlSchemeGlob",
+                    "https://plugness.dev/onto/core#defsConditionUrlSchemeIn",
+                    "https://plugness.dev/onto/core#defsConditionUrlSchemeMatches",
+                    "https://plugness.dev/onto/core#equals"
+                  ]
+                }
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.url",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": [
+                "https://plugness.dev/onto/core#defsConditionUrlHostGlob",
+                "https://plugness.dev/onto/core#defsConditionUrlHostIn",
+                "https://plugness.dev/onto/core#defsConditionUrlHostMatches",
+                "https://plugness.dev/onto/core#defsConditionUrlPathGlob",
+                "https://plugness.dev/onto/core#defsConditionUrlPathIn",
+                "https://plugness.dev/onto/core#defsConditionUrlPathMatches",
+                "https://plugness.dev/onto/core#defsConditionUrlPortGlob",
+                "https://plugness.dev/onto/core#defsConditionUrlPortIn",
+                "https://plugness.dev/onto/core#defsConditionUrlPortMatches",
+                "https://plugness.dev/onto/core#defsConditionUrlSchemeGlob",
+                "https://plugness.dev/onto/core#defsConditionUrlSchemeIn",
+                "https://plugness.dev/onto/core#defsConditionUrlSchemeMatches",
+                "https://plugness.dev/onto/core#equals"
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "arg": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "equals": {
+                      "type": [
+                        "string",
+                        "integer",
+                        "boolean"
+                      ],
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.equals",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#equals"
+                    },
+                    "pointer": {
+                      "pattern": "^(|/([^~]|~[01])*)$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.pointer",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgPointer"
+                    }
+                  },
+                  "required": [
+                    "equals",
+                    "pointer"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "in": {
+                      "items": {
+                        "type": [
+                          "string",
+                          "integer",
+                          "boolean"
+                        ]
+                      },
+                      "maxItems": 256,
+                      "minItems": 1,
+                      "type": "array",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.in",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgIn"
+                    },
+                    "pointer": {
+                      "pattern": "^(|/([^~]|~[01])*)$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.pointer",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgPointer"
+                    }
+                  },
+                  "required": [
+                    "in",
+                    "pointer"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "glob": {
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.glob",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgGlob",
+                      "x-plugness-type": "Glob"
+                    },
+                    "pointer": {
+                      "pattern": "^(|/([^~]|~[01])*)$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.pointer",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgPointer"
+                    }
+                  },
+                  "required": [
+                    "glob",
+                    "pointer"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "matches": {
+                      "maxLength": 1024,
+                      "minLength": 1,
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.matches",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgMatches",
+                      "x-plugness-type": "Regex"
+                    },
+                    "pointer": {
+                      "pattern": "^(|/([^~]|~[01])*)$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [],
+                      "x-plugness-irPath": "Project.$defs.condition.arg.pointer",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#defsConditionArgPointer"
+                    }
+                  },
+                  "required": [
+                    "matches",
+                    "pointer"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.$defs.condition.arg",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": [
+                "https://plugness.dev/onto/core#defsConditionArgGlob",
+                "https://plugness.dev/onto/core#defsConditionArgIn",
+                "https://plugness.dev/onto/core#defsConditionArgMatches",
+                "https://plugness.dev/onto/core#defsConditionArgPointer",
+                "https://plugness.dev/onto/core#equals"
+              ]
+            }
+          },
+          "required": [
+            "arg"
+          ],
+          "type": "object"
+        }
+      ],
+      "x-plugness-max-condition-depth": 8,
+      "x-plugness-max-condition-nodes": 256
+    }
+  },
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Project.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approvals": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "notify_target"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "notify": {
+                "enum": [
+                  "file",
+                  "webhook"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT"
+                ],
+                "x-plugness-irPath": "Project.spec.approvals.notify",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotify"
+              }
+            },
+            "required": [
+              "notify"
+            ]
+          },
+          "then": {
+            "required": [
+              "notify_target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "notify": {
+                "const": "file",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT"
+                ],
+                "x-plugness-irPath": "Project.spec.approvals.notify",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotify"
+              }
+            },
+            "required": [
+              "notify"
+            ]
+          },
+          "then": {
+            "properties": {
+              "notify_target": {
+                "maxLength": 240,
+                "minLength": 1,
+                "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT"
+                ],
+                "x-plugness-irPath": "Project.spec.approvals.notify_target",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotifyTarget",
+                "x-plugness-type": "ProjectPath"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "notify": {
+                "const": "webhook",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT"
+                ],
+                "x-plugness-irPath": "Project.spec.approvals.notify",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotify"
+              }
+            },
+            "required": [
+              "notify"
+            ]
+          },
+          "then": {
+            "properties": {
+              "notify_target": {
+                "pattern": "^[hH][tT][tT][pP][sS]?://[^@/?#]+([/?#].*)?$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT"
+                ],
+                "x-plugness-irPath": "Project.spec.approvals.notify_target",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotifyTarget",
+                "x-plugness-type": "Url"
+              }
+            }
+          }
+        }
+      ],
+      "default": {},
+      "properties": {
+        "grant_ttl": {
+          "default": "10m",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "ATT"
+          ],
+          "x-plugness-irPath": "Project.spec.approvals.grant_ttl",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsGrantTtl",
+          "x-plugness-type": "Duration"
+        },
+        "notify": {
+          "default": "stdout",
+          "enum": [
+            "stdout",
+            "file",
+            "webhook"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "ATT"
+          ],
+          "x-plugness-irPath": "Project.spec.approvals.notify",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotify"
+        },
+        "notify_target": {
+          "minLength": 1,
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "ATT"
+          ],
+          "x-plugness-irPath": "Project.spec.approvals.notify_target",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsNotifyTarget"
+        },
+        "timeout": {
+          "default": "15m",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "ATT"
+          ],
+          "x-plugness-irPath": "Project.spec.approvals.timeout",
+          "x-plugness-mutability": "free",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#approvalsTimeout",
+          "x-plugness-type": "Duration"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "ATT"
+      ],
+      "x-plugness-irPath": "Project.spec.approvals",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#approvalsGrantTtl",
+        "https://plugness.dev/onto/core#approvalsNotify",
+        "https://plugness.dev/onto/core#approvalsNotifyTarget",
+        "https://plugness.dev/onto/core#approvalsTimeout"
+      ]
+    },
+    "backends": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "artifact": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.artifact.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsArtifactExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.artifact.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.artifact",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsArtifactExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "cache": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.cache.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsCacheExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.cache.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.cache",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsCacheExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "classifier": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.classifier.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsClassifierExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.classifier.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.classifier",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsClassifierExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "index": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.index.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsIndexExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.index.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.index",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsIndexExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "ledger": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.ledger.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsLedgerExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.ledger.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.ledger",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsLedgerExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "live": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.live.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsLiveExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.live.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.live",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsLiveExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "metrics": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.metrics.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsMetricsExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.metrics.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.metrics",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsMetricsExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "notifier": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.notifier.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsNotifierExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.notifier.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.notifier",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsNotifierExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "queue": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.queue.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsQueueExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.queue.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.queue",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsQueueExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "scanner": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.scanner.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsScannerExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.scanner.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.scanner",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsScannerExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "secret": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.secret.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsSecretExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.secret.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.secret",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsSecretExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        },
+        "trail": {
+          "additionalProperties": false,
+          "properties": {
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.trail.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#backendsTrailExtension",
+              "x-plugness-type": "Name"
+            },
+            "options": {
+              "additionalProperties": false,
+              "default": {},
+              "maxProperties": 32,
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-type": "string"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.backends.trail.options",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#options"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Project.spec.backends.trail",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#backendsTrailExtension",
+            "https://plugness.dev/onto/core#options"
+          ]
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "ART",
+        "ATT",
+        "CRB",
+        "HUB",
+        "ISH",
+        "KIX",
+        "LDG",
+        "LIV",
+        "OSH",
+        "RCH",
+        "TRL",
+        "WCH"
+      ],
+      "x-plugness-irPath": "Project.spec.backends",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#backend"
+    },
+    "classes": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[\\s\\S]*$": {
+          "additionalProperties": false,
+          "properties": {
+            "effort": {
+              "maxLength": 32,
+              "minLength": 1,
+              "type": "string",
+              "x-plugness-apply": "P2",
+              "x-plugness-component": [
+                "CLS"
+              ],
+              "x-plugness-irPath": "Project.spec.classes{}.effort",
+              "x-plugness-mutability": "approval",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#effort"
+            },
+            "max_turns": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer",
+              "x-plugness-apply": "P2",
+              "x-plugness-component": [
+                "CLS"
+              ],
+              "x-plugness-irPath": "Project.spec.classes{}.max_turns",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "tighten",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#maxTurns"
+            },
+            "model": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string",
+              "x-plugness-apply": "P2",
+              "x-plugness-component": [
+                "CLS"
+              ],
+              "x-plugness-irPath": "Project.spec.classes{}.model",
+              "x-plugness-mutability": "approval",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#model"
+            }
+          },
+          "required": [
+            "model",
+            "max_turns"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-type": "Name"
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "CLS"
+      ],
+      "x-plugness-irPath": "Project.spec.classes",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#hasClass"
+    },
+    "control": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "allow": {
+          "default": [
+            "stop",
+            "pause",
+            "resume",
+            "steer",
+            "change-class"
+          ],
+          "items": {
+            "enum": [
+              "stop",
+              "pause",
+              "resume",
+              "steer",
+              "change-class"
+            ],
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "CTL"
+          ],
+          "x-plugness-irPath": "Project.spec.control.allow",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#controlAllow"
+        },
+        "issuers": {
+          "default": [
+            "operator"
+          ],
+          "items": {
+            "enum": [
+              "operator",
+              "main_agent",
+              "library"
+            ],
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "CTL"
+          ],
+          "x-plugness-irPath": "Project.spec.control.issuers",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#controlIssuers"
+        },
+        "stop_grace": {
+          "default": "10s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CTL"
+          ],
+          "x-plugness-irPath": "Project.spec.control.stop_grace",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#controlStopGrace",
+          "x-plugness-type": "Duration"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "CTL"
+      ],
+      "x-plugness-irPath": "Project.spec.control",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#controlAllow",
+        "https://plugness.dev/onto/core#controlIssuers",
+        "https://plugness.dev/onto/core#controlStopGrace"
+      ]
+    },
+    "default_domain": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "DOM"
+      ],
+      "x-plugness-irPath": "Project.spec.default_domain",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#defaultDomain",
+      "x-plugness-type": "DomainId"
+    },
+    "domains": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [],
+            "x-plugness-irPath": "Project.spec.domains[].id",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#id",
+            "x-plugness-type": "DomainId"
+          },
+          "paths": {
+            "default": [
+              "."
+            ],
+            "items": {
+              "maxLength": 240,
+              "minLength": 1,
+              "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "ProjectPath"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P4",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "DOM",
+              "WCL"
+            ],
+            "x-plugness-irPath": "Project.spec.domains[].paths",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#domainPath"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "DOM"
+      ],
+      "x-plugness-irPath": "Project.spec.domains",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#hasDomain",
+      "x-plugness-unique-key": "id"
+    },
+    "hooks": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "observe_fail_open": {
+          "default": false,
+          "type": "boolean",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "TRL"
+          ],
+          "x-plugness-irPath": "Project.spec.hooks.observe_fail_open",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hooksObserveFailOpen"
+        },
+        "timeout": {
+          "default": "2s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "POL",
+            "TRL"
+          ],
+          "x-plugness-irPath": "Project.spec.hooks.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hooksTimeout",
+          "x-plugness-type": "Duration"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "POL",
+        "TRL"
+      ],
+      "x-plugness-irPath": "Project.spec.hooks",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#hooksObserveFailOpen",
+        "https://plugness.dev/onto/core#hooksTimeout"
+      ]
+    },
+    "limits": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "budget": {
+          "additionalProperties": false,
+          "properties": {
+            "day_usd": {
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "BUD"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.budget.day_usd",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsBudgetDayUsd",
+              "x-plugness-type": "UsdAmount"
+            },
+            "domain_usd": {
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "BUD"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.budget.domain_usd",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsBudgetDomainUsd",
+              "x-plugness-type": "UsdAmount"
+            },
+            "session_usd": {
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "BUD"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.budget.session_usd",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsBudgetSessionUsd",
+              "x-plugness-type": "UsdAmount"
+            },
+            "task_usd": {
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "BUD"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.budget.task_usd",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsBudgetTaskUsd",
+              "x-plugness-type": "UsdAmount"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "BUD"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.budget",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#limitsBudgetDayUsd",
+            "https://plugness.dev/onto/core#limitsBudgetDomainUsd",
+            "https://plugness.dev/onto/core#limitsBudgetSessionUsd",
+            "https://plugness.dev/onto/core#limitsBudgetTaskUsd"
+          ]
+        },
+        "deny_rules": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "decide": {
+                "enum": [
+                  "deny"
+                ],
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ATT",
+                  "CRB",
+                  "POL"
+                ],
+                "x-plugness-irPath": "Project.spec.limits.deny_rules[].decide",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#decide"
+              },
+              "id": {
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "CRB",
+                  "POL"
+                ],
+                "x-plugness-irPath": "Project.spec.limits.deny_rules[].id",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#ruleId",
+                "x-plugness-type": "RuleId"
+              },
+              "match": {
+                "$ref": "#/$defs/condition",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "CRB",
+                  "POL"
+                ],
+                "x-plugness-irPath": "Project.spec.limits.deny_rules[].match",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#match"
+              },
+              "reason": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "CRB",
+                  "POL"
+                ],
+                "x-plugness-irPath": "Project.spec.limits.deny_rules[].reason",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#reason"
+              },
+              "tool": {
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]{1,128}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "CRB",
+                  "POL"
+                ],
+                "x-plugness-irPath": "Project.spec.limits.deny_rules[].tool",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#appliesTo",
+                "x-plugness-type": "ToolName"
+              }
+            },
+            "required": [
+              "id",
+              "tool",
+              "decide"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CRB",
+            "POL"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.deny_rules",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsDenyRules",
+          "x-plugness-unique-key": "id"
+        },
+        "fence": {
+          "additionalProperties": false,
+          "properties": {
+            "fs": {
+              "enum": [
+                "read_only",
+                "workcell",
+                "paths"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "FNC"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.fence.fs",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsFenceFs"
+            },
+            "shell": {
+              "enum": [
+                "on",
+                "off"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "FNC"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.fence.shell",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsFenceShell"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.fence",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#limitsFenceFs",
+            "https://plugness.dev/onto/core#limitsFenceShell"
+          ]
+        },
+        "link_depth": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "LNK"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.link_depth",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsLinkDepth"
+        },
+        "max_turns": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CLS"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.max_turns",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsMaxTurns"
+        },
+        "net": {
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "items": {
+                "maxLength": 255,
+                "pattern": "^[a-z0-9.*:-]+$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-type": "HostPattern"
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true,
+              "x-plugness-apply": "P4",
+              "x-plugness-collection": "set",
+              "x-plugness-component": [
+                "EGR"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.net.allow",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsNetAllow"
+            },
+            "max_response_bytes": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "EGR"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.net.max_response_bytes",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsNetMaxResponseBytes"
+            },
+            "web": {
+              "enum": [
+                "on",
+                "off"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "WEB"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.net.web",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsNetWeb"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "EGR",
+            "WEB"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.net",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#limitsNetAllow",
+            "https://plugness.dev/onto/core#limitsNetMaxResponseBytes",
+            "https://plugness.dev/onto/core#limitsNetWeb"
+          ]
+        },
+        "requires": {
+          "additionalProperties": false,
+          "properties": {
+            "egress": {
+              "pattern": "^L[0-3]$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "EGR"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.requires.egress",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsRequiresEgress",
+              "x-plugness-type": "Level"
+            },
+            "fence": {
+              "pattern": "^L[0-3]$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "FNC"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.requires.fence",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsRequiresFence",
+              "x-plugness-type": "Level"
+            },
+            "policy": {
+              "pattern": "^L[0-3]$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "POL"
+              ],
+              "x-plugness-irPath": "Project.spec.limits.requires.policy",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsRequiresPolicy",
+              "x-plugness-type": "Level"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "EGR",
+            "FNC",
+            "POL"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.requires",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#limitsRequiresEgress",
+            "https://plugness.dev/onto/core#limitsRequiresFence",
+            "https://plugness.dev/onto/core#limitsRequiresPolicy"
+          ]
+        },
+        "tools": {
+          "items": {
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]{1,128}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-type": "ToolName"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "DSP",
+            "TPT"
+          ],
+          "x-plugness-irPath": "Project.spec.limits.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#limitsTools"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "BUD",
+        "CLS",
+        "CRB",
+        "DSP",
+        "EGR",
+        "FNC",
+        "LNK",
+        "POL",
+        "TPT",
+        "WEB"
+      ],
+      "x-plugness-irPath": "Project.spec.limits",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#limitsBudgetDayUsd",
+        "https://plugness.dev/onto/core#limitsBudgetDomainUsd",
+        "https://plugness.dev/onto/core#limitsBudgetSessionUsd",
+        "https://plugness.dev/onto/core#limitsBudgetTaskUsd",
+        "https://plugness.dev/onto/core#limitsDenyRules",
+        "https://plugness.dev/onto/core#limitsFenceFs",
+        "https://plugness.dev/onto/core#limitsFenceShell",
+        "https://plugness.dev/onto/core#limitsLinkDepth",
+        "https://plugness.dev/onto/core#limitsMaxTurns",
+        "https://plugness.dev/onto/core#limitsNetAllow",
+        "https://plugness.dev/onto/core#limitsNetMaxResponseBytes",
+        "https://plugness.dev/onto/core#limitsNetWeb",
+        "https://plugness.dev/onto/core#limitsRequiresEgress",
+        "https://plugness.dev/onto/core#limitsRequiresFence",
+        "https://plugness.dev/onto/core#limitsRequiresPolicy",
+        "https://plugness.dev/onto/core#limitsTools"
+      ]
+    },
+    "requires": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "egress": {
+          "default": "L1",
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "EGR",
+            "WEB"
+          ],
+          "x-plugness-irPath": "Project.spec.requires.egress",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresEgress",
+          "x-plugness-type": "Level"
+        },
+        "fence": {
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Project.spec.requires.fence",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresFence",
+          "x-plugness-type": "Level"
+        },
+        "hosts": {
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "claude": {
+              "additionalProperties": false,
+              "properties": {
+                "max": {
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.spec.requires.hosts.claude.max",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresHostsClaudeMax",
+                  "x-plugness-type": "Semver"
+                },
+                "min": {
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.spec.requires.hosts.claude.min",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresHostsClaudeMin",
+                  "x-plugness-type": "Semver"
+                }
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.requires.hosts.claude",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": [
+                "https://plugness.dev/onto/core#requiresHostsClaudeMax",
+                "https://plugness.dev/onto/core#requiresHostsClaudeMin"
+              ]
+            },
+            "codex": {
+              "additionalProperties": false,
+              "properties": {
+                "max": {
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.spec.requires.hosts.codex.max",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresHostsCodexMax",
+                  "x-plugness-type": "Semver"
+                },
+                "min": {
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-component": [],
+                  "x-plugness-irPath": "Project.spec.requires.hosts.codex.min",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresHostsCodexMin",
+                  "x-plugness-type": "Semver"
+                }
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [],
+              "x-plugness-irPath": "Project.spec.requires.hosts.codex",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": [
+                "https://plugness.dev/onto/core#requiresHostsCodexMax",
+                "https://plugness.dev/onto/core#requiresHostsCodexMin"
+              ]
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR"
+          ],
+          "x-plugness-irPath": "Project.spec.requires.hosts",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresHost"
+        },
+        "policy": {
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "POL"
+          ],
+          "x-plugness-irPath": "Project.spec.requires.policy",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresPolicy",
+          "x-plugness-type": "Level"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "EGR",
+        "FNC",
+        "FPR",
+        "POL",
+        "WEB"
+      ],
+      "x-plugness-irPath": "Project.spec.requires",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#requiresEgress",
+        "https://plugness.dev/onto/core#requiresFence",
+        "https://plugness.dev/onto/core#requiresHost",
+        "https://plugness.dev/onto/core#requiresPolicy"
+      ]
+    },
+    "retention": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "ledger": {
+          "default": "365d",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "LDG"
+          ],
+          "x-plugness-irPath": "Project.spec.retention.ledger",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#retentionLedger",
+          "x-plugness-type": "Duration"
+        },
+        "payload": {
+          "default": "redacted",
+          "enum": [
+            "full",
+            "redacted",
+            "hash_only"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "SVL",
+            "TRL"
+          ],
+          "x-plugness-irPath": "Project.spec.retention.payload",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#retentionPayload"
+        },
+        "sessions": {
+          "default": "30d",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "SVL"
+          ],
+          "x-plugness-irPath": "Project.spec.retention.sessions",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#retentionSessions",
+          "x-plugness-type": "Duration"
+        },
+        "trail": {
+          "default": "365d",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "TRL"
+          ],
+          "x-plugness-irPath": "Project.spec.retention.trail",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#retentionTrail",
+          "x-plugness-type": "Duration"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "LDG",
+        "SVL",
+        "TRL"
+      ],
+      "x-plugness-irPath": "Project.spec.retention",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#retentionLedger",
+        "https://plugness.dev/onto/core#retentionPayload",
+        "https://plugness.dev/onto/core#retentionSessions",
+        "https://plugness.dev/onto/core#retentionTrail"
+      ]
+    },
+    "workcell": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "mode": {
+          "default": "auto",
+          "enum": [
+            "worktree",
+            "copy",
+            "auto"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "WCL"
+          ],
+          "x-plugness-irPath": "Project.spec.workcell.mode",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#workcellMode"
+        },
+        "root": {
+          "default": ".plugness/state/workcells",
+          "maxLength": 240,
+          "minLength": 1,
+          "not": {
+            "enum": [
+              ".",
+              "./"
+            ]
+          },
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "WCL"
+          ],
+          "x-plugness-irPath": "Project.spec.workcell.root",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#workcellRoot",
+          "x-plugness-type": "ProjectPath"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "WCL"
+      ],
+      "x-plugness-irPath": "Project.spec.workcell",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#workcellMode",
+        "https://plugness.dev/onto/core#workcellRoot"
+      ]
+    }
+  },
+  "required": [
+    "domains",
+    "classes"
+  ],
+  "title": "Project spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

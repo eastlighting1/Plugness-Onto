@@ -1,0 +1,11 @@
+PREFIX plg: <https://plugness.dev/onto/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?bp ?tool WHERE {
+  ?bp a/rdfs:subClassOf* plg:Blueprint ; plg:uses ?tool .
+  FILTER NOT EXISTS {
+    ?r a plg:Rule ; plg:appliesTo ?x .
+    ?tool (rdf:type/rdfs:subClassOf*)? ?x .
+  }
+}
+ORDER BY ?bp ?tool

@@ -1,0 +1,22 @@
+[
+  [
+    "<https://example.org/acme#coder>",
+    "<https://example.org/acme#coder>",
+    "<https://example.org/acme#SendEmail>"
+  ],
+  [
+    "<https://example.org/acme#lead>",
+    "<https://example.org/acme#coder>",
+    "<https://example.org/acme#SendEmail>"
+  ],
+  [
+    "<https://example.org/acme#lead>",
+    "<https://example.org/acme#lead>",
+    "\"on\""
+  ],
+  [
+    "<https://example.org/acme#scribe>",
+    "<https://example.org/acme#scribe>",
+    "\"on\""
+  ]
+]

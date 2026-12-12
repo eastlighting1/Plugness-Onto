@@ -1,0 +1,8 @@
+{
+  "kind": "Shield",
+  "path": "spec.input.classifier",
+  "value": {
+    "block_threshold": 200,
+    "flag_threshold": 100
+  }
+}

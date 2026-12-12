@@ -1,0 +1,31 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools",
+  "value": [
+    {
+      "description": "Field coverage tool.",
+      "idempotency": {
+        "key": "request_id"
+      },
+      "input": {
+        "properties": {
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "max_bytes": 4096,
+      "max_rows": 100,
+      "name": "run",
+      "query": "SELECT 1 AS output",
+      "returns": [
+        "output"
+      ],
+      "status": {
+        "query": "SELECT 1 AS output"
+      },
+      "write": true
+    }
+  ]
+}

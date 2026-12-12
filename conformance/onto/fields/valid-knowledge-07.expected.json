@@ -1,0 +1,5 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.chunking.max_lines",
+  "value": 40
+}

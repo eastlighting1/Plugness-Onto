@@ -1,0 +1,5 @@
+{
+  "kind": "Budget",
+  "path": "spec.pricing.models{}.input_per_mtok",
+  "value": "1"
+}

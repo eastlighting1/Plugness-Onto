@@ -1,0 +1,5 @@
+{
+  "kind": "Extension",
+  "path": "spec.startup_timeout",
+  "value": "5s"
+}

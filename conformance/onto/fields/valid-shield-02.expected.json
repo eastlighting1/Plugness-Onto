@@ -1,0 +1,24 @@
+{
+  "kind": "Shield",
+  "path": "spec.input",
+  "value": {
+    "allowed_mime": [
+      "text/plain"
+    ],
+    "classifier": {
+      "block_threshold": 200,
+      "flag_threshold": 100
+    },
+    "max_bytes": 4096,
+    "patterns": [
+      {
+        "action": "flag",
+        "applies_to": [
+          "user"
+        ],
+        "id": "flag",
+        "regex": "danger"
+      }
+    ]
+  }
+}

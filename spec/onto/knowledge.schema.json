@@ -1,0 +1,271 @@
+{
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Knowledge.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "chunking": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "max_lines": {
+          "default": 40,
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.chunking.max_lines",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#chunkingMaxLines"
+        },
+        "overlap_lines": {
+          "default": 5,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.chunking.overlap_lines",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#chunkingOverlapLines"
+        },
+        "strategy": {
+          "default": "lines",
+          "enum": [
+            "lines",
+            "paragraphs",
+            "headings"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.chunking.strategy",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#chunkingStrategy"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Knowledge.spec.chunking",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#chunkingMaxLines",
+        "https://plugness.dev/onto/core#chunkingOverlapLines",
+        "https://plugness.dev/onto/core#chunkingStrategy"
+      ]
+    },
+    "max_file_bytes": {
+      "default": 1048576,
+      "maximum": 134217728,
+      "minimum": 1,
+      "type": "integer",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Knowledge.spec.max_file_bytes",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#maxFileBytes"
+    },
+    "pin": {
+      "additionalProperties": false,
+      "properties": {
+        "index_version": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.pin.index_version",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#pinIndexVersion"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Knowledge.spec.pin",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#pinIndexVersion"
+    },
+    "search": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "min_score": {
+          "default": 0,
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.search.min_score",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#searchMinScore"
+        },
+        "mode": {
+          "default": "keyword",
+          "enum": [
+            "keyword",
+            "vector",
+            "hybrid"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.search.mode",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#searchMode"
+        },
+        "snippet_max_chars": {
+          "default": 800,
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.search.snippet_max_chars",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#searchSnippetMaxChars"
+        },
+        "top_k": {
+          "default": 5,
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "KIX"
+          ],
+          "x-plugness-irPath": "Knowledge.spec.search.top_k",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#searchTopK"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Knowledge.spec.search",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#searchMinScore",
+        "https://plugness.dev/onto/core#searchMode",
+        "https://plugness.dev/onto/core#searchSnippetMaxChars",
+        "https://plugness.dev/onto/core#searchTopK"
+      ]
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "exclude": {
+            "default": [],
+            "items": {
+              "maxLength": 512,
+              "minLength": 1,
+              "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Glob"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P4",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "KIX"
+            ],
+            "x-plugness-irPath": "Knowledge.spec.sources[].exclude",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#sourceExclude"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "KIX"
+            ],
+            "x-plugness-irPath": "Knowledge.spec.sources[].id",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#sourceId",
+            "x-plugness-type": "RuleId"
+          },
+          "paths": {
+            "items": {
+              "maxLength": 512,
+              "minLength": 1,
+              "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Glob"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P4",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "KIX"
+            ],
+            "x-plugness-irPath": "Knowledge.spec.sources[].paths",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#sourcePath"
+          }
+        },
+        "required": [
+          "id",
+          "paths"
+        ],
+        "type": "object",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Knowledge.spec.sources",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#source",
+      "x-plugness-unique-key": "id"
+    }
+  },
+  "required": [
+    "sources"
+  ],
+  "title": "Knowledge spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

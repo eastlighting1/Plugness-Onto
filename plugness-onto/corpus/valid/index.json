@@ -1,0 +1,1093 @@
+{
+  "meaning": "References to the existing checked corpus, no duplicated fixtures",
+  "cases": [
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-18.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-18.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-19.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-19.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-20.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-20.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-21.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-21.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-22.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-22.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-23.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-23.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-24.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-24.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-25.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-25.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-26.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-26.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-27.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-27.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-28.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-28.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-29.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-29.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-30.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-30.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-31.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-31.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-32.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-32.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-33.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-33.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-34.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-34.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-35.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-35.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-36.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-36.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-blueprint-37.expected.json",
+      "input": "../../../conformance/onto/fields/valid-blueprint-37.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-brief-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-brief-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-budget-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-budget-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-cache-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-cache-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-cache-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-cache-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-cache-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-cache-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-cache-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-cache-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-check-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-check-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-18.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-18.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-19.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-19.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-20.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-20.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-21.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-21.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-22.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-22.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-23.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-23.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-24.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-24.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-25.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-25.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-26.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-26.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-27.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-27.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-28.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-28.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-29.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-29.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-30.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-30.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-31.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-31.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-32.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-32.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-33.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-33.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-34.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-34.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-35.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-35.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-36.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-36.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-37.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-37.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-38.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-38.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-39.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-39.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-40.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-40.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-41.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-41.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-connector-42.expected.json",
+      "input": "../../../conformance/onto/fields/valid-connector-42.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-egress-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-egress-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-extension-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-extension-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-knowledge-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-knowledge-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-operations-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-operations-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-policy-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-policy-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-18.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-18.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-19.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-19.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-20.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-20.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-21.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-21.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-22.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-22.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-23.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-23.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-24.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-24.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-25.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-25.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-26.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-26.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-27.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-27.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-28.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-28.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-29.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-29.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-30.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-30.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-31.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-31.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-32.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-32.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-33.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-33.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-34.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-34.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-35.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-35.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-36.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-36.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-37.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-37.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-38.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-38.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-39.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-39.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-40.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-40.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-41.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-41.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-42.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-42.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-43.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-43.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-44.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-44.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-45.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-45.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-46.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-46.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-47.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-47.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-project-48.expected.json",
+      "input": "../../../conformance/onto/fields/valid-project-48.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-18.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-18.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-19.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-19.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-routes-20.expected.json",
+      "input": "../../../conformance/onto/fields/valid-routes-20.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-13.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-14.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-14.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-15.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-15.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-16.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-16.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-17.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-17.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-18.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-18.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-shield-19.expected.json",
+      "input": "../../../conformance/onto/fields/valid-shield-19.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-01.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-01.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-02.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-02.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-03.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-03.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-04.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-04.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-05.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-05.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-06.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-06.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-07.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-07.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-08.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-08.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-09.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-09.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-10.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-10.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-11.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-11.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-12.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-12.ttl"
+    },
+    {
+      "expected": "../../../conformance/onto/fields/valid-watch-13.expected.json",
+      "input": "../../../conformance/onto/fields/valid-watch-13.ttl"
+    }
+  ]
+}

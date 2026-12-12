@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].ok_exit",
+  "value": [
+    0
+  ]
+}

@@ -1,0 +1,1 @@
+{"kind":"Blueprint","path":"spec.use","expanded":{"fence":{"fs":"read_only","shell":"off","net":"off"},"tools":["Read"]}}

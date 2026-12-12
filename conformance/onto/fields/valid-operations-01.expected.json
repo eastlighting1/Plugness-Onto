@@ -1,0 +1,16 @@
+{
+  "kind": "Operations",
+  "path": "spec.dispatch",
+  "value": {
+    "heartbeat": "1m",
+    "lease": "3m",
+    "max_concurrent": 2,
+    "policies": [
+      {
+        "blueprint": "sample",
+        "id": "dispatch",
+        "min_queue": 2
+      }
+    ]
+  }
+}

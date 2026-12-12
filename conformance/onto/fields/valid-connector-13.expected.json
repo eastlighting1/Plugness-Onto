@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].status",
+  "value": {
+    "query": "SELECT 1 AS output"
+  }
+}

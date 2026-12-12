@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:demo a plg:Project ; plg:hasDomain ex:main ; plg:defaultDomain ex:main ; plg:hasClass ex:standard .
+ex:main a plg:Domain ; plg:domainPath "." .
+ex:standard a plg:Class ; plg:model "m" ; plg:maxTurns 20 .
+ex:worker a plg:Blueprint ; plg:instructions "Complete the task." ; plg:uses ex:Read .
+ex:Read a plg:ReadTool ; plg:toolName "Read" .
+ex:demo plg:include "../outside.ttl" .

@@ -1,0 +1,9 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.secrets",
+  "value": {
+    "sample": [
+      "secret://token"
+    ]
+  }
+}

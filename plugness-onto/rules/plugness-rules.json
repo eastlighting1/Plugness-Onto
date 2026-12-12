@@ -1,0 +1,191 @@
+[
+  {
+    "id": "R1",
+    "name": "subclass type",
+    "premises": "`(?c rdfs:subClassOf ?d)`, `(?x a ?c)`",
+    "conclusion": "`(?x a ?d)`",
+    "condition": ""
+  },
+  {
+    "id": "R2",
+    "name": "subclass transitive",
+    "premises": "`(?c rdfs:subClassOf ?d)`, `(?d rdfs:subClassOf ?e)`",
+    "conclusion": "`(?c rdfs:subClassOf ?e)`",
+    "condition": ""
+  },
+  {
+    "id": "R3",
+    "name": "subproperty transitive",
+    "premises": "`(?p rdfs:subPropertyOf ?q)`, `(?q rdfs:subPropertyOf ?r)`",
+    "conclusion": "`(?p rdfs:subPropertyOf ?r)`",
+    "condition": ""
+  },
+  {
+    "id": "R4",
+    "name": "subproperty propagation",
+    "premises": "`(?p rdfs:subPropertyOf ?q)`, `(?x ?p ?y)`",
+    "conclusion": "`(?x ?q ?y)`",
+    "condition": "`?q` is not a property of the `plg:` namespace that is single-valued (checked by post shapes)"
+  },
+  {
+    "id": "R5",
+    "name": "domain",
+    "premises": "`(?p rdfs:domain ?c)`, `(?x ?p ?y)`",
+    "conclusion": "`(?x a ?c)`",
+    "condition": "not `Kind(?c)`; else the conclusion is dropped and PLG-5204 is reported"
+  },
+  {
+    "id": "R6",
+    "name": "range",
+    "premises": "`(?p rdfs:range ?c)`, `(?x ?p ?y)`",
+    "conclusion": "`(?y a ?c)`",
+    "condition": "`?y` is not a literal; not `Kind(?c)`; else dropped and PLG-5204"
+  },
+  {
+    "id": "R7",
+    "name": "transitive closure",
+    "premises": "`(?p a owl:TransitiveProperty)`, `(?x ?p ?y)`, `(?y ?p ?z)`",
+    "conclusion": "`(?x ?p ?z)`",
+    "condition": "The shipped transitive properties are `plg:inheritsFrom`, `plg:stricterThan`, `plg:levelBelow`, `plg:moreSensitiveThan`, `plg:reaches`"
+  },
+  {
+    "id": "R8",
+    "name": "effect from class",
+    "premises": "`(?t a ?c)`, `(?c plg:impliesEffect ?e)`",
+    "conclusion": "`(?t plg:hasEffect ?e)`",
+    "condition": "`(?t a plg:Tool)`"
+  },
+  {
+    "id": "R9",
+    "name": "data class from class",
+    "premises": "`(?t a ?c)`, `(?c plg:impliesData ?d)`",
+    "conclusion": "`(?t plg:touchesData ?d)`",
+    "condition": "`(?t a plg:Tool)`"
+  },
+  {
+    "id": "R10",
+    "name": "level from class",
+    "premises": "`(?t a ?c)`, `(?c ?q ?l)`",
+    "conclusion": "`(?t ?q ?l)`",
+    "condition": "`?q` in {`plg:toolRequiresEgress`, `plg:toolRequiresFence`, `plg:toolRequiresPolicy`}; `(?t a plg:Tool)`"
+  },
+  {
+    "id": "R11",
+    "name": "connector tool owner",
+    "premises": "`(?k plg:hasTool ?t)`",
+    "conclusion": "`(?t plg:ofConnector ?k)`",
+    "condition": ""
+  },
+  {
+    "id": "R12",
+    "name": "connector write effect",
+    "premises": "`(?t plg:toolWrite \"true\"^^xsd:boolean)`",
+    "conclusion": "`(?t plg:hasEffect plg:EffectWrites)`",
+    "condition": ""
+  },
+  {
+    "id": "R13",
+    "name": "blueprint effect",
+    "premises": "`(?b plg:uses ?t)`, `(?t plg:hasEffect ?e)`",
+    "conclusion": "`(?b plg:canEffect ?e)`",
+    "condition": ""
+  },
+  {
+    "id": "R14",
+    "name": "blueprint data",
+    "premises": "`(?b plg:uses ?t)`, `(?t plg:touchesData ?d)`",
+    "conclusion": "`(?b plg:canTouch ?d)`",
+    "condition": ""
+  },
+  {
+    "id": "R15",
+    "name": "level requirement",
+    "premises": "`(?b plg:uses ?t)`, `(?t ?q ?l)`",
+    "conclusion": "`(?b ?r ?l)`",
+    "condition": "Pairs (q, r): (`plg:toolRequiresEgress`, `plg:derivedRequiresEgress`), (`plg:toolRequiresFence`, `plg:derivedRequiresFence`), (`plg:toolRequiresPolicy`, `plg:derivedRequiresPolicy`)"
+  },
+  {
+    "id": "R16",
+    "name": "delegation edge",
+    "premises": "`(?b plg:delegate ?x)`, `(?x plg:delegateTo ?c)`",
+    "conclusion": "`(?b plg:delegatesTo ?c)`",
+    "condition": ""
+  },
+  {
+    "id": "R17a",
+    "name": "reach by delegation",
+    "premises": "`(?b plg:delegatesTo ?c)`",
+    "conclusion": "`(?b plg:reaches ?c)`",
+    "condition": ""
+  },
+  {
+    "id": "R17b",
+    "name": "reach by link",
+    "premises": "`(?b plg:linksTo ?c)`",
+    "conclusion": "`(?b plg:reaches ?c)`",
+    "condition": ""
+  },
+  {
+    "id": "R18a",
+    "name": "own effect reach",
+    "premises": "`(?b plg:canEffect ?e)`",
+    "conclusion": "`(?b plg:canReachEffect ?e)`",
+    "condition": ""
+  },
+  {
+    "id": "R18b",
+    "name": "reached effect",
+    "premises": "`(?b plg:reaches ?c)`, `(?c plg:canEffect ?e)`",
+    "conclusion": "`(?b plg:canReachEffect ?e)`",
+    "condition": ""
+  },
+  {
+    "id": "R19",
+    "name": "domain membership inverse",
+    "premises": "`(?b plg:inDomain ?d)`",
+    "conclusion": "`(?d plg:hasMember ?b)`",
+    "condition": ""
+  },
+  {
+    "id": "R20",
+    "name": "domain inheritance",
+    "premises": "`(?b plg:inheritsFrom ?p)`, `(?p plg:inDomain ?d)`",
+    "conclusion": "`(?b plg:inDomain ?d)`",
+    "condition": ""
+  },
+  {
+    "id": "R21",
+    "name": "strictness key",
+    "premises": "`(?r plg:decide ?d)`, `(?d plg:strictnessRank ?n)`",
+    "conclusion": "`(?r plg:strictnessKey ?n)`",
+    "condition": ""
+  },
+  {
+    "id": "R22a",
+    "name": "scope self",
+    "premises": "`(?r plg:scope ?b)`",
+    "conclusion": "`(?r plg:scopeResolved ?b)`",
+    "condition": ""
+  },
+  {
+    "id": "R22b",
+    "name": "scope by inheritance",
+    "premises": "`(?r plg:scope ?b)`, `(?c plg:inheritsFrom ?b)`",
+    "conclusion": "`(?r plg:scopeResolved ?c)`",
+    "condition": "`plg:inheritsFrom` is transitive (R7)"
+  },
+  {
+    "id": "R23a",
+    "name": "class target match",
+    "premises": "`(?r plg:appliesTo ?x)`, `(?t a plg:Tool)`, `(?t a ?x)`",
+    "conclusion": "`(?r plg:matchesTool ?t)`",
+    "condition": "`Class(?x)`"
+  },
+  {
+    "id": "R23b",
+    "name": "individual target match",
+    "premises": "`(?r plg:appliesTo ?t)`, `(?t a plg:Tool)`",
+    "conclusion": "`(?r plg:matchesTool ?t)`",
+    "condition": "`?t` is not a class"
+  }
+]

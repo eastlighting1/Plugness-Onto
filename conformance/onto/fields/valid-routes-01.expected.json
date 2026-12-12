@@ -1,0 +1,26 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent",
+  "value": {
+    "classify": {
+      "choices": [
+        "sample"
+      ],
+      "class": "standard",
+      "enabled": true
+    },
+    "keywords": [
+      {
+        "any": [
+          "review"
+        ],
+        "blueprint": "sample",
+        "id": "review"
+      }
+    ],
+    "on_no_match": "reject",
+    "task_types": {
+      "review": "sample"
+    }
+  }
+}

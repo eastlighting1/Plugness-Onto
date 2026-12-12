@@ -1,0 +1,715 @@
+{
+  "Blueprint.spec.budget": [
+    "budget"
+  ],
+  "Blueprint.spec.cache": [
+    "cache"
+  ],
+  "Blueprint.spec.check": [
+    "check"
+  ],
+  "Blueprint.spec.class": [
+    "class"
+  ],
+  "Blueprint.spec.delegate[].task_types": [
+    "delegateTaskType"
+  ],
+  "Blueprint.spec.delegate[].to": [
+    "delegateTo"
+  ],
+  "Blueprint.spec.delegate[].tools": [
+    "delegateTool"
+  ],
+  "Blueprint.spec.domains": [
+    "inDomain"
+  ],
+  "Blueprint.spec.egress": [
+    "egress"
+  ],
+  "Blueprint.spec.fence.fs": [
+    "fenceFs"
+  ],
+  "Blueprint.spec.fence.net": [
+    "fenceNet"
+  ],
+  "Blueprint.spec.fence.paths": [
+    "fencePath"
+  ],
+  "Blueprint.spec.fence.shell": [
+    "fenceShell"
+  ],
+  "Blueprint.spec.handle": [
+    "handle"
+  ],
+  "Blueprint.spec.instructions": [
+    "instructions"
+  ],
+  "Blueprint.spec.knowledge": [
+    "knowledge"
+  ],
+  "Blueprint.spec.links.allow[].to": [
+    "linksTo"
+  ],
+  "Blueprint.spec.links.max_depth": [
+    "linksMaxDepth"
+  ],
+  "Blueprint.spec.on_unavailable": [
+    "onUnavailable"
+  ],
+  "Blueprint.spec.policy": [
+    "policies"
+  ],
+  "Blueprint.spec.purpose": [
+    "purpose"
+  ],
+  "Blueprint.spec.requires.egress": [
+    "requiresEgress"
+  ],
+  "Blueprint.spec.requires.fence": [
+    "requiresFence"
+  ],
+  "Blueprint.spec.requires.policy": [
+    "requiresPolicy"
+  ],
+  "Blueprint.spec.secrets": [
+    "secrets"
+  ],
+  "Blueprint.spec.shared.notes": [
+    "sharedNotes"
+  ],
+  "Blueprint.spec.shared.path": [
+    "sharedPath"
+  ],
+  "Blueprint.spec.shared.write_subdir": [
+    "sharedWriteSubdir"
+  ],
+  "Blueprint.spec.shield": [
+    "shield"
+  ],
+  "Blueprint.spec.tools": [
+    "uses"
+  ],
+  "Blueprint.spec.web": [
+    "web"
+  ],
+  "Brief.spec.from": [
+    "briefFrom"
+  ],
+  "Brief.spec.optional": [
+    "briefOptional"
+  ],
+  "Brief.spec.references": [
+    "briefReference"
+  ],
+  "Brief.spec.required": [
+    "briefRequired"
+  ],
+  "Brief.spec.template": [
+    "briefTemplate"
+  ],
+  "Brief.spec.types": [
+    "briefType"
+  ],
+  "Brief.spec.values": [
+    "briefValue"
+  ],
+  "Budget.spec.limits.day_usd": [
+    "limitDayUsd"
+  ],
+  "Budget.spec.limits.domain_usd": [
+    "limitDomainUsd"
+  ],
+  "Budget.spec.limits.session_usd": [
+    "limitSessionUsd"
+  ],
+  "Budget.spec.limits.task_usd": [
+    "limitTaskUsd"
+  ],
+  "Budget.spec.on_exhausted": [
+    "onExhausted"
+  ],
+  "Budget.spec.pricing.models{}.cache_read_per_mtok": [
+    "priceCacheReadPerMtok"
+  ],
+  "Budget.spec.pricing.models{}.cache_write_per_mtok": [
+    "priceCacheWritePerMtok"
+  ],
+  "Budget.spec.pricing.models{}.input_per_mtok": [
+    "priceInputPerMtok"
+  ],
+  "Budget.spec.pricing.models{}.max_output_tokens": [
+    "priceMaxOutputTokens"
+  ],
+  "Budget.spec.pricing.models{}.output_per_mtok": [
+    "priceOutputPerMtok"
+  ],
+  "Budget.spec.pricing.version": [
+    "pricingVersion"
+  ],
+  "Budget.spec.waiting_timeout": [
+    "waitingTimeout"
+  ],
+  "Cache.spec.data_version": [
+    "dataVersion"
+  ],
+  "Cache.spec.max_entries": [
+    "maxEntries"
+  ],
+  "Cache.spec.task_types": [
+    "cacheTaskType"
+  ],
+  "Cache.spec.ttl": [
+    "ttl"
+  ],
+  "Check.spec.auto_accept": [
+    "autoAccept"
+  ],
+  "Check.spec.commands[].cwd": [
+    "commandCwd"
+  ],
+  "Check.spec.commands[].id": [
+    "commandId"
+  ],
+  "Check.spec.commands[].ok_exit": [
+    "commandOkExit"
+  ],
+  "Check.spec.commands[].run": [
+    "commandRun"
+  ],
+  "Check.spec.commands[].timeout": [
+    "commandTimeout"
+  ],
+  "Check.spec.extensions": [
+    "checkExtension"
+  ],
+  "Check.spec.no_progress.idle_turns": [
+    "noProgressIdleTurns"
+  ],
+  "Check.spec.no_progress.same_call": [
+    "noProgressSameCall"
+  ],
+  "Check.spec.retries": [
+    "retries"
+  ],
+  "Check.spec.schema": [
+    "checkSchema"
+  ],
+  "Connector.spec.auth.header": [
+    "authHeader"
+  ],
+  "Connector.spec.auth.scheme": [
+    "authScheme"
+  ],
+  "Connector.spec.auth.secret": [
+    "authSecret"
+  ],
+  "Connector.spec.base_url": [
+    "baseUrl"
+  ],
+  "Connector.spec.code_sha256": [
+    "codeSha256"
+  ],
+  "Connector.spec.cwd": [
+    "cwd"
+  ],
+  "Connector.spec.driver": [
+    "sqlDriver"
+  ],
+  "Connector.spec.env": [
+    "env"
+  ],
+  "Connector.spec.root": [
+    "fileRoot"
+  ],
+  "Connector.spec.server.env": [
+    "serverEnv"
+  ],
+  "Connector.spec.server.extension": [
+    "serverExtension"
+  ],
+  "Connector.spec.server.run": [
+    "serverRun"
+  ],
+  "Connector.spec.target": [
+    "target"
+  ],
+  "Connector.spec.timeout": [
+    "timeout"
+  ],
+  "Connector.spec.tools[].argv": [
+    "toolArgv"
+  ],
+  "Connector.spec.tools[].body": [
+    "toolBody"
+  ],
+  "Connector.spec.tools[].description": [
+    "toolDescription"
+  ],
+  "Connector.spec.tools[].headers": [
+    "toolHeader"
+  ],
+  "Connector.spec.tools[].idempotency.key": [
+    "idempotencyKey"
+  ],
+  "Connector.spec.tools[].input": [
+    "toolInput"
+  ],
+  "Connector.spec.tools[].max_bytes": [
+    "toolMaxBytes"
+  ],
+  "Connector.spec.tools[].max_rows": [
+    "toolMaxRows"
+  ],
+  "Connector.spec.tools[].method": [
+    "toolMethod"
+  ],
+  "Connector.spec.tools[].name": [
+    "connectorToolName"
+  ],
+  "Connector.spec.tools[].ok_exit": [
+    "toolOkExit"
+  ],
+  "Connector.spec.tools[].op": [
+    "toolOp"
+  ],
+  "Connector.spec.tools[].output": [
+    "toolOutput"
+  ],
+  "Connector.spec.tools[].params": [
+    "toolParam"
+  ],
+  "Connector.spec.tools[].path": [
+    "toolPath"
+  ],
+  "Connector.spec.tools[].query": [
+    "toolQuery"
+  ],
+  "Connector.spec.tools[].returns": [
+    "toolReturns"
+  ],
+  "Connector.spec.tools[].status.params": [
+    "statusParam"
+  ],
+  "Connector.spec.tools[].status.path": [
+    "statusPath"
+  ],
+  "Connector.spec.tools[].status.query": [
+    "statusQuery"
+  ],
+  "Connector.spec.tools[].write": [
+    "toolWrite"
+  ],
+  "Connector.spec.transport": [
+    "transport"
+  ],
+  "Connector.spec.type": [
+    "connectorType"
+  ],
+  "Egress.spec.allow": [
+    "allowHost"
+  ],
+  "Egress.spec.allow_ip": [
+    "allowIp"
+  ],
+  "Egress.spec.max_request_bytes": [
+    "maxRequestBytes"
+  ],
+  "Egress.spec.max_response_bytes": [
+    "maxResponseBytes"
+  ],
+  "Egress.spec.ports": [
+    "allowPort"
+  ],
+  "Egress.spec.requires": [
+    "requires"
+  ],
+  "Extension.spec.code_sha256": [
+    "codeSha256"
+  ],
+  "Extension.spec.cwd": [
+    "cwd"
+  ],
+  "Extension.spec.env": [
+    "extensionEnv"
+  ],
+  "Extension.spec.mode": [
+    "extensionMode"
+  ],
+  "Extension.spec.protocol": [
+    "protocol"
+  ],
+  "Extension.spec.run": [
+    "extensionRun"
+  ],
+  "Extension.spec.startup_timeout": [
+    "startupTimeout"
+  ],
+  "Extension.spec.timeout": [
+    "timeout"
+  ],
+  "Extension.spec.type": [
+    "extensionType"
+  ],
+  "Knowledge.spec.chunking.max_lines": [
+    "chunkingMaxLines"
+  ],
+  "Knowledge.spec.chunking.overlap_lines": [
+    "chunkingOverlapLines"
+  ],
+  "Knowledge.spec.chunking.strategy": [
+    "chunkingStrategy"
+  ],
+  "Knowledge.spec.max_file_bytes": [
+    "maxFileBytes"
+  ],
+  "Knowledge.spec.pin.index_version": [
+    "pinIndexVersion"
+  ],
+  "Knowledge.spec.search.min_score": [
+    "searchMinScore"
+  ],
+  "Knowledge.spec.search.mode": [
+    "searchMode"
+  ],
+  "Knowledge.spec.search.snippet_max_chars": [
+    "searchSnippetMaxChars"
+  ],
+  "Knowledge.spec.search.top_k": [
+    "searchTopK"
+  ],
+  "Knowledge.spec.sources[].exclude": [
+    "sourceExclude"
+  ],
+  "Knowledge.spec.sources[].id": [
+    "sourceId"
+  ],
+  "Knowledge.spec.sources[].paths": [
+    "sourcePath"
+  ],
+  "Operations.spec.dispatch.heartbeat": [
+    "dispatchHeartbeat"
+  ],
+  "Operations.spec.dispatch.lease": [
+    "dispatchLease"
+  ],
+  "Operations.spec.dispatch.max_concurrent": [
+    "dispatchMaxConcurrent"
+  ],
+  "Operations.spec.dispatch.policies[].blueprint": [
+    "dispatchBlueprint"
+  ],
+  "Operations.spec.dispatch.policies[].id": [
+    "dispatchPolicyId"
+  ],
+  "Operations.spec.dispatch.policies[].min_queue": [
+    "dispatchMinQueue"
+  ],
+  "Operations.spec.scale.idle_timeout": [
+    "scaleIdleTimeout"
+  ],
+  "Operations.spec.scale.interval": [
+    "scaleInterval"
+  ],
+  "Operations.spec.scale.k": [
+    "scaleK"
+  ],
+  "Operations.spec.scale.max": [
+    "scaleMax"
+  ],
+  "Operations.spec.scale.retries.backoff_base": [
+    "scaleBackoffBase"
+  ],
+  "Operations.spec.scale.retries.backoff_cap": [
+    "scaleBackoffCap"
+  ],
+  "Operations.spec.scale.retries.jitter_permille": [
+    "scaleJitterPermille"
+  ],
+  "Operations.spec.scale.retries.max": [
+    "scaleRetriesMax"
+  ],
+  "Policy.spec.extensions": [
+    "policyExtension"
+  ],
+  "Policy.spec.rules[].decide": [
+    "decide"
+  ],
+  "Policy.spec.rules[].id": [
+    "ruleId"
+  ],
+  "Policy.spec.rules[].match": [
+    "match"
+  ],
+  "Policy.spec.rules[].reason": [
+    "reason"
+  ],
+  "Policy.spec.rules[].tool": [
+    "appliesTo"
+  ],
+  "Project.spec.approvals.grant_ttl": [
+    "approvalsGrantTtl"
+  ],
+  "Project.spec.approvals.notify": [
+    "approvalsNotify"
+  ],
+  "Project.spec.approvals.notify_target": [
+    "approvalsNotifyTarget"
+  ],
+  "Project.spec.approvals.timeout": [
+    "approvalsTimeout"
+  ],
+  "Project.spec.backends{}.extension": [
+    "backendExtension",
+    "backendKey"
+  ],
+  "Project.spec.backends{}.options": [
+    "backendOption"
+  ],
+  "Project.spec.classes{}.effort": [
+    "effort"
+  ],
+  "Project.spec.classes{}.max_turns": [
+    "maxTurns"
+  ],
+  "Project.spec.classes{}.model": [
+    "model"
+  ],
+  "Project.spec.control.allow": [
+    "controlAllow"
+  ],
+  "Project.spec.control.issuers": [
+    "controlIssuers"
+  ],
+  "Project.spec.control.stop_grace": [
+    "controlStopGrace"
+  ],
+  "Project.spec.default_domain": [
+    "defaultDomain"
+  ],
+  "Project.spec.domains[].id": [],
+  "Project.spec.domains[].paths": [
+    "domainPath"
+  ],
+  "Project.spec.hooks.observe_fail_open": [
+    "hooksObserveFailOpen"
+  ],
+  "Project.spec.hooks.timeout": [
+    "hooksTimeout"
+  ],
+  "Project.spec.limits.budget.day_usd": [
+    "limitsBudgetDayUsd"
+  ],
+  "Project.spec.limits.budget.domain_usd": [
+    "limitsBudgetDomainUsd"
+  ],
+  "Project.spec.limits.budget.session_usd": [
+    "limitsBudgetSessionUsd"
+  ],
+  "Project.spec.limits.budget.task_usd": [
+    "limitsBudgetTaskUsd"
+  ],
+  "Project.spec.limits.deny_rules[].decide": [
+    "decide"
+  ],
+  "Project.spec.limits.deny_rules[].id": [
+    "ruleId"
+  ],
+  "Project.spec.limits.deny_rules[].match": [
+    "match"
+  ],
+  "Project.spec.limits.deny_rules[].reason": [
+    "reason"
+  ],
+  "Project.spec.limits.deny_rules[].tool": [
+    "appliesTo"
+  ],
+  "Project.spec.limits.fence.fs": [
+    "limitsFenceFs"
+  ],
+  "Project.spec.limits.fence.shell": [
+    "limitsFenceShell"
+  ],
+  "Project.spec.limits.link_depth": [
+    "limitsLinkDepth"
+  ],
+  "Project.spec.limits.max_turns": [
+    "limitsMaxTurns"
+  ],
+  "Project.spec.limits.net.allow": [
+    "limitsNetAllow"
+  ],
+  "Project.spec.limits.net.max_response_bytes": [
+    "limitsNetMaxResponseBytes"
+  ],
+  "Project.spec.limits.net.web": [
+    "limitsNetWeb"
+  ],
+  "Project.spec.limits.requires.egress": [
+    "limitsRequiresEgress"
+  ],
+  "Project.spec.limits.requires.fence": [
+    "limitsRequiresFence"
+  ],
+  "Project.spec.limits.requires.policy": [
+    "limitsRequiresPolicy"
+  ],
+  "Project.spec.limits.tools": [
+    "limitsTools"
+  ],
+  "Project.spec.requires.egress": [
+    "requiresEgress"
+  ],
+  "Project.spec.requires.fence": [
+    "requiresFence"
+  ],
+  "Project.spec.requires.hosts{}.max": [
+    "hostMax"
+  ],
+  "Project.spec.requires.hosts{}.min": [
+    "hostMin"
+  ],
+  "Project.spec.requires.policy": [
+    "requiresPolicy"
+  ],
+  "Project.spec.retention.ledger": [
+    "retentionLedger"
+  ],
+  "Project.spec.retention.payload": [
+    "retentionPayload"
+  ],
+  "Project.spec.retention.sessions": [
+    "retentionSessions"
+  ],
+  "Project.spec.retention.trail": [
+    "retentionTrail"
+  ],
+  "Project.spec.workcell.mode": [
+    "workcellMode"
+  ],
+  "Project.spec.workcell.root": [
+    "workcellRoot"
+  ],
+  "Routes.spec.hub.max_payload_bytes": [
+    "hubMaxPayloadBytes"
+  ],
+  "Routes.spec.hub.queue_limit": [
+    "hubQueueLimit"
+  ],
+  "Routes.spec.hub.routes[].cross_domain": [
+    "routeCrossDomain"
+  ],
+  "Routes.spec.hub.routes[].from": [
+    "routeFrom"
+  ],
+  "Routes.spec.hub.routes[].id": [
+    "routeId"
+  ],
+  "Routes.spec.hub.routes[].to": [
+    "routeTo"
+  ],
+  "Routes.spec.hub.routes[].types": [
+    "routeType"
+  ],
+  "Routes.spec.intent.classify.choices": [
+    "intentClassifyChoice"
+  ],
+  "Routes.spec.intent.classify.class": [
+    "intentClassifyClass"
+  ],
+  "Routes.spec.intent.classify.enabled": [
+    "intentClassifyEnabled"
+  ],
+  "Routes.spec.intent.keywords[].any": [
+    "keywordAny"
+  ],
+  "Routes.spec.intent.keywords[].blueprint": [
+    "keywordBlueprint"
+  ],
+  "Routes.spec.intent.keywords[].id": [
+    "keywordId"
+  ],
+  "Routes.spec.intent.on_no_match": [
+    "intentOnNoMatch"
+  ],
+  "Routes.spec.intent.task_types": [
+    "intentTaskType"
+  ],
+  "Shield.spec.input.allowed_mime": [
+    "inputAllowedMime"
+  ],
+  "Shield.spec.input.classifier.block_threshold": [
+    "inputClassifierBlockThreshold"
+  ],
+  "Shield.spec.input.classifier.flag_threshold": [
+    "inputClassifierFlagThreshold"
+  ],
+  "Shield.spec.input.max_bytes": [
+    "inputMaxBytes"
+  ],
+  "Shield.spec.input.patterns[].action": [
+    "patternAction"
+  ],
+  "Shield.spec.input.patterns[].applies_to": [
+    "appliesToSource"
+  ],
+  "Shield.spec.input.patterns[].id": [
+    "patternId"
+  ],
+  "Shield.spec.input.patterns[].regex": [
+    "regex"
+  ],
+  "Shield.spec.on_flag": [
+    "onFlag"
+  ],
+  "Shield.spec.output.allowed_paths": [
+    "outputAllowedPath"
+  ],
+  "Shield.spec.output.external": [
+    "outputExternal"
+  ],
+  "Shield.spec.output.pii.patterns[].id": [
+    "patternId"
+  ],
+  "Shield.spec.output.pii.patterns[].label": [
+    "label"
+  ],
+  "Shield.spec.output.pii.patterns[].regex": [
+    "regex"
+  ],
+  "Watch.spec.alarms[].blueprint": [
+    "alarmBlueprint"
+  ],
+  "Watch.spec.alarms[].domain": [
+    "alarmDomain"
+  ],
+  "Watch.spec.alarms[].id": [
+    "alarmId"
+  ],
+  "Watch.spec.alarms[].metric": [
+    "alarmMetric"
+  ],
+  "Watch.spec.alarms[].op": [
+    "alarmOp"
+  ],
+  "Watch.spec.alarms[].threshold": [
+    "alarmThreshold"
+  ],
+  "Watch.spec.alarms[].window": [
+    "alarmWindow"
+  ],
+  "Watch.spec.export.otlp.enabled": [
+    "otlpEnabled"
+  ],
+  "Watch.spec.export.otlp.endpoint": [
+    "otlpEndpoint"
+  ],
+  "Watch.spec.export.otlp.headers": [
+    "otlpHeader"
+  ],
+  "Watch.spec.export.otlp.interval": [
+    "otlpInterval"
+  ],
+  "Watch.spec.export.otlp.protocol": [
+    "otlpProtocol"
+  ]
+}

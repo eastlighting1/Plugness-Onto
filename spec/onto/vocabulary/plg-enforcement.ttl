@@ -1,0 +1,47 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://plugness.dev/onto/plg-enforcement> a owl:Ontology ; owl:versionInfo "1" .
+
+plg:EnforcementLevel a owl:Class .
+plg:Host a owl:Class .
+plg:Achievement a owl:Class .
+plg:achieves a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "ontology.achieves" .
+plg:hostId a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "ontology.hostId" .
+plg:level a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "ontology.level" .
+plg:levelBelow a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "ontology.levelBelow" .
+plg:levelRank a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "ontology.levelRank" .
+plg:limitsRequiresEgress a owl:ObjectProperty ;
+    plg:component "EGR" ;
+    plg:irPath "Project.spec.limits.requires.egress" .
+plg:limitsRequiresFence a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "Project.spec.limits.requires.fence" .
+plg:limitsRequiresPolicy a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "Project.spec.limits.requires.policy" .
+plg:requires a owl:ObjectProperty ;
+    plg:component "EGR" ;
+    plg:irPath "Egress.spec.requires" .
+plg:requiresEgress a owl:ObjectProperty ;
+    plg:component "EGR", "WEB" ;
+    plg:irPath "Blueprint.spec.requires.egress", "Project.spec.requires.egress" .
+plg:requiresFence a owl:ObjectProperty ;
+    plg:component "FNC" ;
+    plg:irPath "Blueprint.spec.requires.fence", "Project.spec.requires.fence" .
+plg:requiresPolicy a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "Blueprint.spec.requires.policy", "Project.spec.requires.policy" .

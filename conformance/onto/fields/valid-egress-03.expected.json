@@ -1,0 +1,7 @@
+{
+  "kind": "Egress",
+  "path": "spec.ports",
+  "value": [
+    443
+  ]
+}

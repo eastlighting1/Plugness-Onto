@@ -1,0 +1,7 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+ex:demo a plg:Project ; plg:use ( <plugness:pack/starter@1> ) .
+ex:worker a plg:Blueprint ; plg:instructions "Perform the task." ; plg:uses ex:Read, ex:Bash, ex:WebFetch ; plg:fenceShell "on" ; plg:use ( <plugness:pack/net-closed@1> ) .
+ex:Read a plg:ReadTool ; plg:toolName "Read" .
+ex:Bash a plg:ShellTool ; plg:toolName "Bash" .
+ex:WebFetch a plg:NetworkTool ; plg:toolName "WebFetch" .

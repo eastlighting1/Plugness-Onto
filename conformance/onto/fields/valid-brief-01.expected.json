@@ -1,0 +1,10 @@
+{
+  "kind": "Brief",
+  "path": "spec.required",
+  "value": [
+    "base_commit",
+    "done_criteria",
+    "goal",
+    "task_id"
+  ]
+}

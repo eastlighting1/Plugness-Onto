@@ -1,0 +1,7 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.delegate[].tools",
+  "value": [
+    "Read"
+  ]
+}

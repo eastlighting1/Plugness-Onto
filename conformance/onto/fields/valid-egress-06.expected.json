@@ -1,0 +1,5 @@
+{
+  "kind": "Egress",
+  "path": "spec.requires",
+  "value": "L1"
+}

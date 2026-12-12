@@ -1,0 +1,7 @@
+{
+  "kind": "Watch",
+  "path": "spec.export.otlp.headers",
+  "value": {
+    "Authorization": "secret://token"
+  }
+}

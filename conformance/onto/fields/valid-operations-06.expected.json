@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.dispatch.policies[].id",
+  "value": "dispatch"
+}

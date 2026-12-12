@@ -1,0 +1,40 @@
+{
+  "kind": "Project",
+  "path": "spec.limits",
+  "value": {
+    "budget": {
+      "day_usd": "1",
+      "domain_usd": "1",
+      "session_usd": "1",
+      "task_usd": "1"
+    },
+    "deny_rules": [
+      {
+        "decide": "deny",
+        "id": "deny",
+        "tool": "Write"
+      }
+    ],
+    "fence": {
+      "fs": "read_only",
+      "shell": "off"
+    },
+    "link_depth": 2,
+    "max_turns": 20,
+    "net": {
+      "allow": [
+        "example.org"
+      ],
+      "max_response_bytes": 1024,
+      "web": "off"
+    },
+    "requires": {
+      "egress": "L1",
+      "fence": "L1",
+      "policy": "L1"
+    },
+    "tools": [
+      "Read"
+    ]
+  }
+}

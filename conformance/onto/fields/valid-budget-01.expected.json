@@ -1,0 +1,10 @@
+{
+  "kind": "Budget",
+  "path": "spec.limits",
+  "value": {
+    "day_usd": "1",
+    "domain_usd": "1",
+    "session_usd": "1",
+    "task_usd": "1"
+  }
+}

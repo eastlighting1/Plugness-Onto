@@ -1,0 +1,126 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp: <https://plugness.dev/onto/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+
+shp:Project a sh:NodeShape ; sh:targetClass plg:Project ;
+    sh:closed true ;
+    sh:property [ sh:path plg:hasDomain ; sh:message "Project.spec.domains" ] ;
+    sh:property [ sh:path plg:defaultDomain ; sh:maxCount 1 ; sh:message "Project.spec.default_domain" ] ;
+    sh:property [ sh:path plg:workcellRoot ; sh:maxCount 1 ; sh:message "Project.spec.workcell.root" ] ;
+    sh:property [ sh:path plg:workcellMode ; sh:maxCount 1 ; sh:message "Project.spec.workcell.mode" ] ;
+    sh:property [ sh:path plg:hasClass ; sh:message "Project.spec.classes" ] ;
+    sh:property [ sh:path plg:backend ; sh:message "Project.spec.backends" ] ;
+    sh:property [ sh:path plg:requiresEgress ; sh:maxCount 1 ; sh:message "Project.spec.requires.egress" ] ;
+    sh:property [ sh:path plg:requiresFence ; sh:maxCount 1 ; sh:message "Project.spec.requires.fence" ] ;
+    sh:property [ sh:path plg:requiresPolicy ; sh:maxCount 1 ; sh:message "Project.spec.requires.policy" ] ;
+    sh:property [ sh:path plg:requiresHost ; sh:message "Project.spec.requires.hosts" ] ;
+    sh:property [ sh:path plg:limitsTools ; sh:message "Project.spec.limits.tools" ] ;
+    sh:property [ sh:path plg:limitsFenceFs ; sh:maxCount 1 ; sh:message "Project.spec.limits.fence.fs" ] ;
+    sh:property [ sh:path plg:limitsFenceShell ; sh:maxCount 1 ; sh:message "Project.spec.limits.fence.shell" ] ;
+    sh:property [ sh:path plg:limitsNetWeb ; sh:maxCount 1 ; sh:message "Project.spec.limits.net.web" ] ;
+    sh:property [ sh:path plg:limitsNetAllow ; sh:message "Project.spec.limits.net.allow" ] ;
+    sh:property [ sh:path plg:limitsNetMaxResponseBytes ; sh:maxCount 1 ; sh:message "Project.spec.limits.net.max_response_bytes" ] ;
+    sh:property [ sh:path plg:limitsRequiresEgress ; sh:maxCount 1 ; sh:message "Project.spec.limits.requires.egress" ] ;
+    sh:property [ sh:path plg:limitsRequiresFence ; sh:maxCount 1 ; sh:message "Project.spec.limits.requires.fence" ] ;
+    sh:property [ sh:path plg:limitsRequiresPolicy ; sh:maxCount 1 ; sh:message "Project.spec.limits.requires.policy" ] ;
+    sh:property [ sh:path plg:limitsBudgetSessionUsd ; sh:maxCount 1 ; sh:message "Project.spec.limits.budget.session_usd" ] ;
+    sh:property [ sh:path plg:limitsBudgetTaskUsd ; sh:maxCount 1 ; sh:message "Project.spec.limits.budget.task_usd" ] ;
+    sh:property [ sh:path plg:limitsBudgetDomainUsd ; sh:maxCount 1 ; sh:message "Project.spec.limits.budget.domain_usd" ] ;
+    sh:property [ sh:path plg:limitsBudgetDayUsd ; sh:maxCount 1 ; sh:message "Project.spec.limits.budget.day_usd" ] ;
+    sh:property [ sh:path plg:limitsMaxTurns ; sh:maxCount 1 ; sh:message "Project.spec.limits.max_turns" ] ;
+    sh:property [ sh:path plg:limitsLinkDepth ; sh:maxCount 1 ; sh:message "Project.spec.limits.link_depth" ] ;
+    sh:property [ sh:path plg:limitsDenyRules ; sh:maxCount 1 ; sh:message "Project.spec.limits.deny_rules" ] ;
+    sh:property [ sh:path plg:approvalsTimeout ; sh:maxCount 1 ; sh:message "Project.spec.approvals.timeout" ] ;
+    sh:property [ sh:path plg:approvalsNotify ; sh:maxCount 1 ; sh:message "Project.spec.approvals.notify" ] ;
+    sh:property [ sh:path plg:approvalsNotifyTarget ; sh:maxCount 1 ; sh:message "Project.spec.approvals.notify_target" ] ;
+    sh:property [ sh:path plg:controlAllow ; sh:message "Project.spec.control.allow" ] ;
+    sh:property [ sh:path plg:controlIssuers ; sh:message "Project.spec.control.issuers" ] ;
+    sh:property [ sh:path plg:retentionTrail ; sh:maxCount 1 ; sh:message "Project.spec.retention.trail" ] ;
+    sh:property [ sh:path plg:retentionLedger ; sh:maxCount 1 ; sh:message "Project.spec.retention.ledger" ] ;
+    sh:property [ sh:path plg:retentionSessions ; sh:maxCount 1 ; sh:message "Project.spec.retention.sessions" ] ;
+    sh:property [ sh:path plg:retentionPayload ; sh:maxCount 1 ; sh:message "Project.spec.retention.payload" ] ;
+    sh:property [ sh:path plg:hooksTimeout ; sh:maxCount 1 ; sh:message "Project.spec.hooks.timeout" ] ;
+    sh:property [ sh:path plg:hooksObserveFailOpen ; sh:maxCount 1 ; sh:message "Project.spec.hooks.observe_fail_open" ] .
+
+shp:Blueprint a sh:NodeShape ; sh:targetClass plg:Blueprint ;
+    sh:closed true ;
+    sh:property [ sh:path plg:use ; sh:maxCount 1 ; sh:message "Blueprint.spec.use" ] ;
+    sh:property [ sh:path plg:purpose ; sh:maxCount 1 ; sh:message "Blueprint.spec.purpose" ] ;
+    sh:property [ sh:path plg:handle ; sh:maxCount 1 ; sh:message "Blueprint.spec.handle" ] ;
+    sh:property [ sh:path plg:instructions ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Blueprint.spec.instructions" ] ;
+    sh:property [ sh:path plg:class ; sh:maxCount 1 ; sh:message "Blueprint.spec.class" ] ;
+    sh:property [ sh:path plg:uses ; sh:message "Blueprint.spec.tools" ] ;
+    sh:property [ sh:path plg:fenceFs ; sh:maxCount 1 ; sh:message "Blueprint.spec.fence.fs" ] ;
+    sh:property [ sh:path plg:fencePath ; sh:message "Blueprint.spec.fence.paths" ] ;
+    sh:property [ sh:path plg:fenceNet ; sh:maxCount 1 ; sh:message "Blueprint.spec.fence.net" ] ;
+    sh:property [ sh:path plg:fenceShell ; sh:maxCount 1 ; sh:message "Blueprint.spec.fence.shell" ] ;
+    sh:property [ sh:path plg:policies ; sh:maxCount 1 ; sh:message "Blueprint.spec.policy" ] ;
+    sh:property [ sh:path plg:shield ; sh:message "Blueprint.spec.shield" ] ;
+    sh:property [ sh:path plg:check ; sh:maxCount 1 ; sh:message "Blueprint.spec.check" ] ;
+    sh:property [ sh:path plg:budget ; sh:maxCount 1 ; sh:message "Blueprint.spec.budget" ] ;
+    sh:property [ sh:path plg:egress ; sh:maxCount 1 ; sh:message "Blueprint.spec.egress" ] ;
+    sh:property [ sh:path plg:web ; sh:maxCount 1 ; sh:message "Blueprint.spec.web" ] ;
+    sh:property [ sh:path plg:delegate ; sh:message "Blueprint.spec.delegate" ] ;
+    sh:property [ sh:path plg:linksTo ; sh:message "Blueprint.spec.links.allow" ] ;
+    sh:property [ sh:path plg:linksMaxDepth ; sh:maxCount 1 ; sh:message "Blueprint.spec.links.max_depth" ] ;
+    sh:property [ sh:path plg:secrets ; sh:message "Blueprint.spec.secrets" ] ;
+    sh:property [ sh:path plg:sharedPath ; sh:maxCount 1 ; sh:message "Blueprint.spec.shared.path" ] ;
+    sh:property [ sh:path plg:sharedWriteSubdir ; sh:maxCount 1 ; sh:message "Blueprint.spec.shared.write_subdir" ] ;
+    sh:property [ sh:path plg:sharedNotes ; sh:maxCount 1 ; sh:message "Blueprint.spec.shared.notes" ] ;
+    sh:property [ sh:path plg:knowledge ; sh:maxCount 1 ; sh:message "Blueprint.spec.knowledge" ] ;
+    sh:property [ sh:path plg:cache ; sh:maxCount 1 ; sh:message "Blueprint.spec.cache" ] ;
+    sh:property [ sh:path plg:requiresEgress ; sh:maxCount 1 ; sh:message "Blueprint.spec.requires.egress" ] ;
+    sh:property [ sh:path plg:requiresFence ; sh:maxCount 1 ; sh:message "Blueprint.spec.requires.fence" ] ;
+    sh:property [ sh:path plg:requiresPolicy ; sh:maxCount 1 ; sh:message "Blueprint.spec.requires.policy" ] ;
+    sh:property [ sh:path plg:inDomain ; sh:message "Blueprint.spec.domains" ] ;
+    sh:property [ sh:path plg:onUnavailable ; sh:maxCount 1 ; sh:message "Blueprint.spec.on_unavailable" ] .
+
+shp:Brief a sh:NodeShape ; sh:targetClass plg:Brief ;
+    sh:closed true ;
+    sh:property [ sh:path plg:briefRequired ; sh:message "Brief.spec.required" ] ;
+    sh:property [ sh:path plg:briefOptional ; sh:message "Brief.spec.optional" ] ;
+    sh:property [ sh:path plg:briefType ; sh:message "Brief.spec.types" ] ;
+    sh:property [ sh:path plg:briefTemplate ; sh:maxCount 1 ; sh:message "Brief.spec.template" ] ;
+    sh:property [ sh:path plg:briefReference ; sh:maxCount 1 ; sh:message "Brief.spec.references" ] ;
+    sh:property [ sh:path plg:briefFrom ; sh:maxCount 1 ; sh:message "Brief.spec.from" ] ;
+    sh:property [ sh:path plg:briefValue ; sh:message "Brief.spec.values" ] .
+
+shp:KindResource a sh:NodeShape ;
+    sh:message "Local name rule N2 to N5; node is an IRI; at most one node per (kind, name); no IRI has two incompatible roles among Domain, Class, Tool, Rule, Profile, and kind resource" .
+
+shp:ListWellFormed a sh:NodeShape ;
+    sh:message "Each cell has one `rdf:first` and one `rdf:rest`; ends in `rdf:nil`; no cycle; no shared cell; length within 4096" .
+
+shp:Domain a sh:NodeShape ;
+    sh:message "Local name matches `Name`; `domainPath` values are ProjectPath" ;
+    sh:targetClass plg:Domain .
+
+shp:Class a sh:NodeShape ;
+    sh:message "`plg:model` 1 (1..128 chars); `plg:maxTurns` 1 (1..10000); `plg:effort` 0..1" ;
+    sh:targetClass plg:Class ;
+    sh:property [ sh:path plg:model ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path plg:maxTurns ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:ConnectorTool a sh:NodeShape ;
+    sh:message "`connectorToolName` pattern; type-specific tool fields per connector type (`toolQuery`, `toolMaxRows`, `statusQuery` for sql; `toolMethod`, `toolPath`, `toolParam`, `toolHeader`, `toolBody`, `statusPath`, `statusParam` for http; `toolArgv`, `toolOutput`, `toolOkExit` for command; `toolOp`, `toolPath` for file); `idempotencyKey` only with `toolWrite true`; `status*` only with idempotency; `toolInput` root type object" ;
+    sh:targetClass plg:ConnectorTool .
+
+shp:Tool a sh:NodeShape ;
+    sh:message "Derived ToolName matches RS-TYPE-04; unique across the project" ;
+    sh:targetClass plg:Tool .
+
+shp:Fragment a sh:NodeShape ;
+    sh:message "`plg:fragmentOf` 1 and a kind class; properties valid for that kind" ;
+    sh:targetClass plg:Fragment ;
+    sh:property [ sh:path plg:fragmentOf ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:ValueObject a sh:NodeShape ;
+    sh:message "Closed on the `plg:` namespace; key property present" .
+
+shp:UserProperty a sh:NodeShape ;
+    sh:message "Predicates outside the `plg:` namespace are allowed and ignored" .

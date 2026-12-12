@@ -1,0 +1,5 @@
+{
+  "kind": "Connector",
+  "path": "spec.auth.secret",
+  "value": "secret://token"
+}

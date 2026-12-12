@@ -1,0 +1,10 @@
+{
+  "kind": "Policy",
+  "path": "spec.rules[].match",
+  "value": {
+    "argv": [
+      "git",
+      "status"
+    ]
+  }
+}

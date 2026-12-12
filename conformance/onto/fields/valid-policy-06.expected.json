@@ -1,0 +1,5 @@
+{
+  "kind": "Policy",
+  "path": "spec.rules[].reason",
+  "value": "A documented rule."
+}

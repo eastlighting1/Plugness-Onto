@@ -1,0 +1,19 @@
+{
+  "kind": "Shield",
+  "path": "spec.output",
+  "value": {
+    "allowed_paths": [
+      "src/**"
+    ],
+    "external": false,
+    "pii": {
+      "patterns": [
+        {
+          "id": "pii",
+          "label": "sensitive",
+          "regex": "secret"
+        }
+      ]
+    }
+  }
+}

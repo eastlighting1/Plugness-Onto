@@ -1,0 +1,673 @@
+{
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Blueprint.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "BUD"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.budget",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#budget",
+      "x-plugness-type": "Name"
+    },
+    "cache": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "RCH"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.cache",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#cache",
+      "x-plugness-type": "Name"
+    },
+    "check": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.check",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#check",
+      "x-plugness-type": "Name"
+    },
+    "class": {
+      "default": "standard",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P2",
+      "x-plugness-component": [
+        "CLS"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.class",
+      "x-plugness-mutability": "approval",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#class",
+      "x-plugness-type": "Name"
+    },
+    "delegate": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "task_types": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "TaskType"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P4",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "DSP"
+            ],
+            "x-plugness-irPath": "Blueprint.spec.delegate[].task_types",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#delegateTaskType"
+          },
+          "to": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "DSP"
+            ],
+            "x-plugness-irPath": "Blueprint.spec.delegate[].to",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#delegateTo",
+            "x-plugness-type": "Name"
+          },
+          "tools": {
+            "items": {
+              "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]{1,128}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "ToolName"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P1",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "DSP"
+            ],
+            "x-plugness-irPath": "Blueprint.spec.delegate[].tools",
+            "x-plugness-merge": "intersect",
+            "x-plugness-mutability": "tighten",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#delegateTool"
+          }
+        },
+        "required": [
+          "to",
+          "tools"
+        ],
+        "type": "object",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P1",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "DSP"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.delegate",
+      "x-plugness-merge": "intersect",
+      "x-plugness-mutability": "tighten",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#delegate",
+      "x-plugness-unique-key": "to"
+    },
+    "domains": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable",
+        "x-plugness-type": "DomainId"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "BPT",
+        "DOM"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.domains",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#inDomain"
+    },
+    "egress": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "EGR",
+        "WEB"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.egress",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#egress",
+      "x-plugness-type": "Name"
+    },
+    "fence": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "paths"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "fs": {
+                "const": "paths",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "FNC"
+                ],
+                "x-plugness-irPath": "Blueprint.spec.fence.fs",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#fenceFs"
+              }
+            },
+            "required": [
+              "fs"
+            ]
+          },
+          "then": {
+            "required": [
+              "paths"
+            ]
+          }
+        }
+      ],
+      "default": {},
+      "properties": {
+        "fs": {
+          "default": "workcell",
+          "enum": [
+            "read_only",
+            "workcell",
+            "paths"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.fence.fs",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#fenceFs"
+        },
+        "net": {
+          "default": "off",
+          "enum": [
+            "off",
+            "egress"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "EGR",
+            "FNC"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.fence.net",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#fenceNet"
+        },
+        "paths": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 1,
+            "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-type": "ProjectPath"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.fence.paths",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#fencePath"
+        },
+        "shell": {
+          "default": "off",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.fence.shell",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#fenceShell"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "EGR",
+        "FNC"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.fence",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#fenceFs",
+        "https://plugness.dev/onto/core#fenceNet",
+        "https://plugness.dev/onto/core#fencePath",
+        "https://plugness.dev/onto/core#fenceShell"
+      ]
+    },
+    "handle": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}@[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "HDL"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.handle",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#handle",
+      "x-plugness-type": "Handle"
+    },
+    "instructions": {
+      "maxLength": 65536,
+      "minLength": 1,
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "BPT"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.instructions",
+      "x-plugness-max-utf8-bytes": 65536,
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#instructions"
+    },
+    "knowledge": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "KIX"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.knowledge",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#knowledge",
+      "x-plugness-type": "Name"
+    },
+    "links": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "allow": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "LNK"
+                ],
+                "x-plugness-irPath": "Blueprint.spec.links.allow[].to",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#linksTo",
+                "x-plugness-type": "Name"
+              }
+            },
+            "required": [
+              "to"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P1",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "LNK"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.links.allow",
+          "x-plugness-merge": "intersect",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#linksTo",
+          "x-plugness-unique-key": "to"
+        },
+        "max_depth": {
+          "default": 2,
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "LNK"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.links.max_depth",
+          "x-plugness-merge": "min",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#linksMaxDepth"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "LNK"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.links",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#linksMaxDepth",
+        "https://plugness.dev/onto/core#linksTo"
+      ]
+    },
+    "on_unavailable": {
+      "default": "reject_assignment",
+      "enum": [
+        "reject_assignment",
+        "warn"
+      ],
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "BPT",
+        "DSC"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.on_unavailable",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#onUnavailable"
+    },
+    "policy": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable",
+        "x-plugness-type": "Name"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "POL"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.policy",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#policies"
+    },
+    "purpose": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "BPT",
+        "RDR"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.purpose",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#purpose"
+    },
+    "requires": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "egress": {
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "EGR",
+            "WEB"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.requires.egress",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresEgress",
+          "x-plugness-type": "Level"
+        },
+        "fence": {
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FNC"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.requires.fence",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresFence",
+          "x-plugness-type": "Level"
+        },
+        "policy": {
+          "pattern": "^L[0-3]$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "POL"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.requires.policy",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#requiresPolicy",
+          "x-plugness-type": "Level"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "EGR",
+        "FNC",
+        "POL",
+        "WEB"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.requires",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#requiresEgress",
+        "https://plugness.dev/onto/core#requiresFence",
+        "https://plugness.dev/onto/core#requiresPolicy"
+      ]
+    },
+    "secrets": {
+      "additionalProperties": false,
+      "default": {},
+      "minProperties": 0,
+      "patternProperties": {
+        "^[\\s\\S]*$": {
+          "items": {
+            "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-type": "SecretRef"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-mutability": "immutable"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-type": "Name"
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "CRB"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.secrets",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#secrets"
+    },
+    "shared": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "SWS"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.shared.notes",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#sharedNotes",
+          "x-plugness-type": "PathSegment"
+        },
+        "path": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "SWS"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.shared.path",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#sharedPath",
+          "x-plugness-type": "ProjectPath"
+        },
+        "write_subdir": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "SWS"
+          ],
+          "x-plugness-irPath": "Blueprint.spec.shared.write_subdir",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#sharedWriteSubdir",
+          "x-plugness-type": "PathSegment"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "SWS"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.shared",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#sharedNotes",
+        "https://plugness.dev/onto/core#sharedPath",
+        "https://plugness.dev/onto/core#sharedWriteSubdir"
+      ]
+    },
+    "shield": {
+      "default": [
+        "shield-basic"
+      ],
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable",
+        "x-plugness-type": "Name"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "ISH",
+        "OSH"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.shield",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#shield"
+    },
+    "tools": {
+      "items": {
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f]{1,128}$",
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable",
+        "x-plugness-type": "ToolName"
+      },
+      "maxItems": 256,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "TPT"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.tools",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#uses"
+    },
+    "web": {
+      "default": "off",
+      "enum": [
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "x-plugness-apply": "P1",
+      "x-plugness-component": [
+        "WEB"
+      ],
+      "x-plugness-irPath": "Blueprint.spec.web",
+      "x-plugness-merge": "stricter",
+      "x-plugness-mutability": "tighten",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#web"
+    }
+  },
+  "required": [
+    "instructions",
+    "tools"
+  ],
+  "title": "Blueprint spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

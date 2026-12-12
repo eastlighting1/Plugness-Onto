@@ -1,0 +1,7 @@
+{
+  "kind": "Connector",
+  "path": "spec.tools[].headers",
+  "value": {
+    "X-Mode": "read"
+  }
+}

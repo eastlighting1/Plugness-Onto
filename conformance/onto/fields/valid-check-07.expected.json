@@ -1,0 +1,7 @@
+{
+  "kind": "Check",
+  "path": "spec.commands[].ok_exit",
+  "value": [
+    0
+  ]
+}

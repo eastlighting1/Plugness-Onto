@@ -1,0 +1,5 @@
+{
+  "kind": "Connector",
+  "path": "spec.server.extension",
+  "value": "sample"
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "Routes",
+  "path": "spec.hub.max_payload_bytes",
+  "value": 1024
+}

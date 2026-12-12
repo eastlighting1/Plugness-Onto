@@ -1,0 +1,9 @@
+{
+  "kind": "Blueprint",
+  "path": "spec.shared",
+  "value": {
+    "notes": "status.md",
+    "path": "shared",
+    "write_subdir": "worker"
+  }
+}

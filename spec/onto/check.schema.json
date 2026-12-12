@@ -1,0 +1,491 @@
+{
+  "$defs": {
+    "jsonSchemaNode": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/jsonSchemaSubset"
+        }
+      ]
+    },
+    "jsonSchemaSubset": {
+      "additionalProperties": false,
+      "properties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.additionalProperties",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+        },
+        "allOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.allOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetAllOf"
+        },
+        "anyOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.anyOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetAnyOf"
+        },
+        "const": {
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.const",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#const"
+        },
+        "description": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.description",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetDescription"
+        },
+        "enum": {
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.enum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetEnum"
+        },
+        "items": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.items",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#items"
+        },
+        "maxItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.maxItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaxItems"
+        },
+        "maxLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.maxLength",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaxLength"
+        },
+        "maximum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.maximum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaximum"
+        },
+        "minItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.minItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinItems"
+        },
+        "minLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.minLength",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinLength"
+        },
+        "minimum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.minimum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinimum"
+        },
+        "not": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.not",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#not"
+        },
+        "oneOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.oneOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetOneOf"
+        },
+        "pattern": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.pattern",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetPattern",
+          "x-plugness-type": "Regex"
+        },
+        "prefixItems": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.prefixItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetPrefixItems"
+        },
+        "properties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "$ref": "#/$defs/jsonSchemaNode",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.properties",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#properties"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.required",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetRequired"
+        },
+        "title": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.title",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetTitle"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "enum": [
+                "null",
+                "boolean",
+                "object",
+                "array",
+                "number",
+                "integer",
+                "string"
+              ]
+            },
+            {
+              "items": {
+                "enum": [
+                  "null",
+                  "boolean",
+                  "object",
+                  "array",
+                  "number",
+                  "integer",
+                  "string"
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+        },
+        "uniqueItems": {
+          "type": "boolean",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Check.$defs.jsonSchemaSubset.uniqueItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetUniqueItems"
+        }
+      },
+      "type": "object",
+      "x-plugness-max-json-bytes": 65536,
+      "x-plugness-max-json-depth": 16
+    }
+  },
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Check.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "schema"
+      ]
+    },
+    {
+      "required": [
+        "commands"
+      ]
+    }
+  ],
+  "properties": {
+    "auto_accept": {
+      "default": false,
+      "type": "boolean",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "LDG",
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.auto_accept",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#autoAccept"
+    },
+    "commands": {
+      "default": [],
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "default": ".",
+            "maxLength": 240,
+            "minLength": 1,
+            "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "OCK"
+            ],
+            "x-plugness-irPath": "Check.spec.commands[].cwd",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#commandCwd",
+            "x-plugness-type": "ProjectPath"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "OCK"
+            ],
+            "x-plugness-irPath": "Check.spec.commands[].id",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#commandId",
+            "x-plugness-type": "RuleId"
+          },
+          "ok_exit": {
+            "default": [
+              0
+            ],
+            "items": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true,
+            "x-plugness-apply": "P4",
+            "x-plugness-collection": "set",
+            "x-plugness-component": [
+              "OCK"
+            ],
+            "x-plugness-irPath": "Check.spec.commands[].ok_exit",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#commandOkExit"
+          },
+          "run": {
+            "items": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "type": "array",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "OCK"
+            ],
+            "x-plugness-irPath": "Check.spec.commands[].run",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#commandRun"
+          },
+          "timeout": {
+            "default": "5m",
+            "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-component": [
+              "OCK"
+            ],
+            "x-plugness-irPath": "Check.spec.commands[].timeout",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-onto-term": "https://plugness.dev/onto/core#commandTimeout",
+            "x-plugness-type": "Duration"
+          }
+        },
+        "required": [
+          "id",
+          "run"
+        ],
+        "type": "object",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable"
+      },
+      "maxItems": 16,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.commands",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#checkCommands",
+      "x-plugness-unique-key": "id"
+    },
+    "extensions": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+        "type": "string",
+        "x-plugness-apply": "P4",
+        "x-plugness-mutability": "immutable",
+        "x-plugness-type": "Name"
+      },
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true,
+      "x-plugness-apply": "P4",
+      "x-plugness-collection": "set",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.extensions",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#checkExtension"
+    },
+    "no_progress": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "idle_turns": {
+          "default": 4,
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "OCK"
+          ],
+          "x-plugness-irPath": "Check.spec.no_progress.idle_turns",
+          "x-plugness-merge": "min",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#noProgressIdleTurns"
+        },
+        "same_call": {
+          "default": 3,
+          "maximum": 1000,
+          "minimum": 2,
+          "type": "integer",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "OCK"
+          ],
+          "x-plugness-irPath": "Check.spec.no_progress.same_call",
+          "x-plugness-merge": "min",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#noProgressSameCall"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.no_progress",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#noProgressIdleTurns",
+        "https://plugness.dev/onto/core#noProgressSameCall"
+      ]
+    },
+    "retries": {
+      "default": 2,
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer",
+      "x-plugness-apply": "P1",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.retries",
+      "x-plugness-merge": "min",
+      "x-plugness-mutability": "tighten",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#retries"
+    },
+    "schema": {
+      "$ref": "#/$defs/jsonSchemaSubset",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "OCK"
+      ],
+      "x-plugness-irPath": "Check.spec.schema",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#checkSchema"
+    }
+  },
+  "title": "Check spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

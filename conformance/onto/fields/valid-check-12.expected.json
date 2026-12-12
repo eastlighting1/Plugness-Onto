@@ -1,0 +1,5 @@
+{
+  "kind": "Check",
+  "path": "spec.auto_accept",
+  "value": false
+}

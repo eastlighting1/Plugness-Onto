@@ -1,0 +1,5 @@
+{
+  "kind": "Routes",
+  "path": "spec.hub.routes[].to",
+  "value": "sample@main"
+}

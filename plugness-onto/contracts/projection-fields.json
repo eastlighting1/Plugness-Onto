@@ -1,0 +1,4044 @@
+[
+  {
+    "kind": "Project",
+    "rs": "01",
+    "paths": [
+      "spec.domains"
+    ],
+    "terms": [
+      "hasDomain"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Domain`",
+    "card": "1..*",
+    "notes": "One element per Domain individual. Sorted by id. None: PLG-3105.",
+    "raw": "| 01 | `spec.domains` | `plg:hasDomain` | OP | `plg:Domain` | 1..* | One element per Domain individual. Sorted by id. None: PLG-3105. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "02",
+    "paths": [
+      "spec.domains[].id"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "`id` = local name (N2, N5).",
+    "raw": "| 02 | `spec.domains[].id` | IRI of the Domain individual | - | - | - | `id` = local name (N2, N5). |"
+  },
+  {
+    "kind": "Project",
+    "rs": "03",
+    "paths": [
+      "spec.domains[].paths"
+    ],
+    "terms": [
+      "domainPath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..*",
+    "notes": "On the Domain individual. `rdf:nil` gives `[]`. Absent: core default `[\".\"]`.",
+    "raw": "| 03 | `spec.domains[].paths` | `plg:domainPath` | DP | `xsd:string` ProjectPath | 0..* | On the Domain individual. `rdf:nil` gives `[]`. Absent: core default `[\".\"]`. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "04",
+    "paths": [
+      "spec.default_domain"
+    ],
+    "terms": [
+      "defaultDomain"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Domain`",
+    "card": "0..1",
+    "notes": "Name of the Domain.",
+    "raw": "| 04 | `spec.default_domain` | `plg:defaultDomain` | OP | `plg:Domain` | 0..1 | Name of the Domain. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "05",
+    "paths": [
+      "spec.use",
+      "spec.include",
+      "spec.rules"
+    ],
+    "terms": [
+      "use",
+      "include",
+      "Rule"
+    ],
+    "termKind": "-",
+    "range": "pack URIs, ProjectPath",
+    "card": "0..1, 0..*, -",
+    "notes": "Not in the IR. A `plg:use` pack list is applied by 3.3; `plg:include` by OF-SYN-05.",
+    "raw": "| 05 | `spec.use`, `spec.include`, `spec.rules` (surface) | `plg:use` (LP), `plg:include` (DP `xsd:string`), class-level `plg:Rule` (Section 8) | - | pack URIs, ProjectPath | 0..1, 0..*, - | Not in the IR. A `plg:use` pack list is applied by 3.3; `plg:include` by OF-SYN-05. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "06",
+    "paths": [
+      "spec.workcell.root"
+    ],
+    "terms": [
+      "workcellRoot"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 06 | `spec.workcell.root` | `plg:workcellRoot` | DP | `xsd:string` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "07",
+    "paths": [
+      "spec.workcell.mode"
+    ],
+    "terms": [
+      "workcellMode"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {worktree, copy, auto}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 07 | `spec.workcell.mode` | `plg:workcellMode` | DP | `xsd:string` in {worktree, copy, auto} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "08",
+    "paths": [
+      "spec.classes"
+    ],
+    "terms": [
+      "hasClass"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Class`",
+    "card": "1..*",
+    "notes": "Map key = local name of the Class individual. None: PLG-3105.",
+    "raw": "| 08 | `spec.classes` | `plg:hasClass` | OP | `plg:Class` | 1..* | Map key = local name of the Class individual. None: PLG-3105. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "09",
+    "paths": [
+      "spec.classes{}.model"
+    ],
+    "terms": [
+      "model"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..128",
+    "card": "1",
+    "notes": "On the Class individual.",
+    "raw": "| 09 | `spec.classes{}.model` | `plg:model` | DP | `xsd:string` 1..128 | 1 | On the Class individual. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "10",
+    "paths": [
+      "spec.classes{}.effort"
+    ],
+    "terms": [
+      "effort"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..32",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.classes{}.effort` | `plg:effort` | DP | `xsd:string` 1..32 | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "11",
+    "paths": [
+      "spec.classes{}.max_turns"
+    ],
+    "terms": [
+      "maxTurns"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..10000",
+    "card": "1",
+    "notes": "",
+    "raw": "| 11 | `spec.classes{}.max_turns` | `plg:maxTurns` | DP | `xsd:integer` 1..10000 | 1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "12",
+    "paths": [
+      "spec.backends"
+    ],
+    "terms": [
+      "backend"
+    ],
+    "termKind": "OP",
+    "range": "`plg:BackendDecl` (VO)",
+    "card": "0..12",
+    "notes": "One VO per key.",
+    "raw": "| 12 | `spec.backends` | `plg:backend` | OP | `plg:BackendDecl` (VO) | 0..12 | One VO per key. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "13",
+    "paths": [
+      "spec.backends{}.extension"
+    ],
+    "terms": [
+      "backendExtension",
+      "backendKey"
+    ],
+    "termKind": "OP, DP",
+    "range": "`plg:Extension`; `xsd:string` in {ledger, queue, trail, artifact, cache, secret, index, metrics, notifier, scanner, classifier, live}",
+    "card": "0..1; key 1",
+    "notes": "On the BackendDecl. Key is the map key.",
+    "raw": "| 13 | `spec.backends{}.extension` | `plg:backendExtension` (+ key `plg:backendKey`) | OP, DP | `plg:Extension`; `xsd:string` in {ledger, queue, trail, artifact, cache, secret, index, metrics, notifier, scanner, classifier, live} | 0..1; key 1 | On the BackendDecl. Key is the map key. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "14",
+    "paths": [
+      "spec.backends{}.options"
+    ],
+    "terms": [
+      "backendOption"
+    ],
+    "termKind": "OP",
+    "range": "`plg:BackendOption` (Entry: `plg:optionName` string, `plg:optionValue` string, integer or boolean)",
+    "card": "0..32",
+    "notes": "Entry per option.",
+    "raw": "| 14 | `spec.backends{}.options` | `plg:backendOption` | OP | `plg:BackendOption` (Entry: `plg:optionName` string, `plg:optionValue` string, integer or boolean) | 0..32 | Entry per option. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "15",
+    "paths": [
+      "spec.requires.egress"
+    ],
+    "terms": [
+      "requiresEgress"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "Level name.",
+    "raw": "| 15 | `spec.requires.egress` | `plg:requiresEgress` | OP | `plg:EnforcementLevel` | 0..1 | Level name. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "16",
+    "paths": [
+      "spec.requires.fence"
+    ],
+    "terms": [
+      "requiresFence"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 16 | `spec.requires.fence` | `plg:requiresFence` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "17",
+    "paths": [
+      "spec.requires.policy"
+    ],
+    "terms": [
+      "requiresPolicy"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 17 | `spec.requires.policy` | `plg:requiresPolicy` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "18",
+    "paths": [
+      "spec.requires.hosts"
+    ],
+    "terms": [
+      "requiresHost"
+    ],
+    "termKind": "OP",
+    "range": "`plg:HostRange` (Entry: `plg:hostId` string in {claude, codex}, ADR-038)",
+    "card": "0..2",
+    "notes": "",
+    "raw": "| 18 | `spec.requires.hosts` | `plg:requiresHost` | OP | `plg:HostRange` (Entry: `plg:hostId` string in {claude, codex}, ADR-038) | 0..2 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "19",
+    "paths": [
+      "spec.requires.hosts{}.min"
+    ],
+    "terms": [
+      "hostMin"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` semver",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 19 | `spec.requires.hosts{}.min` | `plg:hostMin` | DP | `xsd:string` semver | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "20",
+    "paths": [
+      "spec.requires.hosts{}.max"
+    ],
+    "terms": [
+      "hostMax"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` semver",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 20 | `spec.requires.hosts{}.max` | `plg:hostMax` | DP | `xsd:string` semver | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "21",
+    "paths": [
+      "spec.limits"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Object present iff at least one `plg:limits*` property is present.",
+    "raw": "| 21 | `spec.limits` | (implicit) | - | - | - | Object present iff at least one `plg:limits*` property is present. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "22",
+    "paths": [
+      "spec.limits.tools"
+    ],
+    "terms": [
+      "limitsTools"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Tool`",
+    "card": "0..*",
+    "notes": "ToolNames.",
+    "raw": "| 22 | `spec.limits.tools` | `plg:limitsTools` | OP | `plg:Tool` | 0..* | ToolNames. |"
+  },
+  {
+    "kind": "Project",
+    "rs": "23",
+    "paths": [
+      "spec.limits.fence.fs"
+    ],
+    "terms": [
+      "limitsFenceFs"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {read_only, workcell, paths}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 23 | `spec.limits.fence.fs` | `plg:limitsFenceFs` | DP | `xsd:string` in {read_only, workcell, paths} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "24",
+    "paths": [
+      "spec.limits.fence.shell"
+    ],
+    "terms": [
+      "limitsFenceShell"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {on, off}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 24 | `spec.limits.fence.shell` | `plg:limitsFenceShell` | DP | `xsd:string` in {on, off} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "25",
+    "paths": [
+      "spec.limits.net.web"
+    ],
+    "terms": [
+      "limitsNetWeb"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {on, off}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 25 | `spec.limits.net.web` | `plg:limitsNetWeb` | DP | `xsd:string` in {on, off} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "26",
+    "paths": [
+      "spec.limits.net.allow"
+    ],
+    "terms": [
+      "limitsNetAllow"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` HostPattern",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 26 | `spec.limits.net.allow` | `plg:limitsNetAllow` | DP | `xsd:string` HostPattern | 0..* | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "27",
+    "paths": [
+      "spec.limits.net.max_response_bytes"
+    ],
+    "terms": [
+      "limitsNetMaxResponseBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 27 | `spec.limits.net.max_response_bytes` | `plg:limitsNetMaxResponseBytes` | DP | `xsd:integer` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "28",
+    "paths": [
+      "spec.limits.requires.egress"
+    ],
+    "terms": [
+      "limitsRequiresEgress"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 28 | `spec.limits.requires.egress` | `plg:limitsRequiresEgress` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "29",
+    "paths": [
+      "spec.limits.requires.fence"
+    ],
+    "terms": [
+      "limitsRequiresFence"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 29 | `spec.limits.requires.fence` | `plg:limitsRequiresFence` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "30",
+    "paths": [
+      "spec.limits.requires.policy"
+    ],
+    "terms": [
+      "limitsRequiresPolicy"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 30 | `spec.limits.requires.policy` | `plg:limitsRequiresPolicy` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "31",
+    "paths": [
+      "spec.limits.budget.session_usd"
+    ],
+    "terms": [
+      "limitsBudgetSessionUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 31 | `spec.limits.budget.session_usd` | `plg:limitsBudgetSessionUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "32",
+    "paths": [
+      "spec.limits.budget.task_usd"
+    ],
+    "terms": [
+      "limitsBudgetTaskUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 32 | `spec.limits.budget.task_usd` | `plg:limitsBudgetTaskUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "33",
+    "paths": [
+      "spec.limits.budget.domain_usd"
+    ],
+    "terms": [
+      "limitsBudgetDomainUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 33 | `spec.limits.budget.domain_usd` | `plg:limitsBudgetDomainUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "34",
+    "paths": [
+      "spec.limits.budget.day_usd"
+    ],
+    "terms": [
+      "limitsBudgetDayUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 34 | `spec.limits.budget.day_usd` | `plg:limitsBudgetDayUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "35",
+    "paths": [
+      "spec.limits.max_turns"
+    ],
+    "terms": [
+      "limitsMaxTurns"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..10000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 35 | `spec.limits.max_turns` | `plg:limitsMaxTurns` | DP | `xsd:integer` 1..10000 | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "36",
+    "paths": [
+      "spec.limits.link_depth"
+    ],
+    "terms": [
+      "limitsLinkDepth"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..16",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 36 | `spec.limits.link_depth` | `plg:limitsLinkDepth` | DP | `xsd:integer` 1..16 | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "37",
+    "paths": [
+      "spec.limits.deny_rules"
+    ],
+    "terms": [
+      "limitsDenyRules"
+    ],
+    "termKind": "LP",
+    "range": "list of `plg:Rule`",
+    "card": "0..1",
+    "notes": "Rules with `plg:decide plg:Deny` only (PLG-3107). A class-level Rule is grounded over all declared tools of the class (G3, Section 8).",
+    "raw": "| 37 | `spec.limits.deny_rules` | `plg:limitsDenyRules` | LP | list of `plg:Rule` | 0..1 | Rules with `plg:decide plg:Deny` only (PLG-3107). A class-level Rule is grounded over all declared tools of the class (G3, Section 8). |"
+  },
+  {
+    "kind": "Project",
+    "rs": "38",
+    "paths": [
+      "spec.approvals.timeout"
+    ],
+    "terms": [
+      "approvalsTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 38 | `spec.approvals.timeout` | `plg:approvalsTimeout` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "39",
+    "paths": [
+      "spec.approvals.notify"
+    ],
+    "terms": [
+      "approvalsNotify"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {stdout, file, webhook}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 39 | `spec.approvals.notify` | `plg:approvalsNotify` | DP | `xsd:string` in {stdout, file, webhook} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "40",
+    "paths": [
+      "spec.approvals.notify_target"
+    ],
+    "terms": [
+      "approvalsNotifyTarget"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "Required iff `notify` is `file` or `webhook`; forbidden for `stdout` (PLG-3114).",
+    "raw": "| 40 | `spec.approvals.notify_target` | `plg:approvalsNotifyTarget` | DP | `xsd:string` | 0..1 | Required iff `notify` is `file` or `webhook`; forbidden for `stdout` (PLG-3114). |"
+  },
+  {
+    "kind": "Project",
+    "rs": "41",
+    "paths": [
+      "spec.control.allow"
+    ],
+    "terms": [
+      "controlAllow"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {stop, pause, resume, steer, change-class}",
+    "card": "0..5",
+    "notes": "",
+    "raw": "| 41 | `spec.control.allow` | `plg:controlAllow` | DP | `xsd:string` in {stop, pause, resume, steer, change-class} | 0..5 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "42",
+    "paths": [
+      "spec.control.issuers"
+    ],
+    "terms": [
+      "controlIssuers"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {operator, main_agent, library}",
+    "card": "0..3",
+    "notes": "The principals that may issue the commands of `control.allow`. Term accepted (ADR-019).",
+    "raw": "| 42 | `spec.control.issuers` | `plg:controlIssuers` | DP | `xsd:string` in {operator, main_agent, library} | 0..3 | The principals that may issue the commands of `control.allow`. Term accepted (ADR-019). |"
+  },
+  {
+    "kind": "Project",
+    "rs": "43",
+    "paths": [
+      "spec.retention.trail"
+    ],
+    "terms": [
+      "retentionTrail"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 43 | `spec.retention.trail` | `plg:retentionTrail` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "44",
+    "paths": [
+      "spec.retention.ledger"
+    ],
+    "terms": [
+      "retentionLedger"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 44 | `spec.retention.ledger` | `plg:retentionLedger` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "45",
+    "paths": [
+      "spec.retention.sessions"
+    ],
+    "terms": [
+      "retentionSessions"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 45 | `spec.retention.sessions` | `plg:retentionSessions` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "46",
+    "paths": [
+      "spec.retention.payload"
+    ],
+    "terms": [
+      "retentionPayload"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {full, redacted, hash_only}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 46 | `spec.retention.payload` | `plg:retentionPayload` | DP | `xsd:string` in {full, redacted, hash_only} | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "47",
+    "paths": [
+      "spec.hooks.timeout"
+    ],
+    "terms": [
+      "hooksTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 47 | `spec.hooks.timeout` | `plg:hooksTimeout` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Project",
+    "rs": "48",
+    "paths": [
+      "spec.hooks.observe_fail_open"
+    ],
+    "terms": [
+      "hooksObserveFailOpen"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 48 | `spec.hooks.observe_fail_open` | `plg:hooksObserveFailOpen` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "01",
+    "paths": [
+      "spec.use"
+    ],
+    "terms": [
+      "use"
+    ],
+    "termKind": "LP",
+    "range": "pack URIs",
+    "card": "0..1",
+    "notes": "Not in the IR (3.3).",
+    "raw": "| 01 | `spec.use` (surface) | `plg:use` | LP | pack URIs | 0..1 | Not in the IR (3.3). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "02",
+    "paths": [
+      "spec.purpose"
+    ],
+    "terms": [
+      "purpose"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..512",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 02 | `spec.purpose` | `plg:purpose` | DP | `xsd:string` 1..512 | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "03",
+    "paths": [
+      "spec.handle"
+    ],
+    "terms": [
+      "handle"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Handle",
+    "card": "0..1",
+    "notes": "Uniqueness is core check CHK-6015.",
+    "raw": "| 03 | `spec.handle` | `plg:handle` | DP | `xsd:string` Handle | 0..1 | Uniqueness is core check CHK-6015. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "04",
+    "paths": [
+      "spec.instructions"
+    ],
+    "terms": [
+      "instructions"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..65536 bytes",
+    "card": "1",
+    "notes": "Alternative: `plg:instructionsFile` (ProjectPath). Exactly one of the two (PLG-3114). The frontend reads the file and lists it in `inputs`.",
+    "raw": "| 04 | `spec.instructions` | `plg:instructions` | DP | `xsd:string` 1..65536 bytes | 1 | Alternative: `plg:instructionsFile` (ProjectPath). Exactly one of the two (PLG-3114). The frontend reads the file and lists it in `inputs`. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "05",
+    "paths": [
+      "spec.class"
+    ],
+    "terms": [
+      "class"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Class` (an `xsd:string` Name is accepted as an alias, PROPOSED[O17a])",
+    "card": "0..1",
+    "notes": "Class name.",
+    "raw": "| 05 | `spec.class` | `plg:class` | OP | `plg:Class` (an `xsd:string` Name is accepted as an alias, PROPOSED[O17a]) | 0..1 | Class name. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "06",
+    "paths": [
+      "spec.tools"
+    ],
+    "terms": [
+      "uses"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Tool`",
+    "card": "0..* (`Y→[]`)",
+    "notes": "ToolNames. A Blueprint without `plg:uses` has `tools: []`.",
+    "raw": "| 06 | `spec.tools` | `plg:uses` | OP | `plg:Tool` | 0..* (`Y→[]`) | ToolNames. A Blueprint without `plg:uses` has `tools: []`. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "07",
+    "paths": [
+      "spec.fence"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Object present iff a `plg:fence*` property is present.",
+    "raw": "| 07 | `spec.fence` | (implicit) | - | - | - | Object present iff a `plg:fence*` property is present. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "08",
+    "paths": [
+      "spec.fence.fs"
+    ],
+    "terms": [
+      "fenceFs"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {read_only, workcell, paths}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 08 | `spec.fence.fs` | `plg:fenceFs` | DP | `xsd:string` in {read_only, workcell, paths} | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "09",
+    "paths": [
+      "spec.fence.paths"
+    ],
+    "terms": [
+      "fencePath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..*",
+    "notes": "Required and non-empty iff `fenceFs` is `paths`; forbidden otherwise (PLG-3114).",
+    "raw": "| 09 | `spec.fence.paths` | `plg:fencePath` | DP | `xsd:string` ProjectPath | 0..* | Required and non-empty iff `fenceFs` is `paths`; forbidden otherwise (PLG-3114). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "10",
+    "paths": [
+      "spec.fence.net"
+    ],
+    "terms": [
+      "fenceNet"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {off, egress}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.fence.net` | `plg:fenceNet` | DP | `xsd:string` in {off, egress} | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "11",
+    "paths": [
+      "spec.fence.shell"
+    ],
+    "terms": [
+      "fenceShell"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {on, off}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.fence.shell` | `plg:fenceShell` | DP | `xsd:string` in {on, off} | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "12",
+    "paths": [
+      "spec.policy"
+    ],
+    "terms": [
+      "policies"
+    ],
+    "termKind": "LP",
+    "range": "list of `plg:Policy`",
+    "card": "0..1",
+    "notes": "Policy names in list order. The generated Policy of S5c is inserted (Section 8).",
+    "raw": "| 12 | `spec.policy` | `plg:policies` | LP | list of `plg:Policy` | 0..1 | Policy names in list order. The generated Policy of S5c is inserted (Section 8). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "13",
+    "paths": [
+      "spec.shield"
+    ],
+    "terms": [
+      "shield"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Shield`",
+    "card": "0..*",
+    "notes": "Names.",
+    "raw": "| 13 | `spec.shield` | `plg:shield` | OP | `plg:Shield` | 0..* | Names. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "14",
+    "paths": [
+      "spec.check"
+    ],
+    "terms": [
+      "check"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Check`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 14 | `spec.check` | `plg:check` | OP | `plg:Check` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "15",
+    "paths": [
+      "spec.budget"
+    ],
+    "terms": [
+      "budget"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Budget`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 15 | `spec.budget` | `plg:budget` | OP | `plg:Budget` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "16",
+    "paths": [
+      "spec.egress"
+    ],
+    "terms": [
+      "egress"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Egress`",
+    "card": "0..1",
+    "notes": "Names the Egress resource. Required iff `web` is `on` or `fenceNet` is `egress`: core check CHK-6010. Term accepted (ADR-020).",
+    "raw": "| 16 | `spec.egress` | `plg:egress` | OP | `plg:Egress` | 0..1 | Names the Egress resource. Required iff `web` is `on` or `fenceNet` is `egress`: core check CHK-6010. Term accepted (ADR-020). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "17",
+    "paths": [
+      "spec.web"
+    ],
+    "terms": [
+      "web"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {on, off}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 17 | `spec.web` | `plg:web` | DP | `xsd:string` in {on, off} | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "18",
+    "paths": [
+      "spec.delegate"
+    ],
+    "terms": [
+      "delegate"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Delegation` (VO)",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 18 | `spec.delegate` | `plg:delegate` | OP | `plg:Delegation` (VO) | 0..* | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "19",
+    "paths": [
+      "spec.delegate[].to"
+    ],
+    "terms": [
+      "delegateTo"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "1",
+    "notes": "On the Delegation; no self reference (PLG-3107, ADR-082).",
+    "raw": "| 19 | `spec.delegate[].to` | `plg:delegateTo` | OP | `plg:Blueprint` | 1 | On the Delegation; no self reference (PLG-3107, ADR-082). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "20",
+    "paths": [
+      "spec.delegate[].tools"
+    ],
+    "terms": [
+      "delegateTool"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Tool`",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 20 | `spec.delegate[].tools` | `plg:delegateTool` | OP | `plg:Tool` | 0..* | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "21",
+    "paths": [
+      "spec.delegate[].task_types"
+    ],
+    "terms": [
+      "delegateTaskType"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` TaskType",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 21 | `spec.delegate[].task_types` | `plg:delegateTaskType` | DP | `xsd:string` TaskType | 0..* | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "22",
+    "paths": [
+      "spec.links"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Object present iff `plg:linksTo` or `plg:linksMaxDepth` is present.",
+    "raw": "| 22 | `spec.links` | (implicit) | - | - | - | Object present iff `plg:linksTo` or `plg:linksMaxDepth` is present. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "23",
+    "paths": [
+      "spec.links.allow"
+    ],
+    "terms": [
+      "linksTo"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "0..*",
+    "notes": "One element `{to: <name>}` per value.",
+    "raw": "| 23 | `spec.links.allow` | `plg:linksTo` | OP | `plg:Blueprint` | 0..* | One element `{to: <name>}` per value. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "24",
+    "paths": [
+      "spec.links.allow[].to"
+    ],
+    "terms": [
+      "linksTo"
+    ],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Name of the target Blueprint.",
+    "raw": "| 24 | `spec.links.allow[].to` | (the object of `plg:linksTo`) | - | - | - | Name of the target Blueprint. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "25",
+    "paths": [
+      "spec.links.max_depth"
+    ],
+    "terms": [
+      "linksMaxDepth"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..16",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 25 | `spec.links.max_depth` | `plg:linksMaxDepth` | DP | `xsd:integer` 1..16 | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "26",
+    "paths": [
+      "spec.secrets"
+    ],
+    "terms": [
+      "secrets"
+    ],
+    "termKind": "OP",
+    "range": "`plg:SecretGrant` (Entry: `plg:forConnector` OP `plg:Connector` 1; `plg:secretRef` DP SecretRef 0..*)",
+    "card": "0..*",
+    "notes": "One map entry per grant, key = Connector name.",
+    "raw": "| 26 | `spec.secrets` | `plg:secrets` | OP | `plg:SecretGrant` (Entry: `plg:forConnector` OP `plg:Connector` 1; `plg:secretRef` DP SecretRef 0..*) | 0..* | One map entry per grant, key = Connector name. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "27",
+    "paths": [
+      "spec.shared"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Object present iff a `plg:shared*` property is present.",
+    "raw": "| 27 | `spec.shared` | (implicit) | - | - | - | Object present iff a `plg:shared*` property is present. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "28",
+    "paths": [
+      "spec.shared.path"
+    ],
+    "terms": [
+      "sharedPath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..1",
+    "notes": "Required iff another `plg:shared*` is present (PLG-3114).",
+    "raw": "| 28 | `spec.shared.path` | `plg:sharedPath` | DP | `xsd:string` ProjectPath | 0..1 | Required iff another `plg:shared*` is present (PLG-3114). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "29",
+    "paths": [
+      "spec.shared.write_subdir"
+    ],
+    "terms": [
+      "sharedWriteSubdir"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 29 | `spec.shared.write_subdir` | `plg:sharedWriteSubdir` | DP | `xsd:string` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "30",
+    "paths": [
+      "spec.shared.notes"
+    ],
+    "terms": [
+      "sharedNotes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 30 | `spec.shared.notes` | `plg:sharedNotes` | DP | `xsd:string` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "31",
+    "paths": [
+      "spec.knowledge"
+    ],
+    "terms": [
+      "knowledge"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Knowledge`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 31 | `spec.knowledge` | `plg:knowledge` | OP | `plg:Knowledge` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "32",
+    "paths": [
+      "spec.cache"
+    ],
+    "terms": [
+      "cache"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Cache`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 32 | `spec.cache` | `plg:cache` | OP | `plg:Cache` | 0..1 | |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "33",
+    "paths": [
+      "spec.requires.egress"
+    ],
+    "terms": [
+      "requiresEgress"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "Maximum of the asserted value and `plg:derivedRequiresEgress` values (R15, OF-PRJ-08).",
+    "raw": "| 33 | `spec.requires.egress` | `plg:requiresEgress` | OP | `plg:EnforcementLevel` | 0..1 | Maximum of the asserted value and `plg:derivedRequiresEgress` values (R15, OF-PRJ-08). |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "34",
+    "paths": [
+      "spec.requires.fence"
+    ],
+    "terms": [
+      "requiresFence"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "as 33 with `derivedRequiresFence`.",
+    "raw": "| 34 | `spec.requires.fence` | `plg:requiresFence` | OP | `plg:EnforcementLevel` | 0..1 | as 33 with `derivedRequiresFence`. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "35",
+    "paths": [
+      "spec.requires.policy"
+    ],
+    "terms": [
+      "requiresPolicy"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "as 33 with `derivedRequiresPolicy`.",
+    "raw": "| 35 | `spec.requires.policy` | `plg:requiresPolicy` | OP | `plg:EnforcementLevel` | 0..1 | as 33 with `derivedRequiresPolicy`. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "36",
+    "paths": [
+      "spec.domains"
+    ],
+    "terms": [
+      "inDomain"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Domain`",
+    "card": "0..*",
+    "notes": "Domain ids. Closure by R20.",
+    "raw": "| 36 | `spec.domains` | `plg:inDomain` | OP | `plg:Domain` | 0..* | Domain ids. Closure by R20. |"
+  },
+  {
+    "kind": "Blueprint",
+    "rs": "37",
+    "paths": [
+      "spec.on_unavailable"
+    ],
+    "terms": [
+      "onUnavailable"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {reject_assignment, warn}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 37 | `spec.on_unavailable` | `plg:onUnavailable` | DP | `xsd:string` in {reject_assignment, warn} | 0..1 | |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "01",
+    "paths": [
+      "spec.rules"
+    ],
+    "terms": [
+      "rulesOrdered",
+      "inPolicy"
+    ],
+    "termKind": "LP; OP",
+    "range": "list of `plg:Rule`; `plg:Policy`",
+    "card": "0..1; 0..*",
+    "notes": "`plg:rulesOrdered`: order as given. `plg:inPolicy`: order by Section 7. Both on one Policy: PLG-3213 (NEW-CODE). Neither: `rules: []`.",
+    "raw": "| 01 | `spec.rules` | `plg:rulesOrdered` (on the Policy) or `plg:inPolicy` (on each Rule) | LP; OP | list of `plg:Rule`; `plg:Policy` | 0..1; 0..* | `plg:rulesOrdered`: order as given. `plg:inPolicy`: order by Section 7. Both on one Policy: PLG-3213 (NEW-CODE). Neither: `rules: []`. |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "02",
+    "paths": [
+      "spec.rules[].id"
+    ],
+    "terms": [
+      "ruleId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "0..1",
+    "notes": "Rule id (2.2).",
+    "raw": "| 02 | `spec.rules[].id` | `plg:ruleId`, else local name of the Rule IRI | DP | `xsd:string` RuleId | 0..1 | Rule id (2.2). |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "03",
+    "paths": [
+      "spec.rules[].tool"
+    ],
+    "terms": [
+      "appliesTo"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Tool` individual, or a subclass of `plg:Tool` (class-level)",
+    "card": "1..*",
+    "notes": "One target that is an individual gives one IR rule with that tool. A class or several targets give grounded rules (Section 8).",
+    "raw": "| 03 | `spec.rules[].tool` | `plg:appliesTo` | OP | `plg:Tool` individual, or a subclass of `plg:Tool` (class-level) | 1..* | One target that is an individual gives one IR rule with that tool. A class or several targets give grounded rules (Section 8). |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "04",
+    "paths": [
+      "spec.rules[].match"
+    ],
+    "terms": [
+      "match"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Condition` (VO)",
+    "card": "0..1",
+    "notes": "Grammar in 4.20. Shorthands `plg:matchArgv`, `plg:matchPath` (S2c).",
+    "raw": "| 04 | `spec.rules[].match` | `plg:match` | OP | `plg:Condition` (VO) | 0..1 | Grammar in 4.20. Shorthands `plg:matchArgv`, `plg:matchPath` (S2c). |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "05",
+    "paths": [
+      "spec.rules[].decide"
+    ],
+    "terms": [
+      "decide"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Decision`",
+    "card": "1",
+    "notes": "`allow`, `ask`, `deny`.",
+    "raw": "| 05 | `spec.rules[].decide` | `plg:decide` | OP | `plg:Decision` | 1 | `allow`, `ask`, `deny`. |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "06",
+    "paths": [
+      "spec.rules[].reason"
+    ],
+    "terms": [
+      "reason"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..512",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 06 | `spec.rules[].reason` | `plg:reason` | DP | `xsd:string` 1..512 | 0..1 | |"
+  },
+  {
+    "kind": "Policy",
+    "rs": "07",
+    "paths": [
+      "spec.extensions"
+    ],
+    "terms": [
+      "policyExtension"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Extension`",
+    "card": "0..*",
+    "notes": "On the Policy. Names.",
+    "raw": "| 07 | `spec.extensions` | `plg:policyExtension` | OP | `plg:Extension` | 0..* | On the Policy. Names. |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "01",
+    "paths": [
+      "spec.on_flag"
+    ],
+    "terms": [
+      "onFlag"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {mark, ask, deny}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 01 | `spec.on_flag` | `plg:onFlag` | DP | `xsd:string` in {mark, ask, deny} | 0..1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "02",
+    "paths": [
+      "spec.input"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Object present iff an `plg:input*` or `plg:inputPattern` property is present.",
+    "raw": "| 02 | `spec.input` | (implicit) | - | - | - | Object present iff an `plg:input*` or `plg:inputPattern` property is present. |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "03",
+    "paths": [
+      "spec.input.patterns"
+    ],
+    "terms": [
+      "inputPattern"
+    ],
+    "termKind": "OP",
+    "range": "`plg:InputPattern` (VO)",
+    "card": "0..256",
+    "notes": "Merge semantics `union` (`plg:liveMerge`, ADR-034).",
+    "raw": "| 03 | `spec.input.patterns` | `plg:inputPattern` | OP | `plg:InputPattern` (VO) | 0..256 | Merge semantics `union` (`plg:liveMerge`, ADR-034). |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "04",
+    "paths": [
+      "spec.input.patterns[].id"
+    ],
+    "terms": [
+      "patternId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 04 | `spec.input.patterns[].id` | `plg:patternId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "05",
+    "paths": [
+      "spec.input.patterns[].regex"
+    ],
+    "terms": [
+      "regex"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Regex",
+    "card": "1",
+    "notes": "",
+    "raw": "| 05 | `spec.input.patterns[].regex` | `plg:regex` | DP | `xsd:string` Regex | 1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "06",
+    "paths": [
+      "spec.input.patterns[].action"
+    ],
+    "terms": [
+      "patternAction"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {flag, block}",
+    "card": "1",
+    "notes": "",
+    "raw": "| 06 | `spec.input.patterns[].action` | `plg:patternAction` | DP | `xsd:string` in {flag, block} | 1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "07",
+    "paths": [
+      "spec.input.patterns[].applies_to"
+    ],
+    "terms": [
+      "appliesToSource"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {user, tool_result, retrieval, agent_message}",
+    "card": "0..4",
+    "notes": "",
+    "raw": "| 07 | `spec.input.patterns[].applies_to` | `plg:appliesToSource` | DP | `xsd:string` in {user, tool_result, retrieval, agent_message} | 0..4 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "08",
+    "paths": [
+      "spec.input.max_bytes"
+    ],
+    "terms": [
+      "inputMaxBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..134217728",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 08 | `spec.input.max_bytes` | `plg:inputMaxBytes` | DP | `xsd:integer` 1..134217728 | 0..1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "09",
+    "paths": [
+      "spec.input.allowed_mime"
+    ],
+    "terms": [
+      "inputAllowedMime"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` MimeType",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 09 | `spec.input.allowed_mime` | `plg:inputAllowedMime` | DP | `xsd:string` MimeType | 0..* | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "10",
+    "paths": [
+      "spec.input.classifier"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a classifier threshold is present; both thresholds then (PLG-3105).",
+    "raw": "| 10 | `spec.input.classifier` | (implicit) | - | - | - | Present iff a classifier threshold is present; both thresholds then (PLG-3105). |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "11",
+    "paths": [
+      "spec.input.classifier.flag_threshold"
+    ],
+    "terms": [
+      "inputClassifierFlagThreshold"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` Permille",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.input.classifier.flag_threshold` | `plg:inputClassifierFlagThreshold` | DP | `xsd:integer` Permille | 0..1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "12",
+    "paths": [
+      "spec.input.classifier.block_threshold"
+    ],
+    "terms": [
+      "inputClassifierBlockThreshold"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` Permille",
+    "card": "0..1",
+    "notes": "At least `flag_threshold` (PLG-3115).",
+    "raw": "| 12 | `spec.input.classifier.block_threshold` | `plg:inputClassifierBlockThreshold` | DP | `xsd:integer` Permille | 0..1 | At least `flag_threshold` (PLG-3115). |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "13",
+    "paths": [
+      "spec.output"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:piiPattern`, `plg:outputExternal` or `plg:outputAllowedPath` property is present.",
+    "raw": "| 13 | `spec.output` | (implicit) | - | - | - | Present iff a `plg:piiPattern`, `plg:outputExternal` or `plg:outputAllowedPath` property is present. |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "14",
+    "paths": [
+      "spec.output.pii.patterns"
+    ],
+    "terms": [
+      "piiPattern"
+    ],
+    "termKind": "OP",
+    "range": "`plg:PiiPattern` (VO)",
+    "card": "0..256",
+    "notes": "Merge semantics `union` (`plg:liveMerge`, ADR-034).",
+    "raw": "| 14 | `spec.output.pii.patterns` | `plg:piiPattern` | OP | `plg:PiiPattern` (VO) | 0..256 | Merge semantics `union` (`plg:liveMerge`, ADR-034). |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "15",
+    "paths": [
+      "spec.output.pii.patterns[].id"
+    ],
+    "terms": [
+      "patternId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 15 | `spec.output.pii.patterns[].id` | `plg:patternId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "16",
+    "paths": [
+      "spec.output.pii.patterns[].regex"
+    ],
+    "terms": [
+      "regex"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Regex",
+    "card": "1",
+    "notes": "",
+    "raw": "| 16 | `spec.output.pii.patterns[].regex` | `plg:regex` | DP | `xsd:string` Regex | 1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "17",
+    "paths": [
+      "spec.output.pii.patterns[].label"
+    ],
+    "terms": [
+      "label"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..64",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 17 | `spec.output.pii.patterns[].label` | `plg:label` | DP | `xsd:string` 1..64 | 0..1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "18",
+    "paths": [
+      "spec.output.external"
+    ],
+    "terms": [
+      "outputExternal"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 18 | `spec.output.external` | `plg:outputExternal` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Shield",
+    "rs": "19",
+    "paths": [
+      "spec.output.allowed_paths"
+    ],
+    "terms": [
+      "outputAllowedPath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Glob",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 19 | `spec.output.allowed_paths` | `plg:outputAllowedPath` | DP | `xsd:string` Glob | 0..* | |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "01",
+    "paths": [
+      "spec.required"
+    ],
+    "terms": [
+      "briefRequired"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` VarName",
+    "card": "0..64",
+    "notes": "",
+    "raw": "| 01 | `spec.required` | `plg:briefRequired` | DP | `xsd:string` VarName | 0..64 | |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "02",
+    "paths": [
+      "spec.optional"
+    ],
+    "terms": [
+      "briefOptional"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` VarName",
+    "card": "0..64",
+    "notes": "Disjoint from `briefRequired` (PLG-3115).",
+    "raw": "| 02 | `spec.optional` | `plg:briefOptional` | DP | `xsd:string` VarName | 0..64 | Disjoint from `briefRequired` (PLG-3115). |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "03",
+    "paths": [
+      "spec.types"
+    ],
+    "terms": [
+      "briefType"
+    ],
+    "termKind": "OP",
+    "range": "`plg:BriefTypeEntry` (Entry: `plg:varName`; `plg:varType` string in {string, integer, boolean, list})",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 03 | `spec.types` | `plg:briefType` | OP | `plg:BriefTypeEntry` (Entry: `plg:varName`; `plg:varType` string in {string, integer, boolean, list}) | 0..* | |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "04",
+    "paths": [
+      "spec.template"
+    ],
+    "terms": [
+      "briefTemplate"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..65536 bytes",
+    "card": "0..1",
+    "notes": "Required for the template form.",
+    "raw": "| 04 | `spec.template` | `plg:briefTemplate` | DP | `xsd:string` 1..65536 bytes | 0..1 | Required for the template form. |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "05",
+    "paths": [
+      "spec.references"
+    ],
+    "terms": [
+      "briefReference"
+    ],
+    "termKind": "LP",
+    "range": "list of `xsd:string` FileUri",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.references` | `plg:briefReference` | LP | list of `xsd:string` FileUri | 0..1 | |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "06",
+    "paths": [
+      "spec.from"
+    ],
+    "terms": [
+      "briefFrom"
+    ],
+    "termKind": "OP",
+    "range": "`plg:BriefTemplate`",
+    "card": "0..1",
+    "notes": "Required for the instance form.",
+    "raw": "| 06 | `spec.from` | `plg:briefFrom` | OP | `plg:BriefTemplate` | 0..1 | Required for the instance form. |"
+  },
+  {
+    "kind": "Brief",
+    "rs": "07",
+    "paths": [
+      "spec.values"
+    ],
+    "terms": [
+      "briefValue"
+    ],
+    "termKind": "OP",
+    "range": "`plg:BriefValueEntry` (Entry: `plg:varName`; `plg:value` string, integer or boolean; or `plg:valueList` LP of strings)",
+    "card": "0..*",
+    "notes": "Instance form only.",
+    "raw": "| 07 | `spec.values` | `plg:briefValue` | OP | `plg:BriefValueEntry` (Entry: `plg:varName`; `plg:value` string, integer or boolean; or `plg:valueList` LP of strings) | 0..* | Instance form only. |"
+  },
+  {
+    "kind": "Check",
+    "rs": "01",
+    "paths": [
+      "spec.schema"
+    ],
+    "terms": [
+      "checkSchema"
+    ],
+    "termKind": "DP",
+    "range": "`plg:JsonText` (JsonSchemaSubset)",
+    "card": "0..1",
+    "notes": "Shorthand `plg:requiredFields` (S2c). At least one of schema/commands (PLG-3115).",
+    "raw": "| 01 | `spec.schema` | `plg:checkSchema` | DP | `plg:JsonText` (JsonSchemaSubset) | 0..1 | Shorthand `plg:requiredFields` (S2c). At least one of schema/commands (PLG-3115). |"
+  },
+  {
+    "kind": "Check",
+    "rs": "02",
+    "paths": [
+      "spec.commands"
+    ],
+    "terms": [
+      "checkCommands"
+    ],
+    "termKind": "LP",
+    "range": "list of `plg:CheckCommand` (VO), 0..16",
+    "card": "0..1",
+    "notes": "Order as given.",
+    "raw": "| 02 | `spec.commands` | `plg:checkCommands` | LP | list of `plg:CheckCommand` (VO), 0..16 | 0..1 | Order as given. |"
+  },
+  {
+    "kind": "Check",
+    "rs": "03",
+    "paths": [
+      "spec.commands[].id"
+    ],
+    "terms": [
+      "commandId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 03 | `spec.commands[].id` | `plg:commandId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "04",
+    "paths": [
+      "spec.commands[].run"
+    ],
+    "terms": [
+      "commandRun"
+    ],
+    "termKind": "LP",
+    "range": "list of `xsd:string` (1..64)",
+    "card": "1",
+    "notes": "",
+    "raw": "| 04 | `spec.commands[].run` | `plg:commandRun` | LP | list of `xsd:string` (1..64) | 1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "05",
+    "paths": [
+      "spec.commands[].timeout"
+    ],
+    "terms": [
+      "commandTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.commands[].timeout` | `plg:commandTimeout` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "06",
+    "paths": [
+      "spec.commands[].cwd"
+    ],
+    "terms": [
+      "commandCwd"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 06 | `spec.commands[].cwd` | `plg:commandCwd` | DP | `xsd:string` ProjectPath | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "07",
+    "paths": [
+      "spec.commands[].ok_exit"
+    ],
+    "terms": [
+      "commandOkExit"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 0..255",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 07 | `spec.commands[].ok_exit` | `plg:commandOkExit` | DP | `xsd:integer` 0..255 | 0..* | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "08",
+    "paths": [
+      "spec.no_progress"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:noProgress*` property is present.",
+    "raw": "| 08 | `spec.no_progress` | (implicit) | - | - | - | Present iff a `plg:noProgress*` property is present. |"
+  },
+  {
+    "kind": "Check",
+    "rs": "09",
+    "paths": [
+      "spec.no_progress.same_call"
+    ],
+    "terms": [
+      "noProgressSameCall"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 2..1000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 09 | `spec.no_progress.same_call` | `plg:noProgressSameCall` | DP | `xsd:integer` 2..1000 | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "10",
+    "paths": [
+      "spec.no_progress.idle_turns"
+    ],
+    "terms": [
+      "noProgressIdleTurns"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..1000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.no_progress.idle_turns` | `plg:noProgressIdleTurns` | DP | `xsd:integer` 1..1000 | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "11",
+    "paths": [
+      "spec.retries"
+    ],
+    "terms": [
+      "retries"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 0..100",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.retries` | `plg:retries` | DP | `xsd:integer` 0..100 | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "12",
+    "paths": [
+      "spec.auto_accept"
+    ],
+    "terms": [
+      "autoAccept"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.auto_accept` | `plg:autoAccept` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Check",
+    "rs": "13",
+    "paths": [
+      "spec.extensions"
+    ],
+    "terms": [
+      "checkExtension"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Extension`",
+    "card": "0..*",
+    "notes": "Names.",
+    "raw": "| 13 | `spec.extensions` | `plg:checkExtension` | OP | `plg:Extension` | 0..* | Names. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "01",
+    "paths": [
+      "spec.type"
+    ],
+    "terms": [
+      "connectorType"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {sql, http, command, file, mcp}",
+    "card": "1",
+    "notes": "",
+    "raw": "| 01 | `spec.type` | `plg:connectorType` | DP | `xsd:string` in {sql, http, command, file, mcp} | 1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "02",
+    "paths": [
+      "spec.timeout"
+    ],
+    "terms": [
+      "timeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "Shared with Extension.",
+    "raw": "| 02 | `spec.timeout` | `plg:timeout` | DP | Duration | 0..1 | Shared with Extension. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "03",
+    "paths": [
+      "spec.code_sha256"
+    ],
+    "terms": [
+      "codeSha256"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Sha256",
+    "card": "0..1",
+    "notes": "Shared with Extension.",
+    "raw": "| 03 | `spec.code_sha256` | `plg:codeSha256` | DP | `xsd:string` Sha256 | 0..1 | Shared with Extension. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "04",
+    "paths": [
+      "spec.tools"
+    ],
+    "terms": [
+      "hasTool"
+    ],
+    "termKind": "OP",
+    "range": "`plg:ConnectorTool`",
+    "card": "1..64",
+    "notes": "One element per node. Sorted by tool `name`.",
+    "raw": "| 04 | `spec.tools` | `plg:hasTool` | OP | `plg:ConnectorTool` | 1..64 | One element per node. Sorted by tool `name`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "05",
+    "paths": [
+      "spec.tools[].name"
+    ],
+    "terms": [
+      "connectorToolName"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` `^[a-z][a-z0-9_]{0,63}$`",
+    "card": "1",
+    "notes": "On the ConnectorTool.",
+    "raw": "| 05 | `spec.tools[].name` | `plg:connectorToolName` | DP | `xsd:string` `^[a-z][a-z0-9_]{0,63}$` | 1 | On the ConnectorTool. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "06",
+    "paths": [
+      "spec.tools[].description"
+    ],
+    "terms": [
+      "toolDescription"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..512",
+    "card": "1",
+    "notes": "",
+    "raw": "| 06 | `spec.tools[].description` | `plg:toolDescription` | DP | `xsd:string` 1..512 | 1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "07",
+    "paths": [
+      "spec.tools[].input"
+    ],
+    "terms": [
+      "toolInput"
+    ],
+    "termKind": "DP",
+    "range": "`plg:JsonText`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 07 | `spec.tools[].input` | `plg:toolInput` | DP | `plg:JsonText` | 1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "08",
+    "paths": [
+      "spec.tools[].returns"
+    ],
+    "terms": [
+      "toolReturns"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` field name",
+    "card": "1..128",
+    "notes": "",
+    "raw": "| 08 | `spec.tools[].returns` | `plg:toolReturns` | DP | `xsd:string` field name | 1..128 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "09",
+    "paths": [
+      "spec.tools[].max_bytes"
+    ],
+    "terms": [
+      "toolMaxBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 09 | `spec.tools[].max_bytes` | `plg:toolMaxBytes` | DP | `xsd:integer` | 0..1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "10",
+    "paths": [
+      "spec.tools[].write"
+    ],
+    "terms": [
+      "toolWrite"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "R12 derives the writes effect.",
+    "raw": "| 10 | `spec.tools[].write` | `plg:toolWrite` | DP | `xsd:boolean` | 0..1 | R12 derives the writes effect. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "11",
+    "paths": [
+      "spec.tools[].idempotency"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "`sql`, `http`. Present iff `plg:idempotencyKey` is present; only with `write` true (PLG-3114).",
+    "raw": "| 11 | `spec.tools[].idempotency` | (implicit) | - | - | - | `sql`, `http`. Present iff `plg:idempotencyKey` is present; only with `write` true (PLG-3114). |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "12",
+    "paths": [
+      "spec.tools[].idempotency.key"
+    ],
+    "terms": [
+      "idempotencyKey"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.tools[].idempotency.key` | `plg:idempotencyKey` | DP | `xsd:string` | 0..1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "13",
+    "paths": [
+      "spec.tools[].status"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "`sql`, `http`. Present iff `plg:statusQuery`, `plg:statusPath` or `plg:statusParam` is present; requires idempotency.",
+    "raw": "| 13 | `spec.tools[].status` | (implicit) | - | - | - | `sql`, `http`. Present iff `plg:statusQuery`, `plg:statusPath` or `plg:statusParam` is present; requires idempotency. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "14",
+    "paths": [
+      "spec.driver"
+    ],
+    "terms": [
+      "sqlDriver"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {sqlite}",
+    "card": "0..1",
+    "notes": "`sql`: required.",
+    "raw": "| 14 | `spec.driver` | `plg:sqlDriver` | DP | `xsd:string` in {sqlite} | 0..1 | `sql`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "15",
+    "paths": [
+      "spec.target"
+    ],
+    "terms": [
+      "target"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` SecretRef",
+    "card": "0..1",
+    "notes": "`sql`: required.",
+    "raw": "| 15 | `spec.target` | `plg:target` | DP | `xsd:string` SecretRef | 0..1 | `sql`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "16",
+    "paths": [
+      "spec.tools[].query"
+    ],
+    "terms": [
+      "toolQuery"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "`sql`: required.",
+    "raw": "| 16 | `spec.tools[].query` | `plg:toolQuery` | DP | `xsd:string` | 0..1 | `sql`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "17",
+    "paths": [
+      "spec.tools[].max_rows"
+    ],
+    "terms": [
+      "toolMaxRows"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..100000",
+    "card": "0..1",
+    "notes": "`sql`.",
+    "raw": "| 17 | `spec.tools[].max_rows` | `plg:toolMaxRows` | DP | `xsd:integer` 1..100000 | 0..1 | `sql`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "18",
+    "paths": [
+      "spec.tools[].status.query"
+    ],
+    "terms": [
+      "statusQuery"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "`sql`.",
+    "raw": "| 18 | `spec.tools[].status.query` | `plg:statusQuery` | DP | `xsd:string` | 0..1 | `sql`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "19",
+    "paths": [
+      "spec.base_url"
+    ],
+    "terms": [
+      "baseUrl"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Url",
+    "card": "0..1",
+    "notes": "`http`: required.",
+    "raw": "| 19 | `spec.base_url` | `plg:baseUrl` | DP | `xsd:string` Url | 0..1 | `http`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "20",
+    "paths": [
+      "spec.auth"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "`http`. Present iff a `plg:auth*` property is present.",
+    "raw": "| 20 | `spec.auth` | (implicit) | - | - | - | `http`. Present iff a `plg:auth*` property is present. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "21",
+    "paths": [
+      "spec.auth.scheme"
+    ],
+    "terms": [
+      "authScheme"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {bearer, header}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 21 | `spec.auth.scheme` | `plg:authScheme` | DP | `xsd:string` in {bearer, header} | 0..1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "22",
+    "paths": [
+      "spec.auth.header"
+    ],
+    "terms": [
+      "authHeader"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "Required iff scheme `header`.",
+    "raw": "| 22 | `spec.auth.header` | `plg:authHeader` | DP | `xsd:string` | 0..1 | Required iff scheme `header`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "23",
+    "paths": [
+      "spec.auth.secret"
+    ],
+    "terms": [
+      "authSecret"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` SecretRef",
+    "card": "0..1",
+    "notes": "Required with `auth`.",
+    "raw": "| 23 | `spec.auth.secret` | `plg:authSecret` | DP | `xsd:string` SecretRef | 0..1 | Required with `auth`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "24",
+    "paths": [
+      "spec.tools[].method"
+    ],
+    "terms": [
+      "toolMethod"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {GET, POST, PUT, PATCH, DELETE}",
+    "card": "0..1",
+    "notes": "`http`.",
+    "raw": "| 24 | `spec.tools[].method` | `plg:toolMethod` | DP | `xsd:string` in {GET, POST, PUT, PATCH, DELETE} | 0..1 | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "25",
+    "paths": [
+      "spec.tools[].path"
+    ],
+    "terms": [
+      "toolPath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "`http`, `file`: required.",
+    "raw": "| 25 | `spec.tools[].path` | `plg:toolPath` | DP | `xsd:string` | 0..1 | `http`, `file`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "26",
+    "paths": [
+      "spec.tools[].params"
+    ],
+    "terms": [
+      "toolParam"
+    ],
+    "termKind": "OP",
+    "range": "`plg:ParamEntry` (Entry: `plg:paramName`; `plg:paramValue` string)",
+    "card": "0..*",
+    "notes": "`http`.",
+    "raw": "| 26 | `spec.tools[].params` | `plg:toolParam` | OP | `plg:ParamEntry` (Entry: `plg:paramName`; `plg:paramValue` string) | 0..* | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "27",
+    "paths": [
+      "spec.tools[].headers"
+    ],
+    "terms": [
+      "toolHeader"
+    ],
+    "termKind": "OP",
+    "range": "`plg:HeaderEntry` (Entry: `plg:headerName`; `plg:headerValue` string)",
+    "card": "0..*",
+    "notes": "`http`.",
+    "raw": "| 27 | `spec.tools[].headers` | `plg:toolHeader` | OP | `plg:HeaderEntry` (Entry: `plg:headerName`; `plg:headerValue` string) | 0..* | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "28",
+    "paths": [
+      "spec.tools[].body"
+    ],
+    "terms": [
+      "toolBody"
+    ],
+    "termKind": "DP",
+    "range": "`plg:JsonText`",
+    "card": "0..1",
+    "notes": "`http`.",
+    "raw": "| 28 | `spec.tools[].body` | `plg:toolBody` | DP | `plg:JsonText` | 0..1 | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "29",
+    "paths": [
+      "spec.tools[].status.path"
+    ],
+    "terms": [
+      "statusPath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..1",
+    "notes": "`http`.",
+    "raw": "| 29 | `spec.tools[].status.path` | `plg:statusPath` | DP | `xsd:string` | 0..1 | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "30",
+    "paths": [
+      "spec.tools[].status.params"
+    ],
+    "terms": [
+      "statusParam"
+    ],
+    "termKind": "OP",
+    "range": "`plg:ParamEntry`",
+    "card": "0..*",
+    "notes": "`http`.",
+    "raw": "| 30 | `spec.tools[].status.params` | `plg:statusParam` | OP | `plg:ParamEntry` | 0..* | `http`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "31",
+    "paths": [
+      "spec.cwd"
+    ],
+    "terms": [
+      "cwd"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..1",
+    "notes": "`command`. Shared with Extension.",
+    "raw": "| 31 | `spec.cwd` | `plg:cwd` | DP | `xsd:string` ProjectPath | 0..1 | `command`. Shared with Extension. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "32",
+    "paths": [
+      "spec.env"
+    ],
+    "terms": [
+      "env"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnvEntry` (Entry: `plg:envName` string; `plg:envSecret` SecretRef)",
+    "card": "0..*",
+    "notes": "`command`.",
+    "raw": "| 32 | `spec.env` | `plg:env` | OP | `plg:EnvEntry` (Entry: `plg:envName` string; `plg:envSecret` SecretRef) | 0..* | `command`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "33",
+    "paths": [
+      "spec.tools[].argv"
+    ],
+    "terms": [
+      "toolArgv"
+    ],
+    "termKind": "LP",
+    "range": "list of `xsd:string` (1..64)",
+    "card": "0..1",
+    "notes": "`command`: required.",
+    "raw": "| 33 | `spec.tools[].argv` | `plg:toolArgv` | LP | list of `xsd:string` (1..64) | 0..1 | `command`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "34",
+    "paths": [
+      "spec.tools[].output"
+    ],
+    "terms": [
+      "toolOutput"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {json, text, lines}",
+    "card": "0..1",
+    "notes": "`command`.",
+    "raw": "| 34 | `spec.tools[].output` | `plg:toolOutput` | DP | `xsd:string` in {json, text, lines} | 0..1 | `command`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "35",
+    "paths": [
+      "spec.tools[].ok_exit"
+    ],
+    "terms": [
+      "toolOkExit"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "0..*",
+    "notes": "`command`.",
+    "raw": "| 35 | `spec.tools[].ok_exit` | `plg:toolOkExit` | DP | `xsd:integer` | 0..* | `command`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "36",
+    "paths": [
+      "spec.root"
+    ],
+    "terms": [
+      "fileRoot"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..1",
+    "notes": "`file`: required.",
+    "raw": "| 36 | `spec.root` | `plg:fileRoot` | DP | `xsd:string` ProjectPath | 0..1 | `file`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "37",
+    "paths": [
+      "spec.tools[].op"
+    ],
+    "terms": [
+      "toolOp"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {read, list}",
+    "card": "0..1",
+    "notes": "`file`: required.",
+    "raw": "| 37 | `spec.tools[].op` | `plg:toolOp` | DP | `xsd:string` in {read, list} | 0..1 | `file`: required. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "38",
+    "paths": [
+      "spec.server"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "`mcp`. Present iff a `plg:server*` property is present.",
+    "raw": "| 38 | `spec.server` | (implicit) | - | - | - | `mcp`. Present iff a `plg:server*` property is present. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "39",
+    "paths": [
+      "spec.server.run"
+    ],
+    "terms": [
+      "serverRun"
+    ],
+    "termKind": "LP",
+    "range": "list of `xsd:string` (1..64)",
+    "card": "0..1",
+    "notes": "Exactly one of `serverRun` and `serverExtension`.",
+    "raw": "| 39 | `spec.server.run` | `plg:serverRun` | LP | list of `xsd:string` (1..64) | 0..1 | Exactly one of `serverRun` and `serverExtension`. |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "40",
+    "paths": [
+      "spec.server.extension"
+    ],
+    "terms": [
+      "serverExtension"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Extension`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 40 | `spec.server.extension` | `plg:serverExtension` | OP | `plg:Extension` | 0..1 | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "41",
+    "paths": [
+      "spec.server.env"
+    ],
+    "terms": [
+      "serverEnv"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnvEntry`",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 41 | `spec.server.env` | `plg:serverEnv` | OP | `plg:EnvEntry` | 0..* | |"
+  },
+  {
+    "kind": "Connector",
+    "rs": "42",
+    "paths": [
+      "spec.transport"
+    ],
+    "terms": [
+      "transport"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {stdio}",
+    "card": "0..1",
+    "notes": "`mcp`.",
+    "raw": "| 42 | `spec.transport` | `plg:transport` | DP | `xsd:string` in {stdio} | 0..1 | `mcp`. |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "01",
+    "paths": [
+      "spec.allow"
+    ],
+    "terms": [
+      "allowHost"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` HostPattern",
+    "card": "0..1024 (`Y→[]`)",
+    "notes": "An IP literal is rejected by the core (CHK-6018).",
+    "raw": "| 01 | `spec.allow` | `plg:allowHost` | DP | `xsd:string` HostPattern | 0..1024 (`Y→[]`) | An IP literal is rejected by the core (CHK-6018). |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "02",
+    "paths": [
+      "spec.allow_ip"
+    ],
+    "terms": [
+      "allowIp"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` IpOrCidr",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 02 | `spec.allow_ip` | `plg:allowIp` | DP | `xsd:string` IpOrCidr | 0..* | |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "03",
+    "paths": [
+      "spec.ports"
+    ],
+    "terms": [
+      "allowPort"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..65535",
+    "card": "0..*",
+    "notes": "`rdf:nil` gives `[]`; absent gives the core default `[80, 443]`.",
+    "raw": "| 03 | `spec.ports` | `plg:allowPort` | DP | `xsd:integer` 1..65535 | 0..* | `rdf:nil` gives `[]`; absent gives the core default `[80, 443]`. |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "04",
+    "paths": [
+      "spec.max_response_bytes"
+    ],
+    "terms": [
+      "maxResponseBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 04 | `spec.max_response_bytes` | `plg:maxResponseBytes` | DP | `xsd:integer` | 0..1 | |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "05",
+    "paths": [
+      "spec.max_request_bytes"
+    ],
+    "terms": [
+      "maxRequestBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.max_request_bytes` | `plg:maxRequestBytes` | DP | `xsd:integer` | 0..1 | |"
+  },
+  {
+    "kind": "Egress",
+    "rs": "06",
+    "paths": [
+      "spec.requires"
+    ],
+    "terms": [
+      "requires"
+    ],
+    "termKind": "OP",
+    "range": "`plg:EnforcementLevel`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 06 | `spec.requires` | `plg:requires` | OP | `plg:EnforcementLevel` | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "01",
+    "paths": [
+      "spec.intent"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:intent*` property is present.",
+    "raw": "| 01 | `spec.intent` | (implicit) | - | - | - | Present iff a `plg:intent*` property is present. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "02",
+    "paths": [
+      "spec.intent.task_types"
+    ],
+    "terms": [
+      "intentTaskType"
+    ],
+    "termKind": "OP",
+    "range": "`plg:TaskTypeEntry` (Entry: `plg:taskType` string TaskType; `plg:taskBlueprint` OP `plg:Blueprint`)",
+    "card": "0..*",
+    "notes": "Map TaskType to Blueprint name.",
+    "raw": "| 02 | `spec.intent.task_types` | `plg:intentTaskType` | OP | `plg:TaskTypeEntry` (Entry: `plg:taskType` string TaskType; `plg:taskBlueprint` OP `plg:Blueprint`) | 0..* | Map TaskType to Blueprint name. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "03",
+    "paths": [
+      "spec.intent.keywords"
+    ],
+    "terms": [
+      "intentKeywords"
+    ],
+    "termKind": "LP",
+    "range": "list of `plg:KeywordRule` (VO), 0..512",
+    "card": "0..1",
+    "notes": "Order as given.",
+    "raw": "| 03 | `spec.intent.keywords` | `plg:intentKeywords` | LP | list of `plg:KeywordRule` (VO), 0..512 | 0..1 | Order as given. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "04",
+    "paths": [
+      "spec.intent.keywords[].id"
+    ],
+    "terms": [
+      "keywordId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 04 | `spec.intent.keywords[].id` | `plg:keywordId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "05",
+    "paths": [
+      "spec.intent.keywords[].any"
+    ],
+    "terms": [
+      "keywordAny"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..128",
+    "card": "1..64",
+    "notes": "",
+    "raw": "| 05 | `spec.intent.keywords[].any` | `plg:keywordAny` | DP | `xsd:string` 1..128 | 1..64 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "06",
+    "paths": [
+      "spec.intent.keywords[].blueprint"
+    ],
+    "terms": [
+      "keywordBlueprint"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 06 | `spec.intent.keywords[].blueprint` | `plg:keywordBlueprint` | OP | `plg:Blueprint` | 1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "07",
+    "paths": [
+      "spec.intent.classify"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:intentClassify*` property is present.",
+    "raw": "| 07 | `spec.intent.classify` | (implicit) | - | - | - | Present iff a `plg:intentClassify*` property is present. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "08",
+    "paths": [
+      "spec.intent.classify.enabled"
+    ],
+    "terms": [
+      "intentClassifyEnabled"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 08 | `spec.intent.classify.enabled` | `plg:intentClassifyEnabled` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "09",
+    "paths": [
+      "spec.intent.classify.choices"
+    ],
+    "terms": [
+      "intentClassifyChoice"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "0..*",
+    "notes": "Required and non-empty iff enabled (PLG-3114).",
+    "raw": "| 09 | `spec.intent.classify.choices` | `plg:intentClassifyChoice` | OP | `plg:Blueprint` | 0..* | Required and non-empty iff enabled (PLG-3114). |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "10",
+    "paths": [
+      "spec.intent.classify.class"
+    ],
+    "terms": [
+      "intentClassifyClass"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Class`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.intent.classify.class` | `plg:intentClassifyClass` | OP | `plg:Class` | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "11",
+    "paths": [
+      "spec.intent.on_no_match"
+    ],
+    "terms": [
+      "intentOnNoMatch"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {human_review, reject}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.intent.on_no_match` | `plg:intentOnNoMatch` | DP | `xsd:string` in {human_review, reject} | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "12",
+    "paths": [
+      "spec.hub"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:hub*` property is present.",
+    "raw": "| 12 | `spec.hub` | (implicit) | - | - | - | Present iff a `plg:hub*` property is present. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "13",
+    "paths": [
+      "spec.hub.routes"
+    ],
+    "terms": [
+      "hubRoutes"
+    ],
+    "termKind": "LP",
+    "range": "list of `plg:HubRoute` (VO), 0..1024",
+    "card": "0..1",
+    "notes": "Order as given.",
+    "raw": "| 13 | `spec.hub.routes` | `plg:hubRoutes` | LP | list of `plg:HubRoute` (VO), 0..1024 | 0..1 | Order as given. |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "14",
+    "paths": [
+      "spec.hub.routes[].id"
+    ],
+    "terms": [
+      "routeId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 14 | `spec.hub.routes[].id` | `plg:routeId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "15",
+    "paths": [
+      "spec.hub.routes[].from"
+    ],
+    "terms": [
+      "routeFrom"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` `<name or *>@<domain or *>`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 15 | `spec.hub.routes[].from` | `plg:routeFrom` | DP | `xsd:string` `<name or *>@<domain or *>` | 1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "16",
+    "paths": [
+      "spec.hub.routes[].to"
+    ],
+    "terms": [
+      "routeTo"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Handle",
+    "card": "1",
+    "notes": "",
+    "raw": "| 16 | `spec.hub.routes[].to` | `plg:routeTo` | DP | `xsd:string` Handle | 1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "17",
+    "paths": [
+      "spec.hub.routes[].types"
+    ],
+    "terms": [
+      "routeType"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {assign, amend, question, progress, submit, cancel}",
+    "card": "0..6",
+    "notes": "",
+    "raw": "| 17 | `spec.hub.routes[].types` | `plg:routeType` | DP | `xsd:string` in {assign, amend, question, progress, submit, cancel} | 0..6 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "18",
+    "paths": [
+      "spec.hub.routes[].cross_domain"
+    ],
+    "terms": [
+      "routeCrossDomain"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 18 | `spec.hub.routes[].cross_domain` | `plg:routeCrossDomain` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "19",
+    "paths": [
+      "spec.hub.queue_limit"
+    ],
+    "terms": [
+      "hubQueueLimit"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..1000000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 19 | `spec.hub.queue_limit` | `plg:hubQueueLimit` | DP | `xsd:integer` 1..1000000 | 0..1 | |"
+  },
+  {
+    "kind": "Routes",
+    "rs": "20",
+    "paths": [
+      "spec.hub.max_payload_bytes"
+    ],
+    "terms": [
+      "hubMaxPayloadBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..16777216",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 20 | `spec.hub.max_payload_bytes` | `plg:hubMaxPayloadBytes` | DP | `xsd:integer` 1..16777216 | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "01",
+    "paths": [
+      "spec.limits"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:limit*Usd` property is present. At least one (PLG-3115).",
+    "raw": "| 01 | `spec.limits` | (implicit) | - | - | - | Present iff a `plg:limit*Usd` property is present. At least one (PLG-3115). |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "02",
+    "paths": [
+      "spec.limits.session_usd"
+    ],
+    "terms": [
+      "limitSessionUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 02 | `spec.limits.session_usd` | `plg:limitSessionUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "03",
+    "paths": [
+      "spec.limits.task_usd"
+    ],
+    "terms": [
+      "limitTaskUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 03 | `spec.limits.task_usd` | `plg:limitTaskUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "04",
+    "paths": [
+      "spec.limits.domain_usd"
+    ],
+    "terms": [
+      "limitDomainUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 04 | `spec.limits.domain_usd` | `plg:limitDomainUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "05",
+    "paths": [
+      "spec.limits.day_usd"
+    ],
+    "terms": [
+      "limitDayUsd"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.limits.day_usd` | `plg:limitDayUsd` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "06",
+    "paths": [
+      "spec.pricing"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Required: `plg:pricingVersion` and `plg:priceModel`.",
+    "raw": "| 06 | `spec.pricing` | (implicit) | - | - | - | Required: `plg:pricingVersion` and `plg:priceModel`. |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "07",
+    "paths": [
+      "spec.pricing.version"
+    ],
+    "terms": [
+      "pricingVersion"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 1..64",
+    "card": "1",
+    "notes": "",
+    "raw": "| 07 | `spec.pricing.version` | `plg:pricingVersion` | DP | `xsd:string` 1..64 | 1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "08",
+    "paths": [
+      "spec.pricing.models"
+    ],
+    "terms": [
+      "priceModel"
+    ],
+    "termKind": "OP",
+    "range": "`plg:ModelPrice` (Entry: `plg:modelName` string)",
+    "card": "1..256",
+    "notes": "",
+    "raw": "| 08 | `spec.pricing.models` | `plg:priceModel` | OP | `plg:ModelPrice` (Entry: `plg:modelName` string) | 1..256 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "09",
+    "paths": [
+      "spec.pricing.models{}.input_per_mtok"
+    ],
+    "terms": [
+      "priceInputPerMtok"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "1",
+    "notes": "",
+    "raw": "| 09 | `spec.pricing.models{}.input_per_mtok` | `plg:priceInputPerMtok` | DP | UsdAmount | 1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "10",
+    "paths": [
+      "spec.pricing.models{}.output_per_mtok"
+    ],
+    "terms": [
+      "priceOutputPerMtok"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "1",
+    "notes": "",
+    "raw": "| 10 | `spec.pricing.models{}.output_per_mtok` | `plg:priceOutputPerMtok` | DP | UsdAmount | 1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "11",
+    "paths": [
+      "spec.pricing.models{}.cache_read_per_mtok"
+    ],
+    "terms": [
+      "priceCacheReadPerMtok"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.pricing.models{}.cache_read_per_mtok` | `plg:priceCacheReadPerMtok` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "12",
+    "paths": [
+      "spec.pricing.models{}.cache_write_per_mtok"
+    ],
+    "terms": [
+      "priceCacheWritePerMtok"
+    ],
+    "termKind": "DP",
+    "range": "UsdAmount",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.pricing.models{}.cache_write_per_mtok` | `plg:priceCacheWritePerMtok` | DP | UsdAmount | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "13",
+    "paths": [
+      "spec.pricing.models{}.max_output_tokens"
+    ],
+    "terms": [
+      "priceMaxOutputTokens"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..10000000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 13 | `spec.pricing.models{}.max_output_tokens` | `plg:priceMaxOutputTokens` | DP | `xsd:integer` 1..10000000 | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "14",
+    "paths": [
+      "spec.on_exhausted"
+    ],
+    "terms": [
+      "onExhausted"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {waiting, failed}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 14 | `spec.on_exhausted` | `plg:onExhausted` | DP | `xsd:string` in {waiting, failed} | 0..1 | |"
+  },
+  {
+    "kind": "Budget",
+    "rs": "15",
+    "paths": [
+      "spec.waiting_timeout"
+    ],
+    "terms": [
+      "waitingTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 15 | `spec.waiting_timeout` | `plg:waitingTimeout` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "01",
+    "paths": [
+      "spec.dispatch"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:dispatch*` property is present.",
+    "raw": "| 01 | `spec.dispatch` | (implicit) | - | - | - | Present iff a `plg:dispatch*` property is present. |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "02",
+    "paths": [
+      "spec.dispatch.max_concurrent"
+    ],
+    "terms": [
+      "dispatchMaxConcurrent"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..1024",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 02 | `spec.dispatch.max_concurrent` | `plg:dispatchMaxConcurrent` | DP | `xsd:integer` 1..1024 | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "03",
+    "paths": [
+      "spec.dispatch.lease"
+    ],
+    "terms": [
+      "dispatchLease"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 03 | `spec.dispatch.lease` | `plg:dispatchLease` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "04",
+    "paths": [
+      "spec.dispatch.heartbeat"
+    ],
+    "terms": [
+      "dispatchHeartbeat"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 04 | `spec.dispatch.heartbeat` | `plg:dispatchHeartbeat` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "05",
+    "paths": [
+      "spec.dispatch.policies"
+    ],
+    "terms": [
+      "dispatchPolicy"
+    ],
+    "termKind": "OP",
+    "range": "`plg:DispatchPolicy` (VO)",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 05 | `spec.dispatch.policies` | `plg:dispatchPolicy` | OP | `plg:DispatchPolicy` (VO) | 0..* | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "06",
+    "paths": [
+      "spec.dispatch.policies[].id"
+    ],
+    "terms": [
+      "dispatchPolicyId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 06 | `spec.dispatch.policies[].id` | `plg:dispatchPolicyId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "07",
+    "paths": [
+      "spec.dispatch.policies[].blueprint"
+    ],
+    "terms": [
+      "dispatchBlueprint"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 07 | `spec.dispatch.policies[].blueprint` | `plg:dispatchBlueprint` | OP | `plg:Blueprint` | 1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "08",
+    "paths": [
+      "spec.dispatch.policies[].min_queue"
+    ],
+    "terms": [
+      "dispatchMinQueue"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..100000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 08 | `spec.dispatch.policies[].min_queue` | `plg:dispatchMinQueue` | DP | `xsd:integer` 1..100000 | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "09",
+    "paths": [
+      "spec.scale"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:scale*` property is present.",
+    "raw": "| 09 | `spec.scale` | (implicit) | - | - | - | Present iff a `plg:scale*` property is present. |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "10",
+    "paths": [
+      "spec.scale.max"
+    ],
+    "terms": [
+      "scaleMax"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..1024",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.scale.max` | `plg:scaleMax` | DP | `xsd:integer` 1..1024 | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "11",
+    "paths": [
+      "spec.scale.k"
+    ],
+    "terms": [
+      "scaleK"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..1000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.scale.k` | `plg:scaleK` | DP | `xsd:integer` 1..1000 | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "12",
+    "paths": [
+      "spec.scale.interval"
+    ],
+    "terms": [
+      "scaleInterval"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.scale.interval` | `plg:scaleInterval` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "13",
+    "paths": [
+      "spec.scale.idle_timeout"
+    ],
+    "terms": [
+      "scaleIdleTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 13 | `spec.scale.idle_timeout` | `plg:scaleIdleTimeout` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "14",
+    "paths": [
+      "spec.scale.retries.max"
+    ],
+    "terms": [
+      "scaleRetriesMax"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 0..100",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 14 | `spec.scale.retries.max` | `plg:scaleRetriesMax` | DP | `xsd:integer` 0..100 | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "15",
+    "paths": [
+      "spec.scale.retries.backoff_base"
+    ],
+    "terms": [
+      "scaleBackoffBase"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 15 | `spec.scale.retries.backoff_base` | `plg:scaleBackoffBase` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "16",
+    "paths": [
+      "spec.scale.retries.backoff_cap"
+    ],
+    "terms": [
+      "scaleBackoffCap"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 16 | `spec.scale.retries.backoff_cap` | `plg:scaleBackoffCap` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Operations",
+    "rs": "17",
+    "paths": [
+      "spec.scale.retries.jitter_permille"
+    ],
+    "terms": [
+      "scaleJitterPermille"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` Permille",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 17 | `spec.scale.retries.jitter_permille` | `plg:scaleJitterPermille` | DP | `xsd:integer` Permille | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "01",
+    "paths": [
+      "spec.sources"
+    ],
+    "terms": [
+      "source"
+    ],
+    "termKind": "OP",
+    "range": "`plg:KnowledgeSource` (VO)",
+    "card": "1..64",
+    "notes": "None: PLG-3105.",
+    "raw": "| 01 | `spec.sources` | `plg:source` | OP | `plg:KnowledgeSource` (VO) | 1..64 | None: PLG-3105. |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "02",
+    "paths": [
+      "spec.sources[].id"
+    ],
+    "terms": [
+      "sourceId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 02 | `spec.sources[].id` | `plg:sourceId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "03",
+    "paths": [
+      "spec.sources[].paths"
+    ],
+    "terms": [
+      "sourcePath"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Glob",
+    "card": "1..256",
+    "notes": "",
+    "raw": "| 03 | `spec.sources[].paths` | `plg:sourcePath` | DP | `xsd:string` Glob | 1..256 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "04",
+    "paths": [
+      "spec.sources[].exclude"
+    ],
+    "terms": [
+      "sourceExclude"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Glob",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 04 | `spec.sources[].exclude` | `plg:sourceExclude` | DP | `xsd:string` Glob | 0..* | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "05",
+    "paths": [
+      "spec.chunking"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:chunking*` property is present.",
+    "raw": "| 05 | `spec.chunking` | (implicit) | - | - | - | Present iff a `plg:chunking*` property is present. |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "06",
+    "paths": [
+      "spec.chunking.strategy"
+    ],
+    "terms": [
+      "chunkingStrategy"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {lines, paragraphs, headings}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 06 | `spec.chunking.strategy` | `plg:chunkingStrategy` | DP | `xsd:string` in {lines, paragraphs, headings} | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "07",
+    "paths": [
+      "spec.chunking.max_lines"
+    ],
+    "terms": [
+      "chunkingMaxLines"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..2000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 07 | `spec.chunking.max_lines` | `plg:chunkingMaxLines` | DP | `xsd:integer` 1..2000 | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "08",
+    "paths": [
+      "spec.chunking.overlap_lines"
+    ],
+    "terms": [
+      "chunkingOverlapLines"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 0..100",
+    "card": "0..1",
+    "notes": "Less than `max_lines` (PLG-3115 when both are given).",
+    "raw": "| 08 | `spec.chunking.overlap_lines` | `plg:chunkingOverlapLines` | DP | `xsd:integer` 0..100 | 0..1 | Less than `max_lines` (PLG-3115 when both are given). |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "09",
+    "paths": [
+      "spec.search"
+    ],
+    "terms": [],
+    "termKind": "-",
+    "range": "-",
+    "card": "-",
+    "notes": "Present iff a `plg:search*` property is present.",
+    "raw": "| 09 | `spec.search` | (implicit) | - | - | - | Present iff a `plg:search*` property is present. |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "10",
+    "paths": [
+      "spec.search.mode"
+    ],
+    "terms": [
+      "searchMode"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {keyword, vector, hybrid}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 10 | `spec.search.mode` | `plg:searchMode` | DP | `xsd:string` in {keyword, vector, hybrid} | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "11",
+    "paths": [
+      "spec.search.top_k"
+    ],
+    "terms": [
+      "searchTopK"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..50",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.search.top_k` | `plg:searchTopK` | DP | `xsd:integer` 1..50 | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "12",
+    "paths": [
+      "spec.search.min_score"
+    ],
+    "terms": [
+      "searchMinScore"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` Permille",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.search.min_score` | `plg:searchMinScore` | DP | `xsd:integer` Permille | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "13",
+    "paths": [
+      "spec.search.snippet_max_chars"
+    ],
+    "terms": [
+      "searchSnippetMaxChars"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..10000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 13 | `spec.search.snippet_max_chars` | `plg:searchSnippetMaxChars` | DP | `xsd:integer` 1..10000 | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "14",
+    "paths": [
+      "spec.pin.index_version"
+    ],
+    "terms": [
+      "pinIndexVersion"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` >= 1",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 14 | `spec.pin.index_version` | `plg:pinIndexVersion` | DP | `xsd:integer` >= 1 | 0..1 | |"
+  },
+  {
+    "kind": "Knowledge",
+    "rs": "15",
+    "paths": [
+      "spec.max_file_bytes"
+    ],
+    "terms": [
+      "maxFileBytes"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..134217728",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 15 | `spec.max_file_bytes` | `plg:maxFileBytes` | DP | `xsd:integer` 1..134217728 | 0..1 | |"
+  },
+  {
+    "kind": "Cache",
+    "rs": "01",
+    "paths": [
+      "spec.task_types"
+    ],
+    "terms": [
+      "cacheTaskType"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` TaskType",
+    "card": "1..64",
+    "notes": "None: PLG-3105.",
+    "raw": "| 01 | `spec.task_types` | `plg:cacheTaskType` | DP | `xsd:string` TaskType | 1..64 | None: PLG-3105. |"
+  },
+  {
+    "kind": "Cache",
+    "rs": "02",
+    "paths": [
+      "spec.ttl"
+    ],
+    "terms": [
+      "ttl"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 02 | `spec.ttl` | `plg:ttl` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Cache",
+    "rs": "03",
+    "paths": [
+      "spec.data_version"
+    ],
+    "terms": [
+      "dataVersion"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` 0..64",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 03 | `spec.data_version` | `plg:dataVersion` | DP | `xsd:string` 0..64 | 0..1 | |"
+  },
+  {
+    "kind": "Cache",
+    "rs": "04",
+    "paths": [
+      "spec.max_entries"
+    ],
+    "terms": [
+      "maxEntries"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer` 1..10000000",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 04 | `spec.max_entries` | `plg:maxEntries` | DP | `xsd:integer` 1..10000000 | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "01",
+    "paths": [
+      "spec.export.otlp.enabled"
+    ],
+    "terms": [
+      "otlpEnabled"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:boolean`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 01 | `spec.export.otlp.enabled` | `plg:otlpEnabled` | DP | `xsd:boolean` | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "02",
+    "paths": [
+      "spec.export.otlp.endpoint"
+    ],
+    "terms": [
+      "otlpEndpoint"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Url",
+    "card": "0..1",
+    "notes": "Required iff enabled (PLG-3114).",
+    "raw": "| 02 | `spec.export.otlp.endpoint` | `plg:otlpEndpoint` | DP | `xsd:string` Url | 0..1 | Required iff enabled (PLG-3114). |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "03",
+    "paths": [
+      "spec.export.otlp.protocol"
+    ],
+    "terms": [
+      "otlpProtocol"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {grpc, http_protobuf}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 03 | `spec.export.otlp.protocol` | `plg:otlpProtocol` | DP | `xsd:string` in {grpc, http_protobuf} | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "04",
+    "paths": [
+      "spec.export.otlp.headers"
+    ],
+    "terms": [
+      "otlpHeader"
+    ],
+    "termKind": "OP",
+    "range": "`plg:HeaderEntry` (Entry: `plg:headerName`; `plg:headerSecret` SecretRef)",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 04 | `spec.export.otlp.headers` | `plg:otlpHeader` | OP | `plg:HeaderEntry` (Entry: `plg:headerName`; `plg:headerSecret` SecretRef) | 0..* | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "05",
+    "paths": [
+      "spec.export.otlp.interval"
+    ],
+    "terms": [
+      "otlpInterval"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.export.otlp.interval` | `plg:otlpInterval` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "06",
+    "paths": [
+      "spec.alarms"
+    ],
+    "terms": [
+      "alarm"
+    ],
+    "termKind": "OP",
+    "range": "`plg:WatchAlarm` (VO)",
+    "card": "0..256",
+    "notes": "",
+    "raw": "| 06 | `spec.alarms` | `plg:alarm` | OP | `plg:WatchAlarm` (VO) | 0..256 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "07",
+    "paths": [
+      "spec.alarms[].id"
+    ],
+    "terms": [
+      "alarmId"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` RuleId",
+    "card": "1",
+    "notes": "",
+    "raw": "| 07 | `spec.alarms[].id` | `plg:alarmId` | DP | `xsd:string` RuleId | 1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "08",
+    "paths": [
+      "spec.alarms[].metric"
+    ],
+    "terms": [
+      "alarmMetric"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in the metric catalog of Annex B 3.14.1 (8 values)",
+    "card": "1",
+    "notes": "",
+    "raw": "| 08 | `spec.alarms[].metric` | `plg:alarmMetric` | DP | `xsd:string` in the metric catalog of Annex B 3.14.1 (8 values) | 1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "09",
+    "paths": [
+      "spec.alarms[].op"
+    ],
+    "terms": [
+      "alarmOp"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {gt, gte, lt, lte}",
+    "card": "1",
+    "notes": "",
+    "raw": "| 09 | `spec.alarms[].op` | `plg:alarmOp` | DP | `xsd:string` in {gt, gte, lt, lte} | 1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "10",
+    "paths": [
+      "spec.alarms[].threshold"
+    ],
+    "terms": [
+      "alarmThreshold"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 10 | `spec.alarms[].threshold` | `plg:alarmThreshold` | DP | `xsd:integer` | 1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "11",
+    "paths": [
+      "spec.alarms[].window"
+    ],
+    "terms": [
+      "alarmWindow"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 11 | `spec.alarms[].window` | `plg:alarmWindow` | DP | Duration | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "12",
+    "paths": [
+      "spec.alarms[].domain"
+    ],
+    "terms": [
+      "alarmDomain"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Domain`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 12 | `spec.alarms[].domain` | `plg:alarmDomain` | OP | `plg:Domain` | 0..1 | |"
+  },
+  {
+    "kind": "Watch",
+    "rs": "13",
+    "paths": [
+      "spec.alarms[].blueprint"
+    ],
+    "terms": [
+      "alarmBlueprint"
+    ],
+    "termKind": "OP",
+    "range": "`plg:Blueprint`",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 13 | `spec.alarms[].blueprint` | `plg:alarmBlueprint` | OP | `plg:Blueprint` | 0..1 | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "01",
+    "paths": [
+      "spec.type"
+    ],
+    "terms": [
+      "extensionType"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {rule, connector, check, scanner, classifier, backend}",
+    "card": "1",
+    "notes": "",
+    "raw": "| 01 | `spec.type` | `plg:extensionType` | DP | `xsd:string` in {rule, connector, check, scanner, classifier, backend} | 1 | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "02",
+    "paths": [
+      "spec.run"
+    ],
+    "terms": [
+      "extensionRun"
+    ],
+    "termKind": "LP",
+    "range": "list of `xsd:string` (1..64, each 1..1024)",
+    "card": "1",
+    "notes": "",
+    "raw": "| 02 | `spec.run` | `plg:extensionRun` | LP | list of `xsd:string` (1..64, each 1..1024) | 1 | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "03",
+    "paths": [
+      "spec.timeout"
+    ],
+    "terms": [
+      "timeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "1",
+    "notes": "Shared with Connector.",
+    "raw": "| 03 | `spec.timeout` | `plg:timeout` | DP | Duration | 1 | Shared with Connector. |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "04",
+    "paths": [
+      "spec.protocol"
+    ],
+    "terms": [
+      "protocol"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:integer`",
+    "card": "1",
+    "notes": "",
+    "raw": "| 04 | `spec.protocol` | `plg:protocol` | DP | `xsd:integer` | 1 | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "05",
+    "paths": [
+      "spec.mode"
+    ],
+    "terms": [
+      "extensionMode"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` in {command, resident}",
+    "card": "0..1",
+    "notes": "",
+    "raw": "| 05 | `spec.mode` | `plg:extensionMode` | DP | `xsd:string` in {command, resident} | 0..1 | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "06",
+    "paths": [
+      "spec.env"
+    ],
+    "terms": [
+      "extensionEnv"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string`",
+    "card": "0..*",
+    "notes": "",
+    "raw": "| 06 | `spec.env` | `plg:extensionEnv` | DP | `xsd:string` | 0..* | |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "07",
+    "paths": [
+      "spec.cwd"
+    ],
+    "terms": [
+      "cwd"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` ProjectPath",
+    "card": "0..1",
+    "notes": "Shared with Connector.",
+    "raw": "| 07 | `spec.cwd` | `plg:cwd` | DP | `xsd:string` ProjectPath | 0..1 | Shared with Connector. |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "08",
+    "paths": [
+      "spec.code_sha256"
+    ],
+    "terms": [
+      "codeSha256"
+    ],
+    "termKind": "DP",
+    "range": "`xsd:string` Sha256",
+    "card": "0..1",
+    "notes": "Shared with Connector.",
+    "raw": "| 08 | `spec.code_sha256` | `plg:codeSha256` | DP | `xsd:string` Sha256 | 0..1 | Shared with Connector. |"
+  },
+  {
+    "kind": "Extension",
+    "rs": "09",
+    "paths": [
+      "spec.startup_timeout"
+    ],
+    "terms": [
+      "startupTimeout"
+    ],
+    "termKind": "DP",
+    "range": "Duration",
+    "card": "0..1",
+    "notes": "`resident` only (PLG-3114).",
+    "raw": "| 09 | `spec.startup_timeout` | `plg:startupTimeout` | DP | Duration | 0..1 | `resident` only (PLG-3114). |"
+  }
+]

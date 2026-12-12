@@ -1,0 +1,12 @@
+{
+  "kind": "Connector",
+  "path": "spec.server",
+  "value": {
+    "env": {
+      "TOKEN": "secret://token"
+    },
+    "run": [
+      "mcp-server"
+    ]
+  }
+}

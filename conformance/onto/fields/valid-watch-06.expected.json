@@ -1,0 +1,15 @@
+{
+  "kind": "Watch",
+  "path": "spec.alarms",
+  "value": [
+    {
+      "blueprint": "sample",
+      "domain": "main",
+      "id": "slow",
+      "metric": "decision_latency_ms",
+      "op": "gt",
+      "threshold": 100,
+      "window": "5m"
+    }
+  ]
+}

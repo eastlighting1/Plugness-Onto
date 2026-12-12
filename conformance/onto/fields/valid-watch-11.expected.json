@@ -1,0 +1,5 @@
+{
+  "kind": "Watch",
+  "path": "spec.alarms[].window",
+  "value": "5m"
+}

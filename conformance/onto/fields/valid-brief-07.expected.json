@@ -1,0 +1,11 @@
+{
+  "kind": "Brief",
+  "path": "spec.values",
+  "value": {
+    "constraints": "readonly",
+    "done": "report",
+    "goal": "review",
+    "input": "src",
+    "references": []
+  }
+}

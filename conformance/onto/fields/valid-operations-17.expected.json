@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.scale.retries.jitter_permille",
+  "value": 100
+}

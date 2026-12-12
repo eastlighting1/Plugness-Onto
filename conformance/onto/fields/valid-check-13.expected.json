@@ -1,0 +1,7 @@
+{
+  "kind": "Check",
+  "path": "spec.extensions",
+  "value": [
+    "sample"
+  ]
+}

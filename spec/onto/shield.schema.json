@@ -1,0 +1,375 @@
+{
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Shield.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "allowed_mime": {
+          "default": [
+            "text/plain",
+            "text/markdown",
+            "application/json"
+          ],
+          "items": {
+            "pattern": "^[a-z]+/[a-z0-9.+-]+$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-type": "MimeType"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P1",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "ISH"
+          ],
+          "x-plugness-irPath": "Shield.spec.input.allowed_mime",
+          "x-plugness-merge": "intersect",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#inputAllowedMime"
+        },
+        "classifier": {
+          "additionalProperties": false,
+          "properties": {
+            "block_threshold": {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer",
+              "x-plugness-apply": "P1",
+              "x-plugness-component": [
+                "ISH"
+              ],
+              "x-plugness-irPath": "Shield.spec.input.classifier.block_threshold",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "tighten",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#inputClassifierBlockThreshold"
+            },
+            "flag_threshold": {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer",
+              "x-plugness-apply": "P1",
+              "x-plugness-component": [
+                "ISH"
+              ],
+              "x-plugness-irPath": "Shield.spec.input.classifier.flag_threshold",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "tighten",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#inputClassifierFlagThreshold"
+            }
+          },
+          "required": [
+            "flag_threshold",
+            "block_threshold"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "ISH"
+          ],
+          "x-plugness-irPath": "Shield.spec.input.classifier",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#inputClassifierBlockThreshold",
+            "https://plugness.dev/onto/core#inputClassifierFlagThreshold"
+          ]
+        },
+        "max_bytes": {
+          "default": 1048576,
+          "maximum": 134217728,
+          "minimum": 1,
+          "type": "integer",
+          "x-plugness-apply": "P1",
+          "x-plugness-component": [
+            "ISH"
+          ],
+          "x-plugness-irPath": "Shield.spec.input.max_bytes",
+          "x-plugness-merge": "min",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#inputMaxBytes"
+        },
+        "patterns": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "flag",
+                  "block"
+                ],
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ISH"
+                ],
+                "x-plugness-irPath": "Shield.spec.input.patterns[].action",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#patternAction"
+              },
+              "applies_to": {
+                "default": [
+                  "user",
+                  "tool_result",
+                  "retrieval",
+                  "agent_message"
+                ],
+                "items": {
+                  "enum": [
+                    "user",
+                    "tool_result",
+                    "retrieval",
+                    "agent_message"
+                  ],
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "minItems": 0,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P4",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "ISH"
+                ],
+                "x-plugness-irPath": "Shield.spec.input.patterns[].applies_to",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#appliesToSource"
+              },
+              "id": {
+                "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ISH",
+                  "OSH"
+                ],
+                "x-plugness-irPath": "Shield.spec.input.patterns[].id",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#patternId",
+                "x-plugness-type": "RuleId"
+              },
+              "regex": {
+                "maxLength": 1024,
+                "minLength": 1,
+                "pattern": "^[^\\u0000]+$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "ISH",
+                  "OSH"
+                ],
+                "x-plugness-irPath": "Shield.spec.input.patterns[].regex",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#regex",
+                "x-plugness-type": "Regex"
+              }
+            },
+            "required": [
+              "id",
+              "regex",
+              "action"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 256,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P1",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "ISH"
+          ],
+          "x-plugness-irPath": "Shield.spec.input.patterns",
+          "x-plugness-merge": "union",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#inputPattern",
+          "x-plugness-unique-key": "id"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "ISH"
+      ],
+      "x-plugness-irPath": "Shield.spec.input",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#inputAllowedMime",
+        "https://plugness.dev/onto/core#inputClassifierBlockThreshold",
+        "https://plugness.dev/onto/core#inputClassifierFlagThreshold",
+        "https://plugness.dev/onto/core#inputMaxBytes",
+        "https://plugness.dev/onto/core#inputPattern"
+      ]
+    },
+    "on_flag": {
+      "default": "mark",
+      "enum": [
+        "mark",
+        "ask",
+        "deny"
+      ],
+      "type": "string",
+      "x-plugness-apply": "P1",
+      "x-plugness-component": [
+        "ISH",
+        "POL"
+      ],
+      "x-plugness-irPath": "Shield.spec.on_flag",
+      "x-plugness-merge": "stricter",
+      "x-plugness-mutability": "tighten",
+      "x-plugness-onto-term": "https://plugness.dev/onto/core#onFlag"
+    },
+    "output": {
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "allowed_paths": {
+          "default": [
+            "**"
+          ],
+          "items": {
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^[^\\[\\]{}\\\\\\u0000]+$",
+            "type": "string",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable",
+            "x-plugness-type": "Glob"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P1",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "OSH"
+          ],
+          "x-plugness-irPath": "Shield.spec.output.allowed_paths",
+          "x-plugness-merge": "intersect",
+          "x-plugness-mutability": "tighten",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#outputAllowedPath"
+        },
+        "external": {
+          "default": false,
+          "type": "boolean",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "OSH"
+          ],
+          "x-plugness-irPath": "Shield.spec.output.external",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#outputExternal"
+        },
+        "pii": {
+          "additionalProperties": false,
+          "default": {},
+          "properties": {
+            "patterns": {
+              "default": [],
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "ISH",
+                      "OSH"
+                    ],
+                    "x-plugness-irPath": "Shield.spec.output.pii.patterns[].id",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#patternId",
+                    "x-plugness-type": "RuleId"
+                  },
+                  "label": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "OSH"
+                    ],
+                    "x-plugness-irPath": "Shield.spec.output.pii.patterns[].label",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#label"
+                  },
+                  "regex": {
+                    "maxLength": 1024,
+                    "minLength": 1,
+                    "pattern": "^[^\\u0000]+$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "ISH",
+                      "OSH"
+                    ],
+                    "x-plugness-irPath": "Shield.spec.output.pii.patterns[].regex",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#regex",
+                    "x-plugness-type": "Regex"
+                  }
+                },
+                "required": [
+                  "id",
+                  "regex"
+                ],
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable"
+              },
+              "maxItems": 256,
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true,
+              "x-plugness-apply": "P1",
+              "x-plugness-collection": "set",
+              "x-plugness-component": [
+                "OSH"
+              ],
+              "x-plugness-irPath": "Shield.spec.output.pii.patterns",
+              "x-plugness-merge": "union",
+              "x-plugness-mutability": "tighten",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#piiPattern",
+              "x-plugness-unique-key": "id"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "OSH"
+          ],
+          "x-plugness-irPath": "Shield.spec.output.pii",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#piiPattern"
+        }
+      },
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-component": [
+        "OSH"
+      ],
+      "x-plugness-irPath": "Shield.spec.output",
+      "x-plugness-mutability": "immutable",
+      "x-plugness-onto-term": [
+        "https://plugness.dev/onto/core#outputAllowedPath",
+        "https://plugness.dev/onto/core#outputExternal",
+        "https://plugness.dev/onto/core#piiPattern"
+      ]
+    }
+  },
+  "title": "Shield spec",
+  "type": "object",
+  "x-plugness-apply": "P4",
+  "x-plugness-mutability": "immutable"
+}

@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:demo a plg:Project ; plg:hasDomain ex:main ; plg:defaultDomain ex:main ; plg:hasClass ex:standard .
+ex:main a plg:Domain ; plg:domainPath "." .
+ex:standard a plg:Class ; plg:model "m" ; plg:maxTurns 20 .
+ex:coder a plg:Blueprint ; plg:instructions "Review tool access." ; plg:uses ex:Bash, ex:Read, ex:SendEmail .
+ex:Bash a plg:ShellTool ; plg:toolName "Bash" .
+ex:Read a plg:ReadTool ; plg:toolName "Read" .
+ex:SendEmail a plg:SecretBearingTool ; plg:toolName "SendEmail" .
+ex:coder plg:shield <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> ; plg:fenceShell "on" .
+ex:no-secret-tools a plg:Rule ; plg:appliesTo plg:SecretBearingTool ; plg:decide plg:Deny .

@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.scale.retries.backoff_cap",
+  "value": "1m"
+}

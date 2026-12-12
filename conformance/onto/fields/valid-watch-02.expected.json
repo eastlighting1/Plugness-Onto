@@ -1,0 +1,5 @@
+{
+  "kind": "Watch",
+  "path": "spec.export.otlp.endpoint",
+  "value": "https://example.org/otlp"
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "Project",
+  "path": "spec.requires.hosts",
+  "value": {
+    "claude": {
+      "max": "2.0.0",
+      "min": "1.0.0"
+    }
+  }
+}

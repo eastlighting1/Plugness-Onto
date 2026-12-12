@@ -1,0 +1,5 @@
+{
+  "kind": "Project",
+  "path": "spec.limits.net.max_response_bytes",
+  "value": 1024
+}

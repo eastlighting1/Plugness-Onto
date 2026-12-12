@@ -1,0 +1,27 @@
+[
+  [
+    "<https://example.org/acme#coder>",
+    "<https://plugness.dev/onto/core#EffectEgress>",
+    "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+  ],
+  [
+    "<https://example.org/acme#coder>",
+    "<https://plugness.dev/onto/core#EffectExecutes>",
+    "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+  ],
+  [
+    "<https://example.org/acme#coder>",
+    "<https://plugness.dev/onto/core#EffectReads>",
+    "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+  ],
+  [
+    "<https://example.org/acme#lead>",
+    "<https://plugness.dev/onto/core#EffectReads>",
+    "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+  ],
+  [
+    "<https://example.org/acme#scribe>",
+    "<https://plugness.dev/onto/core#EffectWrites>",
+    "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+  ]
+]

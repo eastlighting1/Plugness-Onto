@@ -1,0 +1,7 @@
+{
+  "kind": "Check",
+  "path": "spec.schema",
+  "value": {
+    "type": "object"
+  }
+}

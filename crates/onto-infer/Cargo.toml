@@ -1,0 +1,10 @@
+[package]
+name = "onto-infer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+onto-graph = { version = "0.1.0", path = "../onto-graph" }
+[lints]
+workspace = true

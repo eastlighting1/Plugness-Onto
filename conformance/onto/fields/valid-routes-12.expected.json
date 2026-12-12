@@ -1,0 +1,19 @@
+{
+  "kind": "Routes",
+  "path": "spec.hub",
+  "value": {
+    "max_payload_bytes": 1024,
+    "queue_limit": 100,
+    "routes": [
+      {
+        "cross_domain": false,
+        "from": "*@*",
+        "id": "route",
+        "to": "sample@main",
+        "types": [
+          "assign"
+        ]
+      }
+    ]
+  }
+}

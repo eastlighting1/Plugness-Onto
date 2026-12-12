@@ -1,0 +1,5 @@
+{
+  "kind": "Check",
+  "path": "spec.commands[].timeout",
+  "value": "1m"
+}

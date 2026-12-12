@@ -1,0 +1,18 @@
+{
+  "kind": "Policy",
+  "path": "spec.rules",
+  "value": [
+    {
+      "decide": "allow",
+      "id": "rule",
+      "match": {
+        "argv": [
+          "git",
+          "status"
+        ]
+      },
+      "reason": "A documented rule.",
+      "tool": "Read"
+    }
+  ]
+}

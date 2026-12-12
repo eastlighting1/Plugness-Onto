@@ -1,0 +1,5 @@
+{
+  "kind": "Project",
+  "path": "spec.hooks.observe_fail_open",
+  "value": false
+}

@@ -1,0 +1,6 @@
+@prefix : <https://example.test/> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+:project a plg:Project; plg:enableInvariant <https://plugness.dev/onto/invariant/shield-has-pii> .
+:focus a plg:Shield; plg:piiPattern "email" .

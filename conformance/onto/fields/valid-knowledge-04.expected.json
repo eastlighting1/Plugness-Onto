@@ -1,0 +1,7 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.sources[].exclude",
+  "value": [
+    "src/vendor/**"
+  ]
+}

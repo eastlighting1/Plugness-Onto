@@ -1,0 +1,18 @@
+{
+  "upstream": "sparesults 0.2.4",
+  "source": "https://static.crates.io/crates/sparesults/sparesults-0.2.4.crate",
+  "crate_sha256": "4b845f8f37245959132c0561bb737c28eb9c0b693b92535fc5c3965a9390724d",
+  "changes": [
+    "quick-xml requirement 0.37 -> 0.41 (RUSTSEC-2026-0194 and RUSTSEC-2026-0195 fixes; Rust1.85 preserved)",
+    "XML parser coalesces text/general-reference events until term closes; preserves language and whitespace; rejects unknown entities",
+    "Replaced deprecated json-event-parser aliases with equivalent current names",
+    "Included upstream MIT license at package commit 0a6f4b3bce38cd628911558cf6c7a37e6dcb9704"
+  ],
+  "validation": "onto-query existing 8 tests plus security_patch 2 regression tests",
+  "files": {
+    "Cargo.toml": "e4688285f7f0cb7ecad8cb778c4fd332e40d743d40ecc3dad513ceb0a04a36f5",
+    "src/xml.rs": "24fa3d566ac5aba8632a5ad24be95e899a2f42e08cc8ae4420174829f1605367",
+    "src/json.rs": "07d17ef8df552b7032e9294e1ac6f24fbb63c8fb67d3c6690a3b88e7c88c4eb0",
+    "src/error.rs": "d5e6c209df84ab4d9d5735dc8c25d280cc6d2d7a9cb8936f778c7e61a0b2926b"
+  }
+}

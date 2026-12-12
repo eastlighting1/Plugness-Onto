@@ -1,0 +1,5 @@
+{
+  "code": "PLG-3106",
+  "kind": "Check",
+  "path": "spec.commands[].ok_exit"
+}

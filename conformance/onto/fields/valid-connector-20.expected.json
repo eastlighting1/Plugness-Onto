@@ -1,0 +1,9 @@
+{
+  "kind": "Connector",
+  "path": "spec.auth",
+  "value": {
+    "header": "X-Token",
+    "scheme": "header",
+    "secret": "secret://token"
+  }
+}

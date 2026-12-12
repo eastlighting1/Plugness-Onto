@@ -1,0 +1,5 @@
+{
+  "kind": "Watch",
+  "path": "spec.alarms[].metric",
+  "value": "decision_latency_ms"
+}

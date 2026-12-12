@@ -1,0 +1,16 @@
+[package]
+name = "onto-shacl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+onto-graph = {version = "0.1.0", path = "../onto-graph"}
+onto-project = {version = "0.1.0", path = "../onto-project"}
+serde_json = "1.0"
+regex = "1.11"
+[lints]
+workspace = true
+
+[dev-dependencies]
+onto-infer = { version = "0.1.0", path = "../onto-infer" }

@@ -1,0 +1,2003 @@
+{
+  "$defs": {
+    "jsonSchemaNode": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/jsonSchemaSubset"
+        }
+      ]
+    },
+    "jsonSchemaSubset": {
+      "additionalProperties": false,
+      "properties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.additionalProperties",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+        },
+        "allOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.allOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetAllOf"
+        },
+        "anyOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.anyOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetAnyOf"
+        },
+        "const": {
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.const",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#const"
+        },
+        "description": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.description",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetDescription"
+        },
+        "enum": {
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.enum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetEnum"
+        },
+        "items": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.items",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#items"
+        },
+        "maxItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.maxItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaxItems"
+        },
+        "maxLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.maxLength",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaxLength"
+        },
+        "maximum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.maximum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMaximum"
+        },
+        "minItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.minItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinItems"
+        },
+        "minLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.minLength",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinLength"
+        },
+        "minimum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.minimum",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetMinimum"
+        },
+        "not": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.not",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#not"
+        },
+        "oneOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.oneOf",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetOneOf"
+        },
+        "pattern": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.pattern",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetPattern",
+          "x-plugness-type": "Regex"
+        },
+        "prefixItems": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.prefixItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetPrefixItems"
+        },
+        "properties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "$ref": "#/$defs/jsonSchemaNode",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.properties",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#properties"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.required",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetRequired"
+        },
+        "title": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.title",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetTitle"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "enum": [
+                "null",
+                "boolean",
+                "object",
+                "array",
+                "number",
+                "integer",
+                "string"
+              ]
+            },
+            {
+              "items": {
+                "enum": [
+                  "null",
+                  "boolean",
+                  "object",
+                  "array",
+                  "number",
+                  "integer",
+                  "string"
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+        },
+        "uniqueItems": {
+          "type": "boolean",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [],
+          "x-plugness-irPath": "Connector.$defs.jsonSchemaSubset.uniqueItems",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#defsJsonSchemaSubsetUniqueItems"
+        }
+      },
+      "type": "object",
+      "x-plugness-max-json-bytes": 65536,
+      "x-plugness-max-json-depth": 16
+    }
+  },
+  "$id": "https://plugness.dev/schema/ir/v1alpha1/Connector.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR",
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.code_sha256",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+          "x-plugness-type": "Sha256"
+        },
+        "driver": {
+          "enum": [
+            "sqlite"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.driver",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#sqlDriver"
+        },
+        "target": {
+          "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CRB",
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.target",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#target",
+          "x-plugness-type": "SecretRef"
+        },
+        "timeout": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+          "x-plugness-type": "Duration"
+        },
+        "tools": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "idempotency"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "write": {
+                      "const": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [
+                        "PCN"
+                      ],
+                      "x-plugness-irPath": "Connector.spec.tools[].write",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+                    }
+                  },
+                  "required": [
+                    "write"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "idempotency"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "description": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].description",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolDescription"
+              },
+              "idempotency": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "minLength": 1,
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.tools[].idempotency.key",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#idempotencyKey"
+                  }
+                },
+                "required": [
+                  "key"
+                ],
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].idempotency",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#idempotencyKey"
+              },
+              "input": {
+                "$ref": "#/$defs/jsonSchemaSubset",
+                "properties": {
+                  "additionalProperties": {
+                    "default": false,
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.additionalProperties",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+                  },
+                  "type": {
+                    "const": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.type",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].input",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolInput"
+              },
+              "max_bytes": {
+                "default": 1048576,
+                "maximum": 134217728,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_bytes",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxBytes"
+              },
+              "max_rows": {
+                "default": 100,
+                "maximum": 100000,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_rows",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxRows"
+              },
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].name",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorToolName",
+                "x-plugness-type": "VarName"
+              },
+              "query": {
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].query",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolQuery"
+              },
+              "returns": {
+                "items": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ReturnField"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P1",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].returns",
+                "x-plugness-merge": "intersect",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+              },
+              "status": {
+                "additionalProperties": false,
+                "properties": {
+                  "query": {
+                    "minLength": 1,
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.tools[].status.query",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#statusQuery"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].status",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#statusQuery"
+              },
+              "write": {
+                "default": false,
+                "type": "boolean",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].write",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input",
+              "returns",
+              "query"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hasTool",
+          "x-plugness-unique-key": "name"
+        },
+        "type": {
+          "const": "sql",
+          "enum": [
+            "sql",
+            "http",
+            "command",
+            "file",
+            "mcp"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorType"
+        }
+      },
+      "required": [
+        "type",
+        "driver",
+        "target",
+        "tools"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "scheme": {
+                    "const": "header",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "CRB",
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.auth.scheme",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#authScheme"
+                  }
+                },
+                "required": [
+                  "scheme"
+                ]
+              },
+              "then": {
+                "required": [
+                  "header"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "header": {
+              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.auth.header",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#authHeader",
+              "x-plugness-type": "HeaderName"
+            },
+            "scheme": {
+              "default": "bearer",
+              "enum": [
+                "bearer",
+                "header"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "CRB",
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.auth.scheme",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#authScheme"
+            },
+            "secret": {
+              "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "CRB",
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.auth.secret",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#authSecret",
+              "x-plugness-type": "SecretRef"
+            }
+          },
+          "required": [
+            "secret"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CRB",
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.auth",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#authHeader",
+            "https://plugness.dev/onto/core#authScheme",
+            "https://plugness.dev/onto/core#authSecret"
+          ]
+        },
+        "base_url": {
+          "pattern": "^[hH][tT][tT][pP][sS]?://[^@/?#]+([/?#].*)?$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.base_url",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#baseUrl",
+          "x-plugness-type": "Url"
+        },
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR",
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.code_sha256",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+          "x-plugness-type": "Sha256"
+        },
+        "timeout": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+          "x-plugness-type": "Duration"
+        },
+        "tools": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "idempotency"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "write": {
+                      "const": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [
+                        "PCN"
+                      ],
+                      "x-plugness-irPath": "Connector.spec.tools[].write",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+                    }
+                  },
+                  "required": [
+                    "write"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "idempotency"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "body"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "method": {
+                      "not": {
+                        "const": "GET"
+                      },
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [
+                        "PCN"
+                      ],
+                      "x-plugness-irPath": "Connector.spec.tools[].method",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMethod"
+                    }
+                  },
+                  "required": [
+                    "method"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "body": {
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].body",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolBody"
+              },
+              "description": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].description",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolDescription"
+              },
+              "headers": {
+                "additionalProperties": false,
+                "default": {},
+                "minProperties": 0,
+                "patternProperties": {
+                  "^[\\s\\S]*$": {
+                    "minLength": 0,
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  }
+                },
+                "propertyNames": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-type": "HeaderName"
+                },
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].headers",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolHeader"
+              },
+              "idempotency": {
+                "additionalProperties": false,
+                "properties": {
+                  "key": {
+                    "minLength": 1,
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.tools[].idempotency.key",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#idempotencyKey"
+                  }
+                },
+                "required": [
+                  "key"
+                ],
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].idempotency",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#idempotencyKey"
+              },
+              "input": {
+                "$ref": "#/$defs/jsonSchemaSubset",
+                "properties": {
+                  "additionalProperties": {
+                    "default": false,
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.additionalProperties",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+                  },
+                  "type": {
+                    "const": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.type",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].input",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolInput"
+              },
+              "max_bytes": {
+                "default": 1048576,
+                "maximum": 134217728,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_bytes",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxBytes"
+              },
+              "method": {
+                "default": "GET",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE"
+                ],
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].method",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMethod"
+              },
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].name",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorToolName",
+                "x-plugness-type": "VarName"
+              },
+              "params": {
+                "additionalProperties": false,
+                "default": {},
+                "minProperties": 0,
+                "patternProperties": {
+                  "^[\\s\\S]*$": {
+                    "pattern": "^[^\\u0000]*$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "ConnectorWholeValue"
+                  }
+                },
+                "propertyNames": {
+                  "pattern": "^[^\\u0000]*$",
+                  "type": "string",
+                  "x-plugness-type": "string"
+                },
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].params",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolParam"
+              },
+              "path": {
+                "pattern": "^/",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].path",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolPath",
+                "x-plugness-type": "ConnectorTemplate"
+              },
+              "returns": {
+                "items": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ReturnField"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P1",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].returns",
+                "x-plugness-merge": "intersect",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+              },
+              "status": {
+                "additionalProperties": false,
+                "properties": {
+                  "params": {
+                    "additionalProperties": false,
+                    "default": {},
+                    "minProperties": 0,
+                    "patternProperties": {
+                      "^[\\s\\S]*$": {
+                        "pattern": "^[^\\u0000]*$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "ConnectorWholeValue"
+                      }
+                    },
+                    "propertyNames": {
+                      "pattern": "^[^\\u0000]*$",
+                      "type": "string",
+                      "x-plugness-type": "string"
+                    },
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.tools[].status.params",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#statusParam"
+                  },
+                  "path": {
+                    "pattern": "^/",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [
+                      "PCN"
+                    ],
+                    "x-plugness-irPath": "Connector.spec.tools[].status.path",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#statusPath",
+                    "x-plugness-type": "ConnectorTemplate"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "type": "object",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].status",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": [
+                  "https://plugness.dev/onto/core#statusParam",
+                  "https://plugness.dev/onto/core#statusPath"
+                ]
+              },
+              "write": {
+                "default": false,
+                "type": "boolean",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].write",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input",
+              "returns",
+              "path"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hasTool",
+          "x-plugness-unique-key": "name"
+        },
+        "type": {
+          "const": "http",
+          "enum": [
+            "sql",
+            "http",
+            "command",
+            "file",
+            "mcp"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorType"
+        }
+      },
+      "required": [
+        "type",
+        "base_url",
+        "tools"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR",
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.code_sha256",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+          "x-plugness-type": "Sha256"
+        },
+        "cwd": {
+          "default": ".",
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.cwd",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#cwd",
+          "x-plugness-type": "ProjectPath"
+        },
+        "env": {
+          "additionalProperties": false,
+          "default": {},
+          "minProperties": 0,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "SecretRef"
+            }
+          },
+          "propertyNames": {
+            "pattern": "^[A-Z_][A-Z0-9_]{0,63}$",
+            "type": "string",
+            "x-plugness-type": "EnvName"
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CRB",
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.env",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#env"
+        },
+        "timeout": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+          "x-plugness-type": "Duration"
+        },
+        "tools": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "output": {
+                      "enum": [
+                        "text",
+                        "lines"
+                      ],
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [
+                        "PCN"
+                      ],
+                      "x-plugness-irPath": "Connector.spec.tools[].output",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#toolOutput"
+                    }
+                  },
+                  "required": [
+                    "output"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "returns": {
+                      "items": {
+                        "const": "output"
+                      },
+                      "x-plugness-apply": "P4",
+                      "x-plugness-component": [
+                        "PCN"
+                      ],
+                      "x-plugness-irPath": "Connector.spec.tools[].returns",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "argv": {
+                "items": {
+                  "pattern": "^[^\\u0000]*$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ConnectorWholeValue"
+                },
+                "maxItems": 64,
+                "minItems": 1,
+                "type": "array",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].argv",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolArgv"
+              },
+              "description": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].description",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolDescription"
+              },
+              "input": {
+                "$ref": "#/$defs/jsonSchemaSubset",
+                "properties": {
+                  "additionalProperties": {
+                    "default": false,
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.additionalProperties",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+                  },
+                  "type": {
+                    "const": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.type",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].input",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolInput"
+              },
+              "max_bytes": {
+                "default": 1048576,
+                "maximum": 134217728,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_bytes",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxBytes"
+              },
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].name",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorToolName",
+                "x-plugness-type": "VarName"
+              },
+              "ok_exit": {
+                "default": [
+                  0
+                ],
+                "items": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "minItems": 0,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P4",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].ok_exit",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolOkExit"
+              },
+              "output": {
+                "default": "json",
+                "enum": [
+                  "json",
+                  "text",
+                  "lines"
+                ],
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].output",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolOutput"
+              },
+              "returns": {
+                "items": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ReturnField"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P1",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].returns",
+                "x-plugness-merge": "intersect",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+              },
+              "write": {
+                "default": false,
+                "type": "boolean",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].write",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input",
+              "returns",
+              "argv"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hasTool",
+          "x-plugness-unique-key": "name"
+        },
+        "type": {
+          "const": "command",
+          "enum": [
+            "sql",
+            "http",
+            "command",
+            "file",
+            "mcp"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorType"
+        }
+      },
+      "required": [
+        "type",
+        "tools"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR",
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.code_sha256",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+          "x-plugness-type": "Sha256"
+        },
+        "root": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.root",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#fileRoot",
+          "x-plugness-type": "ProjectPath"
+        },
+        "timeout": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+          "x-plugness-type": "Duration"
+        },
+        "tools": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].description",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolDescription"
+              },
+              "input": {
+                "$ref": "#/$defs/jsonSchemaSubset",
+                "properties": {
+                  "additionalProperties": {
+                    "default": false,
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.additionalProperties",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+                  },
+                  "type": {
+                    "const": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.type",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].input",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolInput"
+              },
+              "max_bytes": {
+                "default": 1048576,
+                "maximum": 134217728,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_bytes",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxBytes"
+              },
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].name",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorToolName",
+                "x-plugness-type": "VarName"
+              },
+              "op": {
+                "enum": [
+                  "read",
+                  "list"
+                ],
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].op",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolOp"
+              },
+              "path": {
+                "pattern": "^[^\\u0000]*$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].path",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolPath",
+                "x-plugness-type": "ConnectorTemplate"
+              },
+              "returns": {
+                "items": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ReturnField"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P1",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].returns",
+                "x-plugness-merge": "intersect",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+              },
+              "write": {
+                "const": false,
+                "default": false,
+                "type": "boolean",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].write",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input",
+              "returns",
+              "op",
+              "path"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hasTool",
+          "x-plugness-unique-key": "name"
+        },
+        "type": {
+          "const": "file",
+          "enum": [
+            "sql",
+            "http",
+            "command",
+            "file",
+            "mcp"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorType"
+        }
+      },
+      "required": [
+        "type",
+        "root",
+        "tools"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "FPR",
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.code_sha256",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#codeSha256",
+          "x-plugness-type": "Sha256"
+        },
+        "server": {
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "not": {
+                "required": [
+                  "extension"
+                ]
+              },
+              "required": [
+                "run"
+              ]
+            },
+            {
+              "not": {
+                "required": [
+                  "run"
+                ]
+              },
+              "required": [
+                "extension"
+              ]
+            }
+          ],
+          "properties": {
+            "env": {
+              "additionalProperties": false,
+              "default": {},
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "SecretRef"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[A-Z_][A-Z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-type": "EnvName"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "CRB",
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.server.env",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#serverEnv"
+            },
+            "extension": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.server.extension",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#serverExtension",
+              "x-plugness-type": "Name"
+            },
+            "run": {
+              "items": {
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array",
+              "x-plugness-apply": "P4",
+              "x-plugness-component": [
+                "PCN"
+              ],
+              "x-plugness-irPath": "Connector.spec.server.run",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-onto-term": "https://plugness.dev/onto/core#serverRun"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "CRB",
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.server",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": [
+            "https://plugness.dev/onto/core#serverEnv",
+            "https://plugness.dev/onto/core#serverExtension",
+            "https://plugness.dev/onto/core#serverRun"
+          ]
+        },
+        "timeout": {
+          "default": "30s",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN",
+            "RBL"
+          ],
+          "x-plugness-irPath": "Connector.spec.timeout",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#timeout",
+          "x-plugness-type": "Duration"
+        },
+        "tools": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].description",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolDescription"
+              },
+              "input": {
+                "$ref": "#/$defs/jsonSchemaSubset",
+                "properties": {
+                  "additionalProperties": {
+                    "default": false,
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.additionalProperties",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#additionalProperties"
+                  },
+                  "type": {
+                    "const": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-component": [],
+                    "x-plugness-irPath": "Connector.spec.tools[].input.type",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-onto-term": "https://plugness.dev/onto/core#type"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].input",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolInput"
+              },
+              "max_bytes": {
+                "default": 1048576,
+                "maximum": 134217728,
+                "minimum": 1,
+                "type": "integer",
+                "x-plugness-apply": "P1",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].max_bytes",
+                "x-plugness-merge": "min",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolMaxBytes"
+              },
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].name",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorToolName",
+                "x-plugness-type": "VarName"
+              },
+              "returns": {
+                "items": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "ReturnField"
+                },
+                "maxItems": 128,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true,
+                "x-plugness-apply": "P1",
+                "x-plugness-collection": "set",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].returns",
+                "x-plugness-merge": "intersect",
+                "x-plugness-mutability": "tighten",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolReturns"
+              },
+              "write": {
+                "default": false,
+                "type": "boolean",
+                "x-plugness-apply": "P4",
+                "x-plugness-component": [
+                  "PCN"
+                ],
+                "x-plugness-irPath": "Connector.spec.tools[].write",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-onto-term": "https://plugness.dev/onto/core#toolWrite"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "input",
+              "returns"
+            ],
+            "type": "object",
+            "x-plugness-apply": "P4",
+            "x-plugness-mutability": "immutable"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-collection": "set",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.tools",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#hasTool",
+          "x-plugness-unique-key": "name"
+        },
+        "transport": {
+          "default": "stdio",
+          "enum": [
+            "stdio"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.transport",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#transport"
+        },
+        "type": {
+          "const": "mcp",
+          "enum": [
+            "sql",
+            "http",
+            "command",
+            "file",
+            "mcp"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-component": [
+            "PCN"
+          ],
+          "x-plugness-irPath": "Connector.spec.type",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-onto-term": "https://plugness.dev/onto/core#connectorType"
+        }
+      },
+      "required": [
+        "type",
+        "server",
+        "tools"
+      ],
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    }
+  ],
+  "title": "Connector spec",
+  "x-plugness-apply": "P4",
+  "x-plugness-conditional-validation": "Connector",
+  "x-plugness-mutability": "immutable"
+}

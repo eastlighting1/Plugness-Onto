@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ex:demo a plg:Project ; plg:hasDomain ex:main ; plg:defaultDomain ex:main ; plg:hasClass ex:standard .
+ex:main a plg:Domain ; plg:domainPath "." .
+ex:standard a plg:Class ; plg:model "m" ; plg:maxTurns 20 .
+ex:worker a plg:Blueprint ; plg:instructions "Inspect capability gaps." ; plg:uses ex:Bash, ex:PowerShell ; plg:shield rdf:nil ; plg:fenceShell "on" ; plg:requiresEgress plg:L3 ; plg:policies ( ex:shell ) .
+ex:Bash a plg:ShellTool ; plg:toolName "Bash" .
+ex:PowerShell a plg:ShellTool ; plg:toolName "PowerShell" .
+ex:shell a plg:Policy ; plg:rulesOrdered ( ex:git ) .
+ex:git a plg:Rule ; plg:appliesTo ex:Bash ; plg:match [ plg:argv ( "git" "status" ) ] ; plg:decide plg:Allow .

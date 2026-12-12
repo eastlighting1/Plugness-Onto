@@ -1,0 +1,1 @@
+fn main(){let path=std::env::args().nth(1).unwrap();let value:serde_json::Value=serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();println!("{:?}",plugness_ir::document::normalize(&value));}

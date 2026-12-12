@@ -1,0 +1,5 @@
+{
+  "kind": "Operations",
+  "path": "spec.scale.retries.max",
+  "value": 2
+}

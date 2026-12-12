@@ -1,0 +1,5 @@
+{
+  "kind": "Brief",
+  "path": "spec.template",
+  "value": "Task {{goal}}."
+}

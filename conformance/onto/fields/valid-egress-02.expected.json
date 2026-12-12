@@ -1,0 +1,7 @@
+{
+  "kind": "Egress",
+  "path": "spec.allow_ip",
+  "value": [
+    "192.0.2.0/24"
+  ]
+}

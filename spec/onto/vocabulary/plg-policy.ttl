@@ -1,0 +1,65 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://plugness.dev/onto/plg-policy> a owl:Ontology ; owl:versionInfo "1" .
+
+plg:Policy a owl:Class .
+plg:Rule a owl:Class .
+plg:Decision a owl:Class .
+plg:Condition a owl:Class .
+plg:ValueMatcher a owl:Class .
+plg:AnyToken a owl:Class .
+plg:appliesTo a owl:ObjectProperty ;
+    plg:component "CRB", "POL" ;
+    plg:irPath "Policy.spec.rules[].tool", "Project.spec.limits.deny_rules[].tool" .
+plg:decide a owl:ObjectProperty ;
+    plg:component "ATT", "CRB", "POL" ;
+    plg:irPath "Policy.spec.rules[].decide", "Project.spec.limits.deny_rules[].decide" .
+plg:inPolicy a owl:DatatypeProperty ;
+    plg:component "POL" ;
+    plg:irPath "Policy.spec.rules" .
+plg:match a owl:ObjectProperty ;
+    plg:component "CRB", "POL" ;
+    plg:irPath "Policy.spec.rules[].match", "Project.spec.limits.deny_rules[].match" .
+plg:matchArgv a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.matchArgv" .
+plg:matchPath a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.matchPath" .
+plg:matchesTool a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.matchesTool" .
+plg:policyExtension a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "Policy.spec.extensions" .
+plg:priority a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.priority" .
+plg:reason a owl:DatatypeProperty ;
+    plg:component "CRB", "POL" ;
+    plg:irPath "Policy.spec.rules[].reason", "Project.spec.limits.deny_rules[].reason" .
+plg:ruleId a owl:DatatypeProperty ;
+    plg:component "CRB", "POL" ;
+    plg:irPath "Policy.spec.rules[].id", "Project.spec.limits.deny_rules[].id" .
+plg:rulesOrdered a owl:DatatypeProperty ;
+    plg:component "POL" ;
+    plg:irPath "Policy.spec.rules" .
+plg:scope a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.scope" .
+plg:scopeResolved a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.scopeResolved" .
+plg:stricterThan a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.stricterThan" .
+plg:strictnessKey a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.strictnessKey" .
+plg:strictnessRank a owl:ObjectProperty ;
+    plg:component "POL" ;
+    plg:irPath "ontology.strictnessRank" .

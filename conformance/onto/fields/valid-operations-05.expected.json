@@ -1,0 +1,11 @@
+{
+  "kind": "Operations",
+  "path": "spec.dispatch.policies",
+  "value": [
+    {
+      "blueprint": "sample",
+      "id": "dispatch",
+      "min_queue": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "Knowledge",
+  "path": "spec.search",
+  "value": {
+    "min_score": 100,
+    "mode": "keyword",
+    "snippet_max_chars": 800,
+    "top_k": 5
+  }
+}

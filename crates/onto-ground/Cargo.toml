@@ -1,0 +1,17 @@
+[package]
+name = "onto-ground"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+onto-graph = {version = "0.1.0", path = "../onto-graph"}
+onto-project = {version = "0.1.0", path = "../onto-project"}
+plugness-ir = {version = "0.1.0", path = "../plugness-ir"}
+serde_json = "1.0"
+sha2 = "0.10"
+[lints]
+workspace = true
+
+[dev-dependencies]
+onto-infer = {path='../onto-infer'}

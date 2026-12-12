@@ -1,0 +1,10 @@
+[
+  [
+    "<https://example.org/acme#main>",
+    "<https://example.org/acme#coder>"
+  ],
+  [
+    "<https://example.org/acme#main>",
+    "<https://example.org/acme#scribe>"
+  ]
+]

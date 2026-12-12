@@ -1,0 +1,8 @@
+{
+  "kind": "Check",
+  "path": "spec.no_progress",
+  "value": {
+    "idle_turns": 4,
+    "same_call": 3
+  }
+}

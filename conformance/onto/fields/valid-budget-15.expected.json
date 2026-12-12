@@ -1,0 +1,5 @@
+{
+  "kind": "Budget",
+  "path": "spec.waiting_timeout",
+  "value": "1m"
+}

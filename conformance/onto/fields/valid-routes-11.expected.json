@@ -1,0 +1,5 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent.on_no_match",
+  "value": "reject"
+}

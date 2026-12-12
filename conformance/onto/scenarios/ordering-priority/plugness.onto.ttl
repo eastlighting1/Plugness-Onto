@@ -1,0 +1,19 @@
+@prefix ex: <https://example.org/demo#> .
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:demo a plg:Project ; plg:hasDomain ex:main ; plg:defaultDomain ex:main ; plg:hasClass ex:standard .
+ex:main a plg:Domain ; plg:domainPath "." .
+ex:standard a plg:Class ; plg:model "m" ; plg:maxTurns 20 .
+ex:coder a plg:Blueprint ; plg:instructions "Review tool access." ; plg:uses ex:Bash, ex:Read, ex:SendEmail .
+ex:Bash a plg:ShellTool ; plg:toolName "Bash" .
+ex:Read a plg:ReadTool ; plg:toolName "Read" .
+ex:SendEmail a plg:SecretBearingTool ; plg:toolName "SendEmail" .
+ex:coder plg:shield <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> ; plg:fenceShell "on" .
+ex:g-late a plg:Rule ; plg:appliesTo plg:Tool ; plg:decide plg:Deny ; plg:priority 1 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "g-late" ] ] .
+ex:f-iri a plg:Rule ; plg:appliesTo ex:SendEmail ; plg:decide plg:Deny ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "f-iri" ] ] .
+ex:e-subclass a plg:Rule ; plg:appliesTo plg:SecretBearingTool ; plg:decide plg:Deny ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "e-subclass" ] ] .
+ex:d-individual a plg:Rule ; plg:appliesTo ex:SendEmail ; plg:decide plg:Deny ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "d-individual" ] ] .
+ex:c-allow a plg:Rule ; plg:appliesTo plg:Tool ; plg:decide plg:Allow ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "c-allow" ] ] .
+ex:b-ask a plg:Rule ; plg:appliesTo plg:Tool ; plg:decide plg:Ask ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "b-ask" ] ] .
+ex:a-deny a plg:Rule ; plg:appliesTo plg:Tool ; plg:decide plg:Deny ; plg:priority 0 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "a-deny" ] ] .
+ex:z-priority a plg:Rule ; plg:appliesTo plg:Tool ; plg:decide plg:Allow ; plg:priority -1 ; plg:match [ plg:arg [ plg:pointer "/kind" ; plg:equals "z-priority" ] ] .

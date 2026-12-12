@@ -1,0 +1,12 @@
+{
+  "kind": "Project",
+  "path": "spec.domains",
+  "value": [
+    {
+      "id": "main",
+      "paths": [
+        "src"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "Project",
+  "path": "spec.hooks.timeout",
+  "value": "1s"
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "Watch",
+  "path": "spec.export.otlp.interval",
+  "value": "1m"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "Routes",
+  "path": "spec.intent.classify",
+  "value": {
+    "choices": [
+      "sample"
+    ],
+    "class": "standard",
+    "enabled": true
+  }
+}

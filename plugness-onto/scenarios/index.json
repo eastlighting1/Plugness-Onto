@@ -1,0 +1,184 @@
+{
+  "scenarios": [
+    {
+      "input": "../../conformance/onto/scenarios/budget-per-review/.plugness/onto/blueprints/reviewer.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/budget-per-review/.plugness/onto/budgets/review.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/budget-per-review/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/budget-per-review/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/blueprints/coder.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/briefs/task.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/checks/tests-pass.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/policies/code-worker-policy.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/shields/shield-basic.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/code-worker-basic/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/delegate-and-links/.plugness/onto/blueprints/coder.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/delegate-and-links/.plugness/onto/blueprints/lead.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/delegate-and-links/.plugness/onto/blueprints/reviewer.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/delegate-and-links/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/delegate-and-links/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/egress-allowlist/.plugness/onto/blueprints/reader.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/egress-allowlist/.plugness/onto/egress/docs.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/egress-allowlist/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/egress-allowlist/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/fence-vs-write/.plugness/onto/blueprints/reviewer.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/fence-vs-write/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/fence-vs-write/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/.plugness/onto/blueprints/unbudgeted.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/.plugness/onto/blueprints/worker.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/.plugness/onto/budgets/large.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/.plugness/onto/egress/external.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/limits-violation/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/link-cycle/.plugness/onto/blueprints/a.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/link-cycle/.plugness/onto/blueprints/b.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/link-cycle/.plugness/onto/blueprints/c.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/link-cycle/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/link-cycle/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/minimal-project/.plugness/onto/blueprints/worker.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/minimal-project/.plugness/onto/shields/shield-basic.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/minimal-project/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/minimal-project/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-argv-first-match/.plugness/onto/blueprints/worker.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-argv-first-match/.plugness/onto/policies/shell.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-argv-first-match/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-argv-first-match/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-default-deny/.plugness/onto/blueprints/worker.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-default-deny/.plugness/onto/policies/empty.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-default-deny/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/policy-default-deny/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/readonly-reviewer/.plugness/onto/blueprints/reviewer.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/readonly-reviewer/.plugness/onto/checks/findings.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/readonly-reviewer/.plugness/onto/shields/shield-basic.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/readonly-reviewer/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/readonly-reviewer/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/routes-intent/.plugness/onto/blueprints/coder.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/routes-intent/.plugness/onto/blueprints/reviewer.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/routes-intent/.plugness/onto/routes/main.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/routes-intent/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/routes-intent/plugness.onto.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/wildcard-tools/.plugness/onto/blueprints/worker.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/wildcard-tools/.plugness/onto/policies/wild.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/wildcard-tools/.plugness/onto/tools.ttl"
+    },
+    {
+      "input": "../../conformance/onto/scenarios/wildcard-tools/plugness.onto.ttl"
+    }
+  ]
+}
