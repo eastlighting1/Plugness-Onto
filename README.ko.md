@@ -225,7 +225,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
 
 ## 소스에서 빌드
 
-이 저장소는 자체 Cargo 워크스페이스와 릴리스 버전을 관리합니다. `python assemble.py`는 고정된 커밋에서 빌드 의존성을 가져와 `.sdk/`에 준비합니다. 설치 명령은 `uv add "plugness-core[onto]"`.
+이 저장소는 자체 Cargo 워크스페이스와 릴리스 버전을 관리합니다. `python assemble.py`는 고정된 커밋에서 빌드 의존성을 가져와 `.sdk/`에 준비합니다. 설치 명령은 `uv add "plugness-core[onto]"`. Node.js: `npm i plugness-core plugness-onto`.
 
 **사전 요구 사항:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 

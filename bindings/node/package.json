@@ -1,0 +1,16 @@
+{
+  "name": "plugness-onto",
+  "version": "0.1.6",
+  "description": "Plugness Onto frontend for Windows x64",
+  "license": "MIT OR Apache-2.0",
+  "repository": "github:eastlighting1/Plugness-Onto",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin"
+  ]
+}

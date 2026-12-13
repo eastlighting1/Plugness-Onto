@@ -226,7 +226,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
 
 ## Building from Source
 
-This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[onto]"`.
+This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[onto]"`. Node.js: `npm i plugness-core plugness-onto`.
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
