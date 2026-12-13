@@ -1,0 +1,2 @@
+[patch.crates-io]
+sparesults = { path = "plugness-onto/vendor/sparesults" }
