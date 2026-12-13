@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eastlighting1/plugness/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/plugness" alt="Release"></a>
+  <a href="https://github.com/eastlighting1/Plugness-Onto/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/Plugness-Onto" alt="Release"></a>
   <img src="https://img.shields.io/badge/status-alpha-D97706" alt="alpha">
   <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="rust-engine">
   <img src="https://img.shields.io/badge/protocol-FEP_JSON--RPC-0F766E" alt="FEP JSON-RPC">
@@ -161,7 +161,7 @@ plugness convert --to yaml --out converted-yaml
 
 ## Architecture
 
-Plugness Onto contributes seven Rust crates plus normative vocabulary modules, SHACL shapes, inference rules, audit queries, and conformance scenarios to the shared Plugness workspace:
+Plugness Onto contributes seven Rust crates plus normative vocabulary modules, SHACL shapes, inference rules, audit queries, and conformance scenarios in its own workspace:
 
 ```text
 crates/
@@ -213,7 +213,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
                          ├──► onto-shacl ───┘         │               ▲
                          ├──► onto-infer ─────────────┼───────────────┘
                          ├──► onto-query ─────────────┘
-                         └──► (shared workspace: plugness-ir, plugness-types, iac-*)
+                         └──► (pinned dependencies: plugness-ir, plugness-types, iac-*)
 ```
 
 ## Repositories
@@ -226,7 +226,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
 
 ## Building from Source
 
-The crates in this repository share a single workspace `Cargo.toml` and `Cargo.lock` with `plugness` and `plugness-iac`. Assemble the shared workspace in a **fresh disposable checkout** before building.
+This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[onto]"`.
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
@@ -239,9 +239,7 @@ python assemble.py
 cargo build --release --locked -p plugness-frontend-onto --bin plugness-frontend-onto --bin plugness-onto
 
 # Run all Ontology frontend crate tests
-cargo test --locked \
-  -p onto-graph -p onto-infer -p onto-shacl \
-  -p onto-ground -p onto-project -p onto-query -p plugness-frontend-onto
+cargo test --release --locked --workspace --lib
 ```
 
 ## Non-goals

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eastlighting1/plugness/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/plugness" alt="Release"></a>
+  <a href="https://github.com/eastlighting1/Plugness-Onto/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/Plugness-Onto" alt="Release"></a>
   <img src="https://img.shields.io/badge/status-alpha-D97706" alt="alpha">
   <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="rust-engine">
   <img src="https://img.shields.io/badge/protocol-FEP_JSON--RPC-0F766E" alt="FEP JSON-RPC">
@@ -160,7 +160,7 @@ plugness convert --to yaml --out converted-yaml
 
 ## 아키텍처
 
-Plugness Onto는 공유 Plugness 워크스페이스에 7개 Rust crate와 표준 어휘, SHACL Shape, 추론 규칙, 감사 질의, 적합성 시나리오를 제공합니다.
+Plugness Onto는 자체 워크스페이스에 7개 Rust crate와 표준 어휘, SHACL Shape, 추론 규칙, 감사 질의, 적합성 시나리오를 제공합니다.
 
 ```text
 crates/
@@ -212,7 +212,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
                          ├──► onto-shacl ───┘         │               ▲
                          ├──► onto-infer ─────────────┼───────────────┘
                          ├──► onto-query ─────────────┘
-                         └──► (공유 워크스페이스: plugness-ir, plugness-types, iac-*)
+                         └──► (고정 의존성: plugness-ir, plugness-types, iac-*)
 ```
 
 ## 저장소 구성
@@ -225,7 +225,7 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
 
 ## 소스에서 빌드
 
-이 저장소의 crate들은 `plugness`, `plugness-iac`와 하나의 루트 `Cargo.toml`·`Cargo.lock`을 공유합니다. 빌드 전 **새 일회용 체크아웃**에서 워크스페이스를 조립하세요.
+이 저장소는 자체 Cargo 워크스페이스와 릴리스 버전을 관리합니다. `python assemble.py`는 고정된 커밋에서 빌드 의존성을 가져와 `.sdk/`에 준비합니다. 설치 명령은 `uv add "plugness-core[onto]"`.
 
 **사전 요구 사항:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
@@ -238,9 +238,7 @@ python assemble.py
 cargo build --release --locked -p plugness-frontend-onto --bin plugness-frontend-onto --bin plugness-onto
 
 # Ontology frontend 전체 crate 테스트 실행
-cargo test --locked \
-  -p onto-graph -p onto-infer -p onto-shacl \
-  -p onto-ground -p onto-project -p onto-query -p plugness-frontend-onto
+cargo test --release --locked --workspace --lib
 ```
 
 ## 비목표 (Non-goals)
