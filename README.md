@@ -230,6 +230,8 @@ This repository owns its Cargo workspace and release version. `python assemble.p
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
+Code changes run the library suite and wheel installation checks. Packaging-only changes run build and installation checks.
+
 ```bash
 git clone https://github.com/eastlighting1/plugness-onto.git plugness-onto-build
 cd plugness-onto-build

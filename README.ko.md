@@ -229,6 +229,8 @@ plugness-frontend-onto ──┬──► onto-ground ──┬──► onto-pr
 
 **사전 요구 사항:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
+일반 코드 변경 시 라이브러리 테스트와 wheel 설치 검사를 실행합니다. 패키징만 변경하면 빌드와 설치를 검사합니다.
+
 ```bash
 git clone https://github.com/eastlighting1/plugness-onto.git plugness-onto-build
 cd plugness-onto-build
