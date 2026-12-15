@@ -1,0 +1,38 @@
+# 只读本体审计查询
+
+> 语言: [English](../en/audit-queries.md) | [한국어](../ko/audit-queries.md) | **简体中文**
+
+运行 `plugness-onto query --list` 可查看 12 个内置审计问题。`--name`、`--sparql`、`--file` 三者须恰好指定其一：
+
+```powershell
+plugness-onto query --name delegation-reach --format json
+plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
+```
+
+## 图范围、资源限制与只读安全
+
+- **CLI 默认值**：图 `both`、表格输出、10,000 行、5 秒超时。
+  - `source`：项目编写的三元组与已加载的词汇/Profile 模块。
+  - `inferred`：仅包含推理新派生的三元组。
+  - `both`：`source` 与 `inferred` 的并集。
+- **FEP / `ir.query`**：接受 `source` 或 `inferred`（其中 FEP 的 `inferred` 对应 CLI 的 `both`），返回带类型的 RDF 项，默认 1,000 行（上限 10,000 行）。
+- **资源上限**：CLI 允许最多 16,384 字节查询、100,000 结果行、60 秒超时（受隔离工作进程截止时间监督）；FEP 允许最多 65,536 字节查询。属性路径求值步数上限为 1,000,000 步。
+- **只读保证**：仅允许 `SELECT` 与 `ASK`。更新操作、远程数据集、`GRAPH`/`SERVICE` 及非确定性函数在求值前即被拒绝，且未安装网络处理器。
+- **执行阶段边界**：审计查询在 SHACL 形状校验后（用户不变量执行前）运行，以便对违反不变量的图仍可进行审计。
+- **参数与确定性排序**：通过 `--param '?bp=<https://example.org/acme#coder>'` 或 `--param '?label="text"'` 传入类型化 RDF 绑定（绝不做字符串拼接）。结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前先排序。
+
+## YAML 与规范 IR 中的等价查询
+
+核心 `ir.query` 作用于固定 `snapshot` 的投影 IR（需要完整规格时配合 `ir.get`）。由于本体类信息不会保留在 IR 中，部分审计问题没有完整的纯 IR 等价形式：
+
+| 内置查询 | IR 形式与说明 |
+| --- | --- |
+| `delegation-reach` | `{"snapshot":"latest","reachable":{"from":{"kind":"Blueprint","name":"lead"},"via":["delegate","links"]}}`，过滤出到达的 Blueprint（不含起点）。 |
+| `reach-egress` | 同上可达性调用（含起点），检查每个 Blueprint 是否满足 `web == "on"` 或 `fence.net == "egress"`（IR 不含 `NetworkTool` 类证据）。 |
+| `tools-without-rule` | `{"snapshot":"latest","select":{"kind":"Policy"}}` 检索策略并比对规则工具名与 Blueprint 的 `tools`；未命中的工具默认拒绝。 |
+| `shell-without-guard` | 同上策略检查，由调用方限定已知 Shell 工具集合，报告缺少 `ask`/`deny` 规则的工具。 |
+| `write-with-web` | `{"snapshot":"latest","select":{"kind":"Blueprint","where":[{"path":"web","op":"equals","value":"on"}]}}`，再与调用方已知写入工具集合求交。 |
+| `domain-members` | `{"snapshot":"latest","select":{"kind":"Blueprint"}}`，读取每个 Blueprint 投影后的 `domains`。 |
+| `secret-tools-by-role`、`unused-classes`、`secret-and-network`、`effects-by-role`、`required-levels`、`reach-secret` | 无完整 IR 等价形式：依赖 IR 中省略的本体类、效应分类或工具级要求，需使用本体查询接口。 |
+
+内置查询文件位于 `queries/`，预期结果语料位于 `corpus/queries/<name>/`。
