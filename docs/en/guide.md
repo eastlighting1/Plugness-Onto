@@ -4,7 +4,7 @@
 
 The ontology frontend (`plugness-frontend-onto`) reads project-local Turtle files offline without network access. The entry file is `plugness.onto.ttl`, and additional Turtle files live under `.plugness/onto/`.
 
-## Level 0 — Start from a Preset or Verified Conversion
+## Level 0: Start from a Preset or Verified Conversion
 
 ```sh
 plugness init --frontend onto --preset code-worker
@@ -29,7 +29,7 @@ ex:demo a plg:Project ;
 
 Resource names come from IRI local names and follow lowercase `Name` rules. Standard host tools resolve from the embedded `https://plugness.dev/onto/plg-tools` module.
 
-## Level 1 — Concrete Policy & Ordered Lists
+## Level 1: Concrete Policy & Ordered Lists
 
 ```turtle
 @prefix plg: <https://plugness.dev/onto/core#> .
@@ -44,10 +44,9 @@ ex:block-curl a plg:Rule ;
     plg:reason "Network access is not part of this task." .
 ```
 
-- Ordered collections use RDF lists `( ... )`; sets use repeated predicates (for example, repeated `plg:uses` on a Blueprint).
-- Class-level rules expand deterministically over the Blueprint's actual tools and never grant new tools.
+Ordered collections such as Policy rule lists use RDF lists `( ... )`, whereas unordered sets use repeated predicates (for example, repeated `plg:uses` assertions on a Blueprint). When you author class-level rules, bounded grounding expands them deterministically onto the Blueprint's actual tools and never grants new tools.
 
-## Level 2 — Local Imports & Invariants
+## Level 2: Local Imports & Invariants
 
 Register local Turtle imports in `.plugness/onto/catalog.xml`:
 
@@ -59,7 +58,7 @@ Register local Turtle imports in `.plugness/onto/catalog.xml`:
 
 Catalog targets must stay inside the project root; unmapped imports, remote targets, XML entities, and DOCTYPE declarations are rejected. Enable shipped invariants explicitly on `Project` via `plg:enableInvariant` (for example, `https://plugness.dev/onto/invariant/secret-no-web`).
 
-## Level 3 — Connectors, Freeze & Conversion
+## Level 3: Connectors, Freeze & Conversion
 
 Connector tools are typed `plg:ConnectorTool`, attached via `plg:hasTool`, referenced via `plg:uses`, and projected as `<connector>.<tool>` in IR.
 

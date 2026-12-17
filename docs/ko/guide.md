@@ -44,8 +44,7 @@ ex:block-curl a plg:Rule ;
     plg:reason "Network access is not part of this task." .
 ```
 
-- 순서가 있는 목록은 RDF list `( ... )`, 집합은 반복 속성(예: Blueprint의 `plg:uses` 반복)으로 표현합니다.
-- 클래스 수준 규칙은 Blueprint가 실제로 사용하는 도구에 대해서만 일정한 순서로 전개되며 새 도구를 부여하지 않습니다.
+Policy 규칙 목록처럼 순서가 있는 컬렉션은 RDF list `( ... )`로 작성하고, 집합은 반복 속성(예: Blueprint의 `plg:uses` 반복)으로 표현합니다. 클래스 수준 규칙을 선언하면 고정 grounding이 Blueprint가 실제로 사용하는 도구에 대해서만 일정한 순서로 규칙을 전개하며 새 도구를 부여하지 않습니다.
 
 ## 수준 2: 로컬 import와 불변식
 

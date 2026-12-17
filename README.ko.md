@@ -4,6 +4,14 @@
 
 `plugness-onto`는 Plugness용 RDF/OWL 온톨로지 설정 프런트엔드입니다. 프로젝트 내부의 Turtle 파일과 로컬 import 카탈로그를 RDF 그래프로 파싱하고, SHACL 형태 검증과 고정 제한 추론, 클래스 수준 정책 전개(grounding)를 거쳐 `plugness` 코어가 사용하는 공통 정규 IR을 생성합니다.
 
+```mermaid
+flowchart LR
+  T["Turtle 및 카탈로그"] --> S["SHACL 검증"]
+  S --> I["고정 추론"]
+  I --> G["클래스 Grounding"]
+  G --> IR["정규 IR"]
+```
+
 컴파일 중에는 원격 HTTP 요청을 보내지 않으며 모든 표준 어휘 모듈과 프로파일이 바이너리에 내장되어 있습니다.
 
 ## 온톨로지 프런트엔드를 선택하는 이유
@@ -36,18 +44,13 @@ plugness-onto query --root . --name reach-egress --json
 
 ## 문서
 
-| 문서 | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| 사용자 가이드 (수준 0–3) | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| 어휘 모듈·추론·불변식 | [vocabulary-and-invariants.md](docs/en/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/ko/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/zh-CN/vocabulary-and-invariants.md) |
-| 읽기 전용 감사 질의 | [audit-queries.md](docs/en/audit-queries.md) | [audit-queries.md](docs/ko/audit-queries.md) | [audit-queries.md](docs/zh-CN/audit-queries.md) |
-| 표기 동등성 및 IR 효과 | [parity.md](docs/en/parity.md) | [parity.md](docs/ko/parity.md) | [parity.md](docs/zh-CN/parity.md) |
+프리셋 초기화부터 Connector와 왕복 변환까지 단계별로 익히려면 [사용자 가이드 (수준 0–3)](docs/ko/guide.md)([English](docs/en/guide.md) | [简体中文](docs/zh-CN/guide.md))부터 살펴보세요. 내장 어휘 모듈과 추론 규칙은 [어휘 모듈·추론·불변식](docs/ko/vocabulary-and-invariants.md)([English](docs/en/vocabulary-and-invariants.md) | [简体中文](docs/zh-CN/vocabulary-and-invariants.md))에서, 보안 점검 질의는 [읽기 전용 감사 질의](docs/ko/audit-queries.md)([English](docs/en/audit-queries.md) | [简体中文](docs/zh-CN/audit-queries.md))에서, YAML 프런트엔드와의 동등성 보장은 [표기 동등성 및 IR 효과](docs/ko/parity.md)([English](docs/en/parity.md) | [简体中文](docs/zh-CN/parity.md))에서 확인할 수 있습니다.
 
 ## FEP 기능 및 자산
 
-- 필수 FEP 메서드: `handshake`, `detect`, `compile`
-- 선택 FEP 메서드: `init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, 제한 `query`
-- 내장 자산은 어휘 5개 모듈(`spec/onto/vocabulary/`), SHACL 형태(`spec/onto/shapes/`), 고정 추론 규칙(`plugness-onto/rules/`), 12종 감사 질의(`plugness-onto/queries/`), 선택 불변식(`plugness-onto/invariants/`), 적합성 코퍼스(`plugness-onto/corpus/`, `conformance/onto/`)로 구성됩니다.
+`plugness-onto`는 필수 FEP 메서드(`handshake`, `detect`, `compile`)와 함께 선택 메서드(`init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, 제한 `query`)를 구현합니다.
+
+내장 자산은 어휘 5개 모듈(`spec/onto/vocabulary/`), SHACL 형태(`spec/onto/shapes/`), 고정 추론 규칙(`plugness-onto/rules/`), 12종 감사 질의(`plugness-onto/queries/`), 선택 불변식(`plugness-onto/invariants/`), 적합성 코퍼스(`plugness-onto/corpus/`, `conformance/onto/`)로 구성됩니다.
 
 ## 빌드 및 테스트
 

@@ -11,15 +11,11 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 
 ## 图范围、资源限制与只读安全
 
-- CLI 默认值：查询 `both` 图、表格输出、最多 10,000 行、5 秒超时。
-  - `source`：项目编写的三元组与已加载的词汇/Profile 模块。
-  - `inferred`：仅包含推理新派生的三元组。
-  - `both`：`source` 与 `inferred` 的并集。
-- FEP 与 `ir.query`：接受 `source` 或 `inferred`（其中 FEP 的 `inferred` 对应 CLI 的 `both`），返回带类型的 RDF 项，默认 1,000 行（上限 10,000 行）。
-- 资源上限：CLI 允许最多 16,384 字节查询、100,000 结果行、60 秒超时（受隔离工作进程截止时间监督）；FEP 允许最多 65,536 字节查询。属性路径求值步数上限为 1,000,000 步。
-- 只读保证：仅允许 `SELECT` 与 `ASK`。更新操作、远程数据集、`GRAPH`/`SERVICE` 及非确定性函数在求值前即被拒绝，且未安装网络处理器。
-- 执行阶段边界：审计查询在 SHACL 形状校验后（用户不变量执行前）运行，以便对违反不变量的图仍可进行审计。
-- 参数与确定性排序：通过 `--param '?bp=<https://example.org/acme#coder>'` 或 `--param '?label="text"'` 传入类型化 RDF 绑定（绝不做字符串拼接）。结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前先排序。
+CLI 默认面向 `both` 图执行查询，并以表格输出，限制最多 10,000 行和 5 秒超时。目标图可在 `source`（项目编写的三元组与已加载的词汇/Profile 模块）、`inferred`（仅包含推理新派生的三元组）与 `both`（两者并集）之间切换。FEP 与 `ir.query` 接受 `source` 或 `inferred`（其中 FEP 的 `inferred` 对应 CLI 的 `both`），返回带类型的 RDF 项，默认上限 1,000 行（最高 10,000 行）。
+
+为保证求值可控且严格只读，CLI 允许最多 16,384 字节查询、100,000 结果行与 60 秒隔离工作进程超时，FEP 允许最多 65,536 字节查询，属性路径求值上限为 1,000,000 步。仅允许 `SELECT` 与 `ASK` 语句，更新操作、远程数据集、`GRAPH`/`SERVICE` 及非确定性函数在求值前即被拒绝，且系统未安装任何网络处理器。
+
+审计查询在 SHACL 形状校验之后、用户不变量之前执行，因此即使图违反了已启用的不变量也依然可以审计。参数通过类型化 RDF 绑定传入（例如 `--param '?bp=<https://example.org/acme#coder>'` 或 `--param '?label="text"'`），绝不进行字符串拼接；查询结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前也会先完成排序。
 
 ## YAML 与规范 IR 中的等价查询
 

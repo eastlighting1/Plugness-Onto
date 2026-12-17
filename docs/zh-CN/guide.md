@@ -44,8 +44,7 @@ ex:block-curl a plg:Rule ;
     plg:reason "Network access is not part of this task." .
 ```
 
-- 有序集合使用 RDF 列表 `( ... )`；无序集合使用重复谓词（例如 Blueprint 上的重复 `plg:uses`）。
-- 类级规则仅按 Blueprint 实际使用的工具确定性展开，绝不授予新工具。
+Policy 规则列表等有序集合使用 RDF 列表 `( ... )`，而无序集合则使用重复谓词（例如 Blueprint 上的重复 `plg:uses`）。编写类级规则时，有界展开引擎仅针对 Blueprint 实际使用的工具确定性展开规则，绝不会授予新工具。
 
 ## 层级 2：本地导入与不变量
 

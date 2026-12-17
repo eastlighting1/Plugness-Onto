@@ -4,6 +4,14 @@
 
 `plugness-onto` is the RDF/OWL ontology configuration frontend for Plugness. It parses project-local Turtle files and local import catalogs into an RDF graph, validates SHACL shapes, applies a fixed bounded inference profile and class-level policy grounding, and emits the shared canonical Intermediate Representation (IR) consumed by the `plugness` core.
 
+```mermaid
+flowchart LR
+  T["Turtle & Catalogs"] --> S["SHACL Validation"]
+  S --> I["Bounded Inference"]
+  I --> G["Class Grounding"]
+  G --> IR["Canonical IR"]
+```
+
 Compilation never fetches over HTTP; all standard vocabulary modules and profiles are embedded in the binary.
 
 ## Why Use the Ontology Frontend?
@@ -36,18 +44,13 @@ plugness-onto query --root . --name reach-egress --json
 
 ## Documentation
 
-| Document | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| User Guide (Levels 0–3) | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| Vocabulary, Rules & Invariants | [vocabulary-and-invariants.md](docs/en/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/ko/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/zh-CN/vocabulary-and-invariants.md) |
-| Read-Only Audit Queries | [audit-queries.md](docs/en/audit-queries.md) | [audit-queries.md](docs/ko/audit-queries.md) | [audit-queries.md](docs/zh-CN/audit-queries.md) |
-| Authoring Parity & IR Effects | [parity.md](docs/en/parity.md) | [parity.md](docs/ko/parity.md) | [parity.md](docs/zh-CN/parity.md) |
+Begin with the [User Guide (Levels 0–3)](docs/en/guide.md) ([한국어](docs/ko/guide.md) | [简体中文](docs/zh-CN/guide.md)) for hands-on authoring from presets to connectors and round-trip conversion. Dive into the embedded modules and rules in [Vocabulary, Rules & Invariants](docs/en/vocabulary-and-invariants.md) ([한국어](docs/ko/vocabulary-and-invariants.md) | [简体中文](docs/zh-CN/vocabulary-and-invariants.md)), explore governance checks in [Read-Only Audit Queries](docs/en/audit-queries.md) ([한국어](docs/ko/audit-queries.md) | [简体中文](docs/zh-CN/audit-queries.md)), and review cross-frontend guarantees in [Authoring Parity & IR Effects](docs/en/parity.md) ([한국어](docs/ko/parity.md) | [简体中文](docs/zh-CN/parity.md)).
 
 ## FEP Capabilities & Assets
 
-- Required FEP methods: `handshake`, `detect`, `compile`
-- Optional FEP methods: `init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, and bounded `query`
-- Embedded assets include 5 vocabulary modules (`spec/onto/vocabulary/`), SHACL shapes (`spec/onto/shapes/`), fixed inference rules (`plugness-onto/rules/`), 12 named audit queries (`plugness-onto/queries/`), optional project invariants (`plugness-onto/invariants/`), and conformance corpora (`plugness-onto/corpus/`, `conformance/onto/`).
+`plugness-onto` implements the required FEP methods (`handshake`, `detect`, and `compile`) alongside optional authoring, explanation, and query methods (`init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, and bounded `query`).
+
+Embedded assets include 5 vocabulary modules (`spec/onto/vocabulary/`), SHACL shapes (`spec/onto/shapes/`), fixed inference rules (`plugness-onto/rules/`), 12 named audit queries (`plugness-onto/queries/`), optional project invariants (`plugness-onto/invariants/`), and conformance corpora (`plugness-onto/corpus/`, `conformance/onto/`).
 
 ## Build & Test
 

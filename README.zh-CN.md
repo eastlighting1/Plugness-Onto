@@ -4,6 +4,14 @@
 
 `plugness-onto` 是 Plugness 的 RDF/OWL 本体配置前端。它将项目本地的 Turtle 文件与本地导入目录解析为 RDF 图，执行 SHACL 形状校验、固定有界推理与类级策略展开（grounding），并输出供 `plugness` 核心消费的统一规范中间表示（IR）。
 
+```mermaid
+flowchart LR
+  T["Turtle 与本地目录"] --> S["SHACL 校验"]
+  S --> I["有界推理"]
+  I --> G["类级规则落地"]
+  G --> IR["规范 IR"]
+```
+
 编译阶段绝不发起远程 HTTP 请求，所有标准词汇模块与 Profile 均已内置于二进制中。
 
 ## 为何选择本体前端？
@@ -36,18 +44,13 @@ plugness-onto query --root . --name reach-egress --json
 
 ## 文档
 
-| 文档 | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| 用户指南（层级 0–3） | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| 词汇模块、推理与不变量 | [vocabulary-and-invariants.md](docs/en/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/ko/vocabulary-and-invariants.md) | [vocabulary-and-invariants.md](docs/zh-CN/vocabulary-and-invariants.md) |
-| 只读审计查询 | [audit-queries.md](docs/en/audit-queries.md) | [audit-queries.md](docs/ko/audit-queries.md) | [audit-queries.md](docs/zh-CN/audit-queries.md) |
-| 语法等价性与 IR 效果 | [parity.md](docs/en/parity.md) | [parity.md](docs/ko/parity.md) | [parity.md](docs/zh-CN/parity.md) |
+建议从 [用户指南（层级 0–3）](docs/zh-CN/guide.md)（[English](docs/en/guide.md) | [한국어](docs/ko/guide.md)）开始，循序渐进地掌握预设、策略、Connector 与双向转换。如需深入了解内置模块与规则，请参阅 [词汇模块、推理与不变量](docs/zh-CN/vocabulary-and-invariants.md)（[English](docs/en/vocabulary-and-invariants.md) | [한국어](docs/ko/vocabulary-and-invariants.md)）；治理审查请查阅 [只读审计查询](docs/zh-CN/audit-queries.md)（[English](docs/en/audit-queries.md) | [한국어](docs/ko/audit-queries.md)）；跨前端等价保证请查阅 [语法等价性与 IR 效果](docs/zh-CN/parity.md)（[English](docs/en/parity.md) | [한국어](docs/ko/parity.md)）。
 
 ## FEP 能力与内置资产
 
-- 必选 FEP 方法：`handshake`、`detect`、`compile`
-- 可选 FEP 方法：`init`、`export`、`packs.list`、`packs.show`、`packs.eject`、`schema`、`fmt`、`migrate`、`explain` 与有界 `query`
-- 内置资产包括 5 个词汇模块（`spec/onto/vocabulary/`）、SHACL 形状（`spec/onto/shapes/`）、固定推理规则（`plugness-onto/rules/`）、12 个命名审计查询（`plugness-onto/queries/`）、可选项目不变量（`plugness-onto/invariants/`），以及一致性语料（`plugness-onto/corpus/`、`conformance/onto/`）。
+`plugness-onto` 实现了必选 FEP 方法（`handshake`、`detect`、`compile`）以及可选的编写、解释与查询方法（`init`、`export`、`packs.list`、`packs.show`、`packs.eject`、`schema`、`fmt`、`migrate`、`explain` 与有界 `query`）。
+
+内置资产包括 5 个词汇模块（`spec/onto/vocabulary/`）、SHACL 形状（`spec/onto/shapes/`）、固定推理规则（`plugness-onto/rules/`）、12 个命名审计查询（`plugness-onto/queries/`）、可选项目不变量（`plugness-onto/invariants/`），以及一致性语料（`plugness-onto/corpus/`、`conformance/onto/`）。
 
 ## 构建与测试
 
