@@ -16,27 +16,29 @@ Compilation never fetches over HTTP; all standard vocabulary modules and profile
 
 ## Why Use the Ontology Frontend?
 
-Instead of repeating rules per tool, you can declare policies once over tool classes (such as all network or write tools) and let grounding expand them deterministically onto each Blueprint's actual tools with full derivation provenance. Whenever a requirement or rule is inferred, `plugness-onto explain` traces it back to the exact asserted triples, file path, and line number.
-
-For security and governance reviews, the frontend includes 12 read-only SPARQL audit queries—and supports custom bounded `SELECT`/`ASK` queries—against both source and inferred graphs without altering project configuration.
-
-Because `plugness-onto` compiles to the same 15 resource kinds and identical snapshot IDs as `plugness-iac`, teams can convert projects in either direction with `plugness convert --to yaml|onto` and verify round-trip equivalence.
+- **Class-level policy authoring**: instead of repeating rules per tool, declare policies once over tool classes (such as all network or write tools) and let grounding expand them deterministically onto each Blueprint's actual tools with full derivation provenance.
+- **Full derivation explainability**: whenever a requirement or rule is inferred, `plugness-onto explain` traces it back to the exact asserted triples, file path, and line number.
+- **Read-only governance audits**: run 12 built-in SPARQL audit queries—or custom bounded `SELECT`/`ASK` queries—against source and inferred graphs without modifying project configuration.
+- **Lossless YAML parity**: `plugness-onto` compiles to the same 15 resource kinds and identical snapshot IDs as `plugness-iac`, so teams can convert projects in either direction with `plugness convert --to yaml|onto` and verify round-trip equivalence.
 
 ## Quick Start
 
-Requires Windows x64 with Python 3.11+ or Node.js 20+. Choose one installation method:
+Prebuilt packages require **Windows x64** with **Python 3.11+** or **Node.js 20+**. Install the package that matches your workflow:
 
-`uv add "plugness-core[onto]"` · `npm i plugness-core plugness-onto`
+| Workflow | Python | Node.js |
+| --- | --- | --- |
+| Turtle + JSON IR | `uv add "plugness-core[onto]"` | `npm i plugness-core plugness-onto` |
+| Turtle + YAML + JSON IR (for conversion) | `uv add plugness` | `npm i plugness` |
 
-For the standalone `plugness-onto` command, use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases). For project-local installs, prefix commands with `uv run` or `npx`.
+For the standalone `plugness-onto` command, use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases). For project-local installs, prefix commands below with `uv run` or `npx`:
 
 ```sh
-# Initialize an ontology project from a preset
+# 1. Initialize an ontology project from a preset and lock packs
 plugness init --frontend onto --preset readonly
 plugness pack lock
 plugness validate
 
-# Explain an inferred value or run an audit query
+# 2. Explain an inferred value or run a built-in audit query
 plugness-onto explain Blueprint/explorer --root .
 plugness-onto query --list
 plugness-onto query --root . --name reach-egress --json
@@ -44,17 +46,35 @@ plugness-onto query --root . --name reach-egress --json
 
 ## Documentation
 
-Begin with the [User Guide (Levels 0–3)](docs/en/guide.md) ([한국어](docs/ko/guide.md) | [简体中文](docs/zh-CN/guide.md)) for hands-on authoring from presets to connectors and round-trip conversion. Dive into the embedded modules and rules in [Vocabulary, Rules & Invariants](docs/en/vocabulary-and-invariants.md) ([한국어](docs/ko/vocabulary-and-invariants.md) | [简体中文](docs/zh-CN/vocabulary-and-invariants.md)), explore governance checks in [Read-Only Audit Queries](docs/en/audit-queries.md) ([한국어](docs/ko/audit-queries.md) | [简体中文](docs/zh-CN/audit-queries.md)), and review cross-frontend guarantees in [Authoring Parity & IR Effects](docs/en/parity.md) ([한국어](docs/ko/parity.md) | [简体中文](docs/zh-CN/parity.md)).
+Start with the user guide for hands-on authoring, then explore the vocabulary, audit queries, and parity guarantees:
 
-## FEP Capabilities & Assets
+- [User Guide (Levels 0–3)](docs/en/guide.md): presets, concrete policies, local imports, connectors, and round-trip conversion.
+- [Vocabulary, Rules & Invariants](docs/en/vocabulary-and-invariants.md): 5 embedded vocabulary modules, 27 fixed inference rules, and 13 optional invariants.
+- [Read-Only Audit Queries](docs/en/audit-queries.md): 12 built-in SPARQL queries, resource limits, and IR equivalents.
+- [Authoring Parity & IR Effects](docs/en/parity.md): how YAML and Ontology constructs project to identical canonical IR.
 
-`plugness-onto` implements the required FEP methods (`handshake`, `detect`, and `compile`) alongside optional authoring, explanation, and query methods (`init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, and bounded `query`).
+## FEP Capabilities & Repository Assets
 
-Embedded assets include 5 vocabulary modules (`spec/onto/vocabulary/`), SHACL shapes (`spec/onto/shapes/`), fixed inference rules (`plugness-onto/rules/`), 12 named audit queries (`plugness-onto/queries/`), optional project invariants (`plugness-onto/invariants/`), and conformance corpora (`plugness-onto/corpus/`, `conformance/onto/`).
+`plugness-onto` speaks the Frontend Execution Protocol (FEP) with the `plugness` core.
+
+- **FEP methods**
+  - Required: `handshake`, `detect`, `compile`
+  - Optional authoring, explanation, and query: `init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, `explain`, bounded `query`
+- **Embedded assets**
+  - `spec/onto/vocabulary/`: 5 embedded RDF/OWL vocabulary modules
+  - `spec/onto/shapes/`: SHACL structural validation shapes
+  - `plugness-onto/rules/`: 27 fixed deterministic inference rules
+  - `plugness-onto/queries/`: 12 named SPARQL audit queries
+  - `plugness-onto/invariants/`: 13 optional project invariants
+  - `plugness-onto/corpus/`, `conformance/onto/`: syntax, query, and conformance corpora
+- **Frontend crates (`crates/`)**
+  - `onto-graph`, `onto-shacl`: offline Turtle/catalog loader and SHACL shape validator
+  - `onto-infer`, `onto-ground`: fixed 27-rule inference engine and deterministic class-rule grounding
+  - `onto-project`, `onto-query`, `plugness-frontend-onto`: IR projection, bounded SPARQL audit engine, and FEP binary
 
 ## Build & Test
 
-The frontend crates (`onto-graph`, `onto-shacl`, `onto-infer`, `onto-ground`, `onto-project`, `onto-query`, `plugness-frontend-onto`) live in `crates/` and build from the root Cargo workspace:
+Build and test from the root Cargo workspace:
 
 ```sh
 python assemble.py

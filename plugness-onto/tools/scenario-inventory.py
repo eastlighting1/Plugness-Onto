@@ -15,6 +15,6 @@ for match in re.finditer(r'^\*\*(SC-[\w-]+)\*\*[^\n]*\n(.*?)(?=^\*\*SC-|\Z)',sec
     paths={frontend:str(Path('conformance')/{'plugness-iac':'yaml','plugness-onto':'onto'}[repository]/'scenarios'/name/entry).replace('\\','/') for frontend,repository,entry in [('yaml','plugness-iac','plugness.yaml'),('onto','plugness-onto','plugness.onto.ttl')] if frontend in applicable}
     rows.append({'id':match[1],'frontends':applicable,'manifest':manifest.exists(),'sources':{frontend:{'path':path,'exists':(root/path).is_file()} for frontend,path in paths.items()}})
 report={'schema':1,'catalogueCount':len(rows),'missingManifests':[r['id'] for r in rows if not r['manifest']],'missingSources':[f"{r['id']}:{f}" for r in rows for f,s in r['sources'].items() if not s['exists']],'rows':rows}
-output=root/'tracking/WBS-scenario-inventory.json';output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+output=root/'target/WBS-scenario-inventory.json';output.parent.mkdir(exist_ok=True);output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
 if '--check' in sys.argv and (report['missingManifests'] or report['missingSources']):sys.exit(1)

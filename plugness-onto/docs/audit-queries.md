@@ -9,13 +9,29 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 
 ## Graphs, Limits & Safety
 
-By default, the CLI queries the `both` graph, formats results as a table, caps output at 10,000 rows, and enforces a 5-second timeout. `source` contains authored triples plus loaded vocabulary and profile modules; `inferred` contains only newly derived triples; `both` is their union. The FEP `query` method and core `ir.query` accept `source` or `inferred` (where FEP `inferred` corresponds to CLI `both`), returning typed terms with a default of 1,000 rows (maximum 10,000).
+Audit queries inspect your project graph without mutating configuration or touching the network:
 
-The CLI accepts up to 16,384 query bytes, 100,000 result rows, and a 60-second deadline; FEP accepts up to 65,536 query bytes. To make sure even pure `VALUES` joins and sorting respect the deadline, the CLI supervises an isolated local worker process. Property-path evaluation is bounded at 1,000,000 steps across the dataset (including matching triple scans in mixed path queries), and the FEP process is additionally bounded by the core's frontend timeout.
+- **Target graphs**
+  - `source`: authored triples plus loaded vocabulary and profile modules.
+  - `inferred`: only triples newly derived by the inference engine.
+  - `both` (CLI default): union of `source` and `inferred`.
+  - FEP `query` and core `ir.query` accept `source` or `inferred` (where FEP `inferred` corresponds to CLI `both`), returning typed terms with a default of 1,000 rows and a maximum of 10,000 rows.
+- **Resource bounds**
+  - CLI defaults: table output, 10,000-row cap, 5-second timeout; maximums of 16,384 query bytes, 100,000 result rows, and a 60-second supervised worker deadline (so even pure `VALUES` joins and sorting respect the timeout).
+  - FEP limits: up to 65,536 query bytes, additionally bounded by the core's frontend timeout.
+  - Property-path evaluation: capped at 1,000,000 steps across the dataset, including matching triple scans in mixed path queries.
+- **Read-only enforcement and execution order**
+  - Only `SELECT` and `ASK` queries run; updates, remote dataset clauses, `GRAPH`/`SERVICE`, and nondeterministic functions are rejected before evaluation, and no network handler is installed.
+  - Both CLI and FEP inspect the project through stage S5a (after SHACL shape checks, before S5b user invariants), so a graph that violates an enabled invariant remains auditable.
 
-Only `SELECT` and `ASK` queries run. Updates, remote dataset clauses, `GRAPH`/`SERVICE`, and nondeterministic functions are rejected before evaluation, and no network handler is installed. Both the CLI and FEP inspect the project through stage S5a (after SHACL shape checks, before S5b user invariants), so a graph that violates an enabled invariant remains auditable.
+Pass typed RDF parameters with `--param`—values bind as RDF terms rather than string interpolation:
 
-Pass typed RDF parameters with `--param '?bp=<https://example.org/acme#coder>'` or `--param '?label="text"'`; values are bound as RDF terms rather than interpolated into query syntax. Queries without an `ORDER BY` clause are ordered deterministically by N-Triples values in variable order, and explicit `ORDER BY` uses the same tie-break. `GROUP_CONCAT` members are sorted before aggregation. JSON, CSV, TSV, and table outputs are all read-only.
+```sh
+plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
+plugness-onto query --name domain-members --param '?label="text"'
+```
+
+Queries without `ORDER BY` are ordered deterministically by N-Triples values in variable order, and explicit `ORDER BY` uses the same tie-break. `GROUP_CONCAT` members are sorted before aggregation. JSON, CSV, TSV, and table outputs are all read-only.
 
 ## Equivalent Questions for YAML and the IR
 

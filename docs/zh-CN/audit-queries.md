@@ -2,7 +2,7 @@
 
 > 语言: [English](../en/audit-queries.md) | [한국어](../ko/audit-queries.md) | **简体中文**
 
-运行 `plugness-onto query --list` 可查看 12 个内置审计问题。`--name`、`--sparql`、`--file` 三者须恰好指定其一：
+运行 `plugness-onto query --list` 可查看 12 个内置审计问题。执行查询时须在 `--name`、`--sparql`、`--file` 中恰好指定其一：
 
 ```sh
 plugness-onto query --name delegation-reach --format json
@@ -11,11 +11,28 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 
 ## 图范围、资源限制与只读安全
 
-CLI 默认面向 `both` 图执行查询，并以表格输出，限制最多 10,000 行和 5 秒超时。目标图可在 `source`（项目编写的三元组与已加载的词汇/Profile 模块）、`inferred`（仅包含推理新派生的三元组）与 `both`（两者并集）之间切换。FEP 与 `ir.query` 接受 `source` 或 `inferred`（其中 FEP 的 `inferred` 对应 CLI 的 `both`），返回带类型的 RDF 项，默认上限 1,000 行（最高 10,000 行）。
+审计查询在不修改配置、不访问网络的前提下对项目图进行只读检查：
 
-为保证求值可控且严格只读，CLI 允许最多 16,384 字节查询、100,000 结果行与 60 秒隔离工作进程超时，FEP 允许最多 65,536 字节查询，属性路径求值上限为 1,000,000 步。仅允许 `SELECT` 与 `ASK` 语句，更新操作、远程数据集、`GRAPH`/`SERVICE` 及非确定性函数在求值前即被拒绝，且系统未安装任何网络处理器。
+- **目标图范围**
+  - `source`：项目编写的三元组与已加载的词汇和 Profile 模块。
+  - `inferred`：仅包含推理引擎新派生的三元组。
+  - `both`（CLI 默认值）：`source` 与 `inferred` 的并集。
+  - FEP 与 `ir.query` 接受 `source` 或 `inferred`（其中 FEP 的 `inferred` 对应 CLI 的 `both`），返回带类型的 RDF 项，默认上限 1,000 行，最高 10,000 行。
+- **资源上限**
+  - CLI 默认：表格输出、10,000 行上限与 5 秒超时；最高允许 16,384 字节查询、100,000 结果行与 60 秒隔离工作进程超时。
+  - FEP 上限：最多 65,536 字节查询；属性路径求值上限为 1,000,000 步。
+- **只读强制与执行阶段**
+  - 仅允许 `SELECT` 与 `ASK` 语句；更新操作、远程数据集、`GRAPH`/`SERVICE` 及非确定性函数在求值前即被拒绝，且未安装网络处理器。
+  - 审计查询在 SHACL 形状校验之后、用户不变量之前执行，因此即使图违反了已启用的不变量也依然可以审计。
 
-审计查询在 SHACL 形状校验之后、用户不变量之前执行，因此即使图违反了已启用的不变量也依然可以审计。参数通过类型化 RDF 绑定传入（例如 `--param '?bp=<https://example.org/acme#coder>'` 或 `--param '?label="text"'`），绝不进行字符串拼接；查询结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前也会先完成排序。
+参数通过类型化 RDF 绑定传入，绝不进行字符串拼接：
+
+```sh
+plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
+plugness-onto query --name domain-members --param '?label="text"'
+```
+
+查询结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前也会先完成排序。
 
 ## YAML 与规范 IR 中的等价查询
 

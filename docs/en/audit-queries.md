@@ -11,15 +11,32 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 
 ## Graphs, Limits & Safety
 
-By default, the CLI evaluates queries against the `both` graph with tabular output, a 10,000-row cap, and a 5-second timeout. You can narrow the target graph to `source` (authored triples plus loaded vocabulary and profile modules), `inferred` (newly derived triples only), or `both` (their union). Over FEP and `ir.query`, callers select `source` or `inferred` (where FEP `inferred` corresponds to CLI `both`), receiving typed RDF terms with a default limit of 1,000 rows and a maximum of 10,000 rows.
+Audit queries inspect your project graph without modifying configuration or opening network connections:
 
-Strict resource bounds and read-only enforcement keep audit execution predictable. The CLI accepts up to 16,384 query bytes, 100,000 result rows, and a 60-second supervised worker deadline, while FEP accepts up to 65,536 query bytes; property-path evaluation is bounded at 1,000,000 steps. Only `SELECT` and `ASK` queries are permitted—updates, remote datasets, `GRAPH`/`SERVICE`, and nondeterministic functions are rejected before evaluation, and no network handler is installed.
+- **Target graphs**
+  - `source`: authored triples plus loaded vocabulary and profile modules.
+  - `inferred`: only newly derived triples from the inference engine.
+  - `both` (CLI default): union of `source` and `inferred`.
+  - FEP `query` and `ir.query` accept `source` or `inferred` (where FEP `inferred` corresponds to CLI `both`), returning typed RDF terms with a default of 1,000 rows and a maximum of 10,000 rows.
+- **Resource bounds**
+  - CLI defaults: tabular output, 10,000-row cap, and a 5-second timeout; hard maximums allow 16,384 query bytes, 100,000 result rows, and a 60-second supervised worker deadline.
+  - FEP limits: up to 65,536 query bytes; property-path evaluation is bounded at 1,000,000 steps.
+- **Read-only enforcement and execution order**
+  - Only `SELECT` and `ASK` queries are permitted; updates, remote datasets, `GRAPH`/`SERVICE`, and nondeterministic functions are rejected before evaluation, and no network handler is installed.
+  - Queries run immediately after SHACL shape checks and before user invariants, so a graph violating an enabled invariant remains inspectable.
 
-Audit queries run immediately after SHACL shape checks and before user invariants, so a graph violating an enabled invariant remains inspectable. Parameters are supplied as typed RDF bindings such as `--param '?bp=<https://example.org/acme#coder>'` or `--param '?label="text"'` rather than string interpolation, and results are deterministically ordered with N-Triples tie-breaks (`GROUP_CONCAT` members are sorted before aggregation).
+Supply typed RDF parameters with `--param` rather than string interpolation:
+
+```sh
+plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
+plugness-onto query --name domain-members --param '?label="text"'
+```
+
+Results are deterministically ordered with N-Triples tie-breaks, and `GROUP_CONCAT` members are sorted before aggregation.
 
 ## Equivalent Questions for YAML & Canonical IR
 
-The core `ir.query` method operates on projected IR using a pinned `snapshot` (combined with `ir.get` when full resource specs are needed). Because ontology classes are not carried into IR, some audit questions have no complete IR-only equivalent:
+The core `ir.query` method operates on projected IR using a pinned `snapshot` (paired with `ir.get` when full resource specs are needed). Because ontology classes are not carried into IR, some audit questions have no complete IR-only equivalent:
 
 | Named Query | IR Form and Interpretation |
 | --- | --- |
