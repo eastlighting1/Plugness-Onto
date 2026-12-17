@@ -4,7 +4,7 @@
 
 `plugness-onto query --list` lists the twelve shipped audit questions. Supply exactly one of `--name`, `--sparql`, or `--file`:
 
-```powershell
+```sh
 plugness-onto query --name delegation-reach --format json
 plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 ```
@@ -33,6 +33,6 @@ The core `ir.query` method operates on projected IR using a pinned `snapshot` (c
 | `shell-without-guard` | Same Policy inspection restricted to the caller's known shell-tool set; report tools with no `ask` or `deny` rule. |
 | `write-with-web` | `{"snapshot":"latest","select":{"kind":"Blueprint","where":[{"path":"web","op":"equals","value":"on"}]}}`, intersected with the caller's known mutating tools. |
 | `domain-members` | `{"snapshot":"latest","select":{"kind":"Blueprint"}}`, reading each Blueprint's projected `domains`. |
-| `secret-tools-by-role`, `unused-classes`, `secret-and-network`, `effects-by-role`, `required-levels`, `reach-secret` | No complete IR equivalent—these require ontology classes, effect taxonomy, or tool-level requirements omitted from IR. Use the ontology query surface. |
+| `secret-tools-by-role`, `unused-classes`, `secret-and-network`, `effects-by-role`, `required-levels`, `reach-secret` | No complete IR equivalent: these require ontology classes, effect taxonomy, or tool-level requirements omitted from IR. Use the ontology query surface instead. |
 
-Named query files live in `queries/` with expected fixtures under `corpus/queries/<name>/`.
+Named query files live in `plugness-onto/queries/` with expected fixtures under `plugness-onto/corpus/queries/<name>/`.

@@ -2,17 +2,17 @@
 
 > Languages: **English** | [한국어](../ko/guide.md) | [简体中文](../zh-CN/guide.md)
 
-The ontology frontend (`plugness-frontend-onto`) reads project-local Turtle files without network access. The entry file is `plugness.onto.ttl`; additional Turtle files live under `.plugness/onto/`.
+The ontology frontend (`plugness-frontend-onto`) reads project-local Turtle files offline without network access. The entry file is `plugness.onto.ttl`, and additional Turtle files live under `.plugness/onto/`.
 
 ## Level 0 — Start from a Preset or Verified Conversion
 
-```powershell
+```sh
 plugness init --frontend onto --preset code-worker
 plugness pack lock
 plugness validate
 ```
 
-Alternatively, convert any validated YAML project via `plugness convert --to onto --out ontology-copy`.
+You can also convert any validated YAML project with `plugness convert --to onto --out ontology-copy`.
 
 Minimal declaration:
 
@@ -44,7 +44,7 @@ ex:block-curl a plg:Rule ;
     plg:reason "Network access is not part of this task." .
 ```
 
-- Ordered collections use RDF lists `( ... )`; sets use repeated predicates (e.g., repeated `plg:uses` on Blueprint).
+- Ordered collections use RDF lists `( ... )`; sets use repeated predicates (for example, repeated `plg:uses` on a Blueprint).
 - Class-level rules expand deterministically over the Blueprint's actual tools and never grant new tools.
 
 ## Level 2 — Local Imports & Invariants
@@ -57,13 +57,13 @@ Register local Turtle imports in `.plugness/onto/catalog.xml`:
 </catalog>
 ```
 
-Targets must stay inside the project root; unmapped imports, remote targets, entities, and DOCTYPE declarations are rejected. Enable shipped invariants explicitly on `Project` via `plg:enableInvariant` (e.g., `https://plugness.dev/onto/invariant/secret-no-web`).
+Catalog targets must stay inside the project root; unmapped imports, remote targets, XML entities, and DOCTYPE declarations are rejected. Enable shipped invariants explicitly on `Project` via `plg:enableInvariant` (for example, `https://plugness.dev/onto/invariant/secret-no-web`).
 
 ## Level 3 — Connectors, Freeze & Conversion
 
 Connector tools are typed `plg:ConnectorTool`, attached via `plg:hasTool`, referenced via `plg:uses`, and projected as `<connector>.<tool>` in IR.
 
-```powershell
+```sh
 plugness freeze
 plugness golden verify sha256:<golden-id>
 plugness convert --to yaml --out yaml-copy

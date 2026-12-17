@@ -1,17 +1,31 @@
-# Plugness ontology frontend
+# `plugness-onto/` Assets and Tools
 
-This frontend implements the ontology FEP executable and its pure graph,
-inference, projection, shape and grounding crates (`onto-*`, `plugness-frontend-onto`
-in [`crates/`](../crates/), built by the root Cargo workspace). It reads project-local Turtle
-and local import catalogs, expands embedded profiles, and produces the shared IR.
-Remote fetching is not part of compilation.
+This directory holds the built-in inference rules, read-only SPARQL audit queries, optional invariants, test corpora, fuzz targets, and helper scripts for the `plugness-onto` Ontology frontend.
 
-Build with `cargo build --locked --offline -p plugness-frontend-onto`.
-For the complete bundle and verification commands see [M3 CI](../ci/M3.md).
+- **Rust crates (`onto-*`, `plugness-frontend-onto`)**: [`../crates/`](../crates/)
+- **Vocabulary & SHACL shapes**: [`../spec/onto/`](../spec/onto/)
+- **Conformance scenarios**: [`../conformance/onto/`](../conformance/onto/)
+- **User guides**: [English](../docs/en/guide.md) | [한국어](../docs/ko/guide.md) | [简体中文](../docs/zh-CN/guide.md)
+- **Repository overview**: [`../README.md`](../README.md)
 
-Start with the [user guide](../docs/user/ontology.md). The [parity notes](docs/parity.md)
-describe notation differences, export guarantees and current optional FEP methods.
-Completion evidence and remaining external verdicts are kept in the
-[current closure ledger](../tracking/WBS-CLOSURE.md).
+## Contents
 
-The authoring tool and query methods are implemented. Shipped vocabulary (five modules), structural shape data and audit/invariant data are versioned under [`spec/onto/vocabulary/`](../spec/onto/vocabulary/) and [`spec/onto/shapes/`](../spec/onto/shapes/); scenarios are in [`conformance/onto/`](../conformance/onto/). Source edits after the last recorded run remain unverified; see tracking/WBS-SOURCE-ONLY-FRONTENDS-DOCS.md.
+| Path | Description |
+| --- | --- |
+| `contracts/` | Projection field tables and vocabulary mappings |
+| `rules/` | Fixed bounded inference rules (`plugness-rules.json`) |
+| `queries/` | Twelve built-in read-only SPARQL audit queries (`*.rq`) |
+| `invariants/` | Built-in optional invariants (`builtin.ttl`) |
+| `corpus/` | Valid/invalid Turtle inputs, query fixtures, and parity rows |
+| `scenarios/` | Ontology frontend scenarios |
+| `fuzz/` | Fuzz targets ([`fuzz/README.md`](fuzz/README.md)) |
+| `tools/` | Asset generation, schema export, and parity verification scripts |
+
+## Building and Testing
+
+From the repository root (after running `python assemble.py`):
+
+```sh
+cargo build --locked -p plugness-frontend-onto
+cargo test --release --locked --workspace --lib
+```

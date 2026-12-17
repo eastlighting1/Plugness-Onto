@@ -16,13 +16,13 @@
 
 标准宿主工具个体通过 `owl:imports <https://plugness.dev/onto/plg-tools>` 显式导入，并直接解析到内置模块。
 
-## 2. 固定推理规则 (`rules/plugness-rules.json`)
+## 2. 固定推理规则 (`plugness-onto/rules/plugness-rules.json`)
 
-- 包含 **27 条固定确定性规则**（`R1`–`R22b`），项目不可修改或关闭。
-- 涵盖子类/子属性闭包、工具类成员传播、沿 `plg:levelBelow` 增强强制级别，以及针对 Blueprint 实际使用工具的类级 Policy 规则落地。
+- 包含 **27 条固定规则**（`R1`–`R22b`），项目不可修改或关闭。
+- 涵盖子类/子属性闭包、工具类成员传播、沿 `plg:levelBelow` 增强强制级别，以及针对 Blueprint 实际使用工具的类级 Policy 规则展开（grounding）。
 - 每条推导三元组均记录规则 ID 与前提证据，可通过 `plugness-onto explain` 追溯。
 
-## 3. 可选内置不变量 (`invariants/builtin.ttl`)
+## 3. 可选内置不变量 (`plugness-onto/invariants/builtin.ttl`)
 
 在 `Project` 上通过 `plg:enableInvariant <IRI>` 显式启用（前缀 `inv: <https://plugness.dev/onto/invariant/>`）。未启用的不变量不会执行；已启用的不变量仅加强编译期诊断，不授予任何权限。
 

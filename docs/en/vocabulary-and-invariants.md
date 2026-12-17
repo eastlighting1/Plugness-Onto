@@ -2,7 +2,7 @@
 
 > Languages: **English** | [한국어](../ko/vocabulary-and-invariants.md) | [简体中文](../zh-CN/vocabulary-and-invariants.md)
 
-`plugness-onto` ships embedded RDF/OWL vocabulary modules, SHACL structural shapes, a fixed 27-rule inference profile, and 13 optional project invariants. None of these require network access.
+`plugness-onto` ships embedded RDF/OWL vocabulary modules, SHACL structural shapes, a fixed 27-rule inference profile, and 13 optional project invariants. Everything runs offline without network access.
 
 ## 1. Embedded Vocabulary Modules (`spec/onto/vocabulary/`)
 
@@ -16,15 +16,15 @@
 
 Standard host tool individuals are imported explicitly via `owl:imports <https://plugness.dev/onto/plg-tools>`, which resolves to an embedded module.
 
-## 2. Fixed Inference Profile (`rules/plugness-rules.json`)
+## 2. Fixed Inference Profile (`plugness-onto/rules/plugness-rules.json`)
 
 - Contains **27 fixed deterministic rules** (`R1`–`R22b`). Projects cannot modify or disable embedded inference rules.
-- Covers subclass/subproperty closure, tool-class membership propagation, enforcement level strengthening along `plg:levelBelow`, and deterministic class-level Policy rule grounding onto each Blueprint's actual tools.
+- Covers subclass/subproperty closure, tool-class membership propagation, enforcement-level strengthening along `plg:levelBelow`, and deterministic class-level Policy rule grounding onto each Blueprint's actual tools.
 - Every derived triple records its rule ID and premise evidence, inspectable via `plugness-onto explain`.
 
-## 3. Optional Built-In Invariants (`invariants/builtin.ttl`)
+## 3. Optional Built-In Invariants (`plugness-onto/invariants/builtin.ttl`)
 
-Enable any invariant explicitly on `Project` with `plg:enableInvariant <IRI>` (prefix `inv: <https://plugness.dev/onto/invariant/>`). Unused invariants do not execute; enabled invariants tighten compile diagnostics and never grant permissions.
+Enable any invariant explicitly on `Project` with `plg:enableInvariant <IRI>` (prefix `inv: <https://plugness.dev/onto/invariant/>`). Unused invariants never execute; enabled invariants tighten compile diagnostics and never grant permissions.
 
 | Invariant IRI | What It Checks |
 | --- | --- |

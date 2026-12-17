@@ -1,58 +1,63 @@
-# Ontology frontend user guide
+# Ontology Frontend User Guide
 
 > Languages: **English** ([docs/en/guide.md](docs/en/guide.md)) | [한국어](docs/ko/guide.md) | [简体中文](docs/zh-CN/guide.md)
 
-The ontology frontend is the actual `plugness-frontend-onto` FEP executable. Bundle it with the core, YAML frontend and a hash-verified `frontends.lock`. It reads Turtle locally; it does not fetch ontology documents from the network. The entry is `plugness.onto.ttl`; additional Turtle files live under `.plugness/onto/`.
+The ontology frontend runs as the `plugness-frontend-onto` FEP executable alongside the `plugness` core, the YAML frontend, and a hash-verified `frontends.lock`. It reads project-local Turtle files offline without network access. The entry file is `plugness.onto.ttl`, and additional Turtle files live under `.plugness/onto/`.
 
-## Level 0 — start from a preset or a verified conversion
+## Level 0 — Start from a Preset or Verified Conversion
 
-```powershell
+```sh
 plugness init --frontend onto --preset code-worker
 plugness pack lock
 plugness validate
 ```
 
-The ontology presets correspond to the same six reusable packs as YAML. Alternatively, in a validated YAML project run `plugness convert --to onto --out ontology-copy`; the core invokes the real ontology compiler to verify the result. This expanded form is also a useful field-by-field example.
+The ontology presets mirror the same reusable packs shipped with `plugness-iac`. You can also start from any validated YAML project by running `plugness convert --to onto --out ontology-copy`, which compiles the converted output with the ontology frontend to verify round-trip equivalence and gives you a field-by-field reference.
 
-A small resource declaration uses the core namespace:
+A minimal resource declaration uses the core namespace:
 
 ```turtle
 @prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix ex: <https://example.org/project#> .
+
 ex:default a plg:Domain .
-ex:demo a plg:Project ; plg:hasDomain ex:default .
+ex:demo a plg:Project ;
+    owl:imports <https://plugness.dev/onto/plg-tools> ;
+    plg:hasDomain ex:default .
 ```
 
-Resource names come from IRI local names and follow the same lowercase `Name` rules as YAML. `example.org` here identifies nodes; it is not fetched. Standard host tools are imported explicitly from `https://plugness.dev/onto/plg-tools`, which resolves to the embedded module.
+Resource names come from IRI local names and follow the same lowercase `Name` rules as YAML. IRIs such as `example.org` identify RDF nodes and are never fetched over the network. Standard host tools are imported explicitly from `https://plugness.dev/onto/plg-tools`, which resolves to the embedded module.
 
-## Level 1 — express a concrete Policy
+## Level 1 — Express a Concrete Policy
 
 ```turtle
 @prefix plg: <https://plugness.dev/onto/core#> .
 @prefix ex: <https://example.org/project#> .
-ex:no-curl a plg:Policy ; plg:rulesOrdered (ex:block-curl) .
+
+ex:no-curl a plg:Policy ; plg:rulesOrdered ( ex:block-curl ) .
 ex:block-curl a plg:Rule ;
-  plg:ruleId "block-curl" ;
-  plg:appliesTo plg:Bash ;
-  plg:match [ plg:argv ("curl" "**") ] ;
-  plg:decide plg:Deny ;
-  plg:reason "Network access is not part of this task." .
+    plg:ruleId "block-curl" ;
+    plg:appliesTo plg:Bash ;
+    plg:match [ plg:argv ( "curl" "**" ) ] ;
+    plg:decide plg:Deny ;
+    plg:reason "Network access is not part of this task." .
 ```
 
-Import the standard tool module and add the Policy IRI to the Blueprint's ordered `plg:policies` list, preserving its existing pack policies. An RDF list preserves author order. Unordered class rules are expanded over the Blueprint's actual tools and ordered by priority, strictness, specificity, rule IRI and tool name. A class rule does not grant new tools. Unknown or unsupported authority constructs fail rather than becoming guessed permissions.
+Import the standard tool module and add the Policy IRI to the Blueprint's ordered `plg:policies` list while keeping existing pack policies. RDF lists `( ... )` preserve author order. Unordered class rules expand deterministically over the Blueprint's actual tools—ordered by priority, strictness, specificity, rule IRI, and tool name—and never grant new tools. Unknown or unsupported authority constructs fail validation instead of turning into guessed permissions.
 
-```powershell
+```sh
 plugness validate
 plugness freeze
 ```
 
-Diagnostics identify the source location and RDF subject when available. A generated rule records its inference/grounding premises. The core still owns defaults, resource schemas, limits, semantic validation and final authority.
+Diagnostics report the source location and RDF subject when available, and generated rules record their inference and grounding premises. The core still owns defaults, resource schemas, limits, semantic validation, and final authority.
 
-## Level 2 — operating resources and local imports
+## Level 2 — Operating Resources & Local Imports
 
-Egress, Budget, Routes, Operations and Watch use the same IR fields and references as their YAML counterparts. Use a verified expanded export or the vocabulary mapping in `docs/design/SRS-Annexes/D2-ontology-frontend-specification.md` to choose exact predicates. Ordered collections use RDF lists; sets use repeated predicates. In particular, Blueprint tools use repeated `plg:uses`, not an RDF list.
+`Egress`, `Budget`, `Routes`, `Operations`, and `Watch` map to the same IR fields and references as their YAML counterparts. Inspect a verified expanded export or the embedded vocabulary modules under `spec/onto/vocabulary/` (summarized in [Vocabulary, Rules & Invariants](docs/en/vocabulary-and-invariants.md)) for exact predicates. Ordered collections use RDF lists; sets use repeated predicates (for example, Blueprint tools use repeated `plg:uses`, not an RDF list).
 
-Local imported ontologies are registered in `.plugness/onto/catalog.xml`:
+Register local imported ontologies in `.plugness/onto/catalog.xml`:
 
 ```xml
 <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
@@ -60,22 +65,22 @@ Local imported ontologies are registered in `.plugness/onto/catalog.xml`:
 </catalog>
 ```
 
-The target is relative to the catalog and must stay in the project. `owl:imports <https://example.org/team>` resolves through this mapping. Unmapped imports, remote file targets, entities and DOCTYPE declarations are rejected. The frontend records every source/catalog/pack input hash. Pack lock changes are performed by `plugness pack lock`.
+Catalog targets are relative to the catalog file and must stay inside the project root. `owl:imports <https://example.org/team>` resolves through this mapping; unmapped imports, remote targets, XML entities, and DOCTYPE declarations are rejected. The frontend hashes every source, catalog, and pack input, while `plugness pack lock` manages lock updates.
 
-An enabled invariant can tighten a configuration check. It cannot relax a built-in shape, grant a tool or override core enforcement. Shipped invariant IRIs use `https://plugness.dev/onto/invariant/<name>` and are enabled through Project `plg:enableInvariant`; an unused invariant does not execute. Query/report facilities have separate milestone acceptance and are not authority checks.
+Enabling an invariant tightens compile-time checks without relaxing built-in SHACL shapes, granting tools, or overriding core enforcement. Shipped invariant IRIs use `https://plugness.dev/onto/invariant/<name>` and are turned on via `Project`'s `plg:enableInvariant`; unused invariants never execute. Query and reporting surfaces are read-only inspection tools rather than authority checks (see [Read-Only Audit Queries](docs/en/audit-queries.md)).
 
-## Level 3 — connectors and implementation extensions
+## Level 3 — Connectors & Implementation Extensions
 
-Connector tools are named RDF nodes typed `plg:ConnectorTool`, attached with `plg:hasTool`. A Blueprint references the same node through `plg:uses`. Their projected names are `<connector>.<tool>`, with configuration and credential references governed by the same core schema as YAML. Extensions and backend services require actual core admission and runtime availability; ontology declarations are configuration, not executable hooks.
+Declare Connector tools as named RDF nodes typed `plg:ConnectorTool`, attach them with `plg:hasTool`, and reference them from a Blueprint with `plg:uses`. They project as `<connector>.<tool>` in IR and follow the same core schema and `secret://` credential reference rules as YAML. Extensions and backend services still require core admission and runtime availability; ontology declarations describe configuration rather than executable hooks.
 
-The default security posture stays deny/web-off, with writes restricted to the Workcell where the selected preset permits them. Adding class facts or inference rules does not raise host capabilities. Required unavailable enforcement is rejected, and doctor/probe results distinguish declared and measured capabilities.
+The default security posture remains deny/web-off, with writes scoped to the Workcell when the chosen preset permits them. Adding class facts or inference rules never raises host capabilities: required but unavailable enforcement fails validation, and `doctor --probe` distinguishes declared settings from measured host capabilities.
 
-## Portable images and conversion
+## Portable Images & Conversion
 
-```powershell
+```sh
 plugness freeze
 plugness golden verify sha256:<golden-id>
 plugness convert --to yaml --out yaml-copy
 ```
 
-The golden image includes resolved IR and the exact embedded profile bytes corresponding to the pack hashes. Verification returns `0` for equal resources and `10` for source drift. Conversion goes through IR and the destination exporter, writes expanded concrete resources, then recompiles the result. `roundtrip_verified` is the completion signal; exported text alone is not parity evidence. The Windows integration runner `tools/product-tests/m3-product-parity.ps1` exercises both genuine products, image verification and source-drift detection with captured command results.
+A golden image embeds the resolved IR together with the exact profile bytes matching the recorded pack hashes. `golden verify` exits `0` when resources match and `10` on source drift. Conversion runs through canonical IR and the destination exporter, writes expanded concrete resources, and recompiles the result before reporting `roundtrip_verified` (see [Authoring Parity & IR Effects](docs/en/parity.md)).

@@ -1,36 +1,25 @@
-# Authoring parity and IR effects
+# Authoring Parity and IR Effects
 
-Both frontends target the same fifteen resource kinds and the same core schema.
-Snapshot equality compares normalized resource meaning; frontend identity,
-source hashes and origin positions remain separate provenance.
+Both frontends target the same 15 resource kinds and the same core schema. Snapshot equality compares normalized resource meaning; frontend identity, source hashes, and origin positions stay in separate provenance metadata.
 
-| Authoring facility | Equivalent IR effect |
+| Authoring Facility | Equivalent IR Effect |
 | --- | --- |
-| YAML packs / ontology profiles | Expanded resource specifications. Pack/profile source hashes remain inputs and lock entries. |
-| YAML kind directories and `include` / Turtle `plg:include` and local imports | Additional source graphs/documents; import layout is not an IR resource field. |
-| YAML `$append` and `$prepend` / ontology layer merge modes | Ordered arrays after layering. Ordinary scalar replacement and map merge preserve the same resource values. |
-| YAML `rules` shorthand / explicit ontology properties | Fence, required capability, Brief, tools and output-check fields of the ordinary resources. |
-| Ontology classes and bounded inference | Explicit resource types, tool memberships and property assertions before projection. The core does not run an ontology reasoner. |
-| Ontology class-target Policy rules | Grounded, ordered per-tool Policy rules. Generated rule identities and derivation origins are retained; no class target reaches the core. |
-| Ontology invariants and shapes | Compile diagnostics, without adding hidden enforcement to a session. A successful shape check is not evidence of host control. |
-| Ontology query authoring | Bounded read-only query/explain inspection is implemented; unsupported algebra is rejected and session authority is unchanged. |
-| `--set` | Typed overrides applied after authoring expansion. Golden execution rejects overrides because the admitted frozen configuration must remain fixed. |
+| YAML packs / ontology profiles | Expanded resource specifications. Pack and profile source hashes remain inputs and lock entries. |
+| YAML kind directories & `include` / Turtle `plg:include` & local imports | Additional source documents or graphs; import layout is not an IR resource field. |
+| YAML `$append` & `$prepend` / ontology layer merge modes | Ordered arrays after layering. Scalar replacement and map merge produce the same resource values. |
+| YAML `rules:` shorthand / explicit ontology properties | Ordinary Fence, required capability, Brief, tools, and Output Check fields. |
+| Ontology classes & bounded inference | Explicit resource types, tool memberships, and property assertions before projection. The core does not run an ontology reasoner. |
+| Ontology class-target Policy rules | Grounded, ordered per-tool Policy rules with retained rule IDs and derivation origins; no class target reaches the core. |
+| Ontology invariants & shapes | Compile-time diagnostics only; they do not add hidden session enforcement or prove host controls. |
+| Ontology query authoring | Bounded read-only `query`/`explain` inspection; unsupported algebra is rejected and session authority is unchanged. |
+| `--set` | Typed overrides applied after authoring expansion. Golden execution rejects overrides so frozen configurations remain immutable. |
 
-Export produces expanded resources. It deliberately loses comments, authoring
-profiles, class definitions and import organization as executable structure;
-origin comments retain useful attribution. Compiling the exported files must
-return the same normalized snapshot. Export refuses a document it cannot
-represent faithfully rather than silently dropping a value.
+## Export & Round-Trip Guarantees
 
-YAML omission of `default_domain` retains the single-domain authoring default. For valid IR with that field absent, YAML export writes `default_domain: null`, an authoring-only explicit absence marker. Compilation removes it before IR emission and does not derive a default, preserving headless-deny semantics. Ontology represents the same absence by omitting `plg:defaultDomain`.
+`export` writes expanded concrete resources. It intentionally drops comments, authoring profiles, class hierarchies, and import layout as executable structure while keeping attribution in origin comments. Recompiling the exported files must return the same normalized snapshot ID, and `export` refuses any document it cannot represent faithfully rather than silently dropping a value.
 
-Both FEPs implement `init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate` and `explain` in addition to detection/compilation; ontology also supports bounded query inspection. Clients still negotiate the actual executable's capabilities. Migration of the current version is an empty plan; unsupported target versions are rejected. Ejection returns files for review, and the core owns writes. Ontology shipped vocabulary and structural shapes remain embedded and cannot be deactivated by project data.
+In YAML, omitting `default_domain` keeps the single-domain authoring default. When exporting valid IR with `default_domain` absent, YAML export writes `default_domain: null`—an authoring-only absence marker that compilation strips before IR emission without deriving a default, preserving headless-deny semantics. Ontology expresses the same absence by omitting `plg:defaultDomain`.
 
-The normative D2 field table supplies 272 mapping rows. Additive fields present
-in the embedded core schema use D2 T2 lower-camel naming; tests must cover those
-fields as well. Recursive Condition and JSON Schema values are handled by their
-explicit encodings rather than an unbounded recursive vocabulary traversal.
+Both FEPs implement `init`, `export`, `packs.list`, `packs.show`, `packs.eject`, `schema`, `fmt`, `migrate`, and `explain` alongside `handshake`/`detect`/`compile`; the ontology frontend also supports bounded `query`. Clients negotiate capabilities against the actual executable. Migrating the current version yields an empty plan, and unsupported target versions are rejected. Pack ejection returns files for review while the core owns all writes. Embedded ontology vocabulary and structural shapes cannot be deactivated by project data.
 
-Use the executable parity corpus and its result logs for coverage claims. A
-successful seven-preset or fifteen-kind round trip alone does not establish every
-field, every invalid constraint, the full catalogue, or later runtime behavior.
+The normative field mapping covers 272 rows, and additive fields in the embedded core schema use lower-camel naming. Recursive Condition and JSON Schema values use explicit encodings rather than unbounded vocabulary traversal. Use the executable parity corpus and its result logs when evaluating coverage: a passing seven-preset or fifteen-kind round trip alone does not establish every field, invalid constraint, or runtime behavior.
