@@ -1,6 +1,33 @@
-# Plugness Ontology Frontend (`plugness-onto`)
+<h1 align="center">Plugness Onto</h1>
 
-> Languages: **English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>An ontology frontend for Plugness with Turtle, SHACL validation, and bounded inference.</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-onto/"><img src="https://img.shields.io/pypi/v/plugness-onto" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-onto"><img src="https://img.shields.io/npm/v/plugness-onto" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-RDF_OWL-0F766E" alt="RDF/OWL">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#why-use-the-ontology-frontend">Why Use the Ontology Frontend?</a> |
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#documentation">Documentation</a> |
+  <a href="#fep-capabilities--repository-assets">FEP Capabilities &amp; Repository Assets</a> |
+  <a href="#build--test">Build &amp; Test</a>
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.zh-CN.md">简体中文</a>
+</p>
 
 `plugness-onto` is the RDF/OWL ontology configuration frontend for Plugness. It parses project-local Turtle files and local import catalogs into an RDF graph, validates SHACL shapes, applies a fixed bounded inference profile and class-level policy grounding, and emits the shared canonical Intermediate Representation (IR) consumed by the `plugness` core.
 

@@ -1,6 +1,33 @@
-# Plugness 온톨로지 프런트엔드 (`plugness-onto`)
+<h1 align="center">Plugness Onto</h1>
 
-> 언어 : [English](README.md) | **한국어** | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>Turtle, SHACL 검증, 제한된 추론을 지원하는 Plugness 온톨로지 프런트엔드</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-onto/"><img src="https://img.shields.io/pypi/v/plugness-onto" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-onto"><img src="https://img.shields.io/npm/v/plugness-onto" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-RDF_OWL-0F766E" alt="RDF/OWL">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#온톨로지-프런트엔드를-선택하는-이유">온톨로지 프런트엔드를 선택하는 이유</a> |
+  <a href="#빠른-시작">빠른 시작</a> |
+  <a href="#문서-안내">문서 안내</a> |
+  <a href="#fep-기능-및-저장소-자산">FEP 기능 및 저장소 자산</a> |
+  <a href="#빌드-및-테스트">빌드 및 테스트</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.md">English</a> · <strong>한국어</strong> · <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.zh-CN.md">简体中文</a>
+</p>
 
 `plugness-onto`는 Plugness용 RDF/OWL 온톨로지 설정 프런트엔드입니다. 프로젝트 내부의 Turtle 파일과 로컬 import 카탈로그를 RDF 그래프로 파싱하고, SHACL 형태 검증과 고정 제한 추론, 클래스 수준 정책 전개를 거쳐 `plugness` 코어가 사용하는 공통 정규 IR을 생성합니다.
 

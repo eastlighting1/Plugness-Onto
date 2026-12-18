@@ -1,6 +1,33 @@
-# Plugness 本体前端 (`plugness-onto`)
+<h1 align="center">Plugness Onto</h1>
 
-> 语言: [English](README.md) | [한국어](README.ko.md) | **简体中文**
+<p align="center">
+  <strong>Plugness 本体前端，支持 Turtle、SHACL 验证与有限推理</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-onto/"><img src="https://img.shields.io/pypi/v/plugness-onto" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-onto"><img src="https://img.shields.io/npm/v/plugness-onto" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-RDF_OWL-0F766E" alt="RDF/OWL">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-Onto/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#为何选择本体前端">为何选择本体前端？</a> |
+  <a href="#快速开始">快速开始</a> |
+  <a href="#文档导航">文档导航</a> |
+  <a href="#fep-能力与仓库资产">FEP 能力与仓库资产</a> |
+  <a href="#构建与测试">构建与测试</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.md">English</a> · <a href="https://github.com/eastlighting1/Plugness-Onto/blob/main/README.ko.md">한국어</a> · <strong>简体中文</strong>
+</p>
 
 `plugness-onto` 是 Plugness 的 RDF/OWL 本体配置前端。它将项目本地的 Turtle 文件与本地导入目录解析为 RDF 图，执行 SHACL 形状校验、固定有界推理与类级策略展开，并输出供 `plugness` 核心消费的统一规范中间表示（IR）。
 
