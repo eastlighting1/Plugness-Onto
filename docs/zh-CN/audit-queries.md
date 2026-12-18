@@ -9,6 +9,8 @@ plugness-onto query --name delegation-reach --format json
 plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 ```
 
+Python 与 npm 包不会把 `plugness-onto` 加入 `PATH`，因此无法通过 `uv run plugness-onto` 或 `npx plugness-onto` 运行。请使用 [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)，或直接运行包内文件：Python 为 `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe`，npm 为 `node_modules\plugness-onto\bin\plugness-onto.exe`。
+
 ## 图范围、资源限制与只读安全
 
 审计查询在不修改配置、不访问网络的前提下对项目图进行只读检查：
@@ -28,9 +30,11 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 参数通过类型化 RDF 绑定传入，绝不进行字符串拼接：
 
 ```sh
-plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
-plugness-onto query --name domain-members --param '?label="text"'
+plugness-onto query --name delegation-reach --param '?from=<https://example.org/pack#lead>'
+plugness-onto query --sparql 'SELECT ?rule ?id WHERE { ?rule plg:ruleId ?id }' --param '?id="block-curl"'
 ```
+
+变量名必须是查询所选取的变量（`delegation-reach` 为 `?from` 与 `?to`）。资源写成 `<IRI>`，字面量用双引号包裹。
 
 查询结果按 N-Triples 确定性平局规则排序，`GROUP_CONCAT` 成员在聚合前也会先完成排序。
 

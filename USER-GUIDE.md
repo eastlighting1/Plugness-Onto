@@ -26,7 +26,8 @@ To author a minimal project by hand, declare a Domain and Project using the core
 ex:default a plg:Domain .
 ex:demo a plg:Project ;
     owl:imports <https://plugness.dev/onto/plg-tools> ;
-    plg:hasDomain ex:default .
+    plg:hasDomain ex:default ;
+    plg:use ( <plugness:pack/starter@1> ) .
 ```
 
 Resource names come from IRI local names and follow the same lowercase `Name` rules as YAML. IRIs such as `example.org` identify RDF nodes and are never fetched over the network. Standard host tools are imported explicitly from `https://plugness.dev/onto/plg-tools`, which resolves to the embedded module.

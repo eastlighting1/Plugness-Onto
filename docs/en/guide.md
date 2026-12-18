@@ -24,7 +24,8 @@ You can also start from any validated YAML project by running `plugness convert 
 ex:default a plg:Domain .
 ex:demo a plg:Project ;
     owl:imports <https://plugness.dev/onto/plg-tools> ;
-    plg:hasDomain ex:default .
+    plg:hasDomain ex:default ;
+    plg:use ( <plugness:pack/starter@1> ) .
 ```
 
 Resource names come from IRI local names and follow the same lowercase `Name` rules as YAML. Standard host tools resolve offline from the embedded `https://plugness.dev/onto/plg-tools` module.

@@ -24,7 +24,8 @@ plugness validate
 ex:default a plg:Domain .
 ex:demo a plg:Project ;
     owl:imports <https://plugness.dev/onto/plg-tools> ;
-    plg:hasDomain ex:default .
+    plg:hasDomain ex:default ;
+    plg:use ( <plugness:pack/starter@1> ) .
 ```
 
 资源名称取自 IRI 本地名并遵循与 YAML 相同的小写 `Name` 规则。标准宿主工具从内置模块 `https://plugness.dev/onto/plg-tools` 离线解析。

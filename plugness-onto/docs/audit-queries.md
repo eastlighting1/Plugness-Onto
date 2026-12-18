@@ -7,6 +7,8 @@ plugness-onto query --name delegation-reach --format json
 plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 ```
 
+Python and npm packages do not put `plugness-onto` on `PATH`, so `uv run plugness-onto` and `npx plugness-onto` do not find it. Use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases), or call the file that the package installed: `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe` (Python) or `node_modules\plugness-onto\bin\plugness-onto.exe` (npm).
+
 ## Graphs, Limits & Safety
 
 Audit queries inspect your project graph without mutating configuration or touching the network:
@@ -27,9 +29,11 @@ Audit queries inspect your project graph without mutating configuration or touch
 Pass typed RDF parameters with `--param`—values bind as RDF terms rather than string interpolation:
 
 ```sh
-plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
-plugness-onto query --name domain-members --param '?label="text"'
+plugness-onto query --name delegation-reach --param '?from=<https://example.org/pack#lead>'
+plugness-onto query --sparql 'SELECT ?rule ?id WHERE { ?rule plg:ruleId ?id }' --param '?id="block-curl"'
 ```
+
+The variable name must be one that the query selects (`?from` and `?to` in `delegation-reach`). Pass a resource as `<IRI>` and a literal in double quotes.
 
 Queries without `ORDER BY` are ordered deterministically by N-Triples values in variable order, and explicit `ORDER BY` uses the same tie-break. `GROUP_CONCAT` members are sorted before aggregation. JSON, CSV, TSV, and table outputs are all read-only.
 

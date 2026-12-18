@@ -9,6 +9,8 @@ plugness-onto query --name delegation-reach --format json
 plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 ```
 
+Python and npm packages do not put `plugness-onto` on `PATH`, so `uv run plugness-onto` and `npx plugness-onto` do not find it. Use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases), or call the file that the package installed: `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe` (Python) or `node_modules\plugness-onto\bin\plugness-onto.exe` (npm).
+
 ## Graphs, Limits & Safety
 
 Audit queries inspect your project graph without modifying configuration or opening network connections:
@@ -28,9 +30,11 @@ Audit queries inspect your project graph without modifying configuration or open
 Supply typed RDF parameters with `--param` rather than string interpolation:
 
 ```sh
-plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
-plugness-onto query --name domain-members --param '?label="text"'
+plugness-onto query --name delegation-reach --param '?from=<https://example.org/pack#lead>'
+plugness-onto query --sparql 'SELECT ?rule ?id WHERE { ?rule plg:ruleId ?id }' --param '?id="block-curl"'
 ```
+
+The variable name must be one that the query selects (`?from` and `?to` in `delegation-reach`). Pass a resource as `<IRI>` and a literal in double quotes.
 
 Results are deterministically ordered with N-Triples tie-breaks, and `GROUP_CONCAT` members are sorted before aggregation.
 

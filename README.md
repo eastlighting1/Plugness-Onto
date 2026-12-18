@@ -30,7 +30,7 @@ Prebuilt packages require **Windows x64** with **Python 3.11+** or **Node.js 20+
 | Turtle + JSON IR | `uv add "plugness-core[onto]"` | `npm i plugness-core plugness-onto` |
 | Turtle + YAML + JSON IR (for conversion) | `uv add plugness` | `npm i plugness` |
 
-For the standalone `plugness-onto` command, use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases). For project-local installs, prefix commands below with `uv run` or `npx`:
+For project-local installs, prefix the `plugness` commands below with `uv run` or `npx`. Python and npm packages do not put `plugness-onto` on `PATH`, so `uv run plugness-onto` and `npx plugness-onto` do not find it. Use the [Windows ZIP](https://github.com/eastlighting1/Plugness/releases), or call the file that the package installed: `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe` (Python) or `node_modules\plugness-onto\bin\plugness-onto.exe` (npm).
 
 ```sh
 # 1. Initialize an ontology project from a preset and lock packs

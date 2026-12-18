@@ -30,7 +30,7 @@ flowchart LR
 | Turtle + JSON IR | `uv add "plugness-core[onto]"` | `npm i plugness-core plugness-onto` |
 | Turtle + YAML + JSON IR（支持双向转换） | `uv add plugness` | `npm i plugness` |
 
-如需独立命令行 `plugness-onto`，请下载 [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)。项目本地安装后，请在以下命令前加上 `uv run` 或 `npx`：
+项目本地安装后，请在以下 `plugness` 命令前加上 `uv run` 或 `npx`。Python 与 npm 包不会把 `plugness-onto` 加入 `PATH`，因此无法通过 `uv run plugness-onto` 或 `npx plugness-onto` 运行。请使用 [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)，或直接运行包内文件：Python 为 `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe`，npm 为 `node_modules\plugness-onto\bin\plugness-onto.exe`。
 
 ```sh
 # 1. 使用预设初始化本体项目并锁定 Pack 哈希

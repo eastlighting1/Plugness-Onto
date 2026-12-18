@@ -24,7 +24,8 @@ plugness validate
 ex:default a plg:Domain .
 ex:demo a plg:Project ;
     owl:imports <https://plugness.dev/onto/plg-tools> ;
-    plg:hasDomain ex:default .
+    plg:hasDomain ex:default ;
+    plg:use ( <plugness:pack/starter@1> ) .
 ```
 
 리소스 이름은 IRI 끝부분에서 자동으로 도출되며 YAML과 같은 소문자 `Name` 규칙을 따릅니다. 표준 호스트 도구는 바이너리에 내장된 `https://plugness.dev/onto/plg-tools` 모듈에서 오프라인으로 불러옵니다.

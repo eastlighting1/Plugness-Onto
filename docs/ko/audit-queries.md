@@ -9,6 +9,8 @@ plugness-onto query --name delegation-reach --format json
 plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 ```
 
+Python·npm 패키지는 `plugness-onto`를 `PATH`에 등록하지 않으므로 `uv run plugness-onto`나 `npx plugness-onto`로는 실행되지 않습니다. [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)을 쓰거나 패키지가 설치한 파일을 직접 실행하세요. Python은 `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe`, npm은 `node_modules\plugness-onto\bin\plugness-onto.exe`에 있습니다.
+
 ## 그래프 범위, 제한 및 안전 보장
 
 감사 질의는 설정을 변경하거나 네트워크를 열지 않고 프로젝트 그래프를 읽기 전용으로 검사합니다.
@@ -28,9 +30,11 @@ plugness-onto query --sparql "SELECT ?b WHERE {?b a plg:Blueprint}" --limit 100
 파라미터는 문자열 보간 대신 타입이 지정된 RDF 바인딩으로 전달합니다.
 
 ```sh
-plugness-onto query --name delegation-reach --param '?bp=<https://example.org/acme#coder>'
-plugness-onto query --name domain-members --param '?label="text"'
+plugness-onto query --name delegation-reach --param '?from=<https://example.org/pack#lead>'
+plugness-onto query --sparql 'SELECT ?rule ?id WHERE { ?rule plg:ruleId ?id }' --param '?id="block-curl"'
 ```
+
+변수 이름은 질의가 조회하는 이름이어야 합니다(`delegation-reach`는 `?from`과 `?to`). 리소스는 `<IRI>`로, 문자열은 큰따옴표로 감싸 넘깁니다.
 
 결과는 N-Triples 기준의 일정한 동률 정렬 규칙으로 정렬되며 `GROUP_CONCAT` 항목도 집계 전에 정렬됩니다.
 

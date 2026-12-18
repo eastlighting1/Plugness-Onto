@@ -30,7 +30,7 @@ flowchart LR
 | Turtle + JSON IR | `uv add "plugness-core[onto]"` | `npm i plugness-core plugness-onto` |
 | Turtle + YAML + JSON IR (상호 변환 포함) | `uv add plugness` | `npm i plugness` |
 
-독립 명령 `plugness-onto`는 [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)에 포함됩니다. 프로젝트 로컬로 설치했다면 아래 명령 앞에 `uv run` 또는 `npx`를 붙여 실행하세요.
+프로젝트 로컬로 설치했다면 아래 `plugness` 명령 앞에 `uv run` 또는 `npx`를 붙여 실행하세요. Python·npm 패키지는 `plugness-onto`를 `PATH`에 등록하지 않으므로 `uv run plugness-onto`나 `npx plugness-onto`로는 실행되지 않습니다. [Windows ZIP](https://github.com/eastlighting1/Plugness/releases)을 쓰거나 패키지가 설치한 파일을 직접 실행하세요. Python은 `.venv\Lib\site-packages\plugness\bin\plugness-onto.exe`, npm은 `node_modules\plugness-onto\bin\plugness-onto.exe`에 있습니다.
 
 ```sh
 # 1. 프리셋으로 온톨로지 프로젝트 초기화 및 팩 해시 고정
