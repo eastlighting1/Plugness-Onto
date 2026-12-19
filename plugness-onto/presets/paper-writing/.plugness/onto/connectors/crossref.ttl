@@ -1,0 +1,49 @@
+# Crossref is a public index of scholarly works. It needs no API key.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:crossref a plg:Connector ;
+    plg:connectorType "http" ;
+    plg:baseUrl "https://api.crossref.org" ;
+    plg:timeout "20s" ;
+    plg:hasTool tool:crossref.search_works, tool:crossref.get_work .
+
+tool:crossref.search_works a plg:ConnectorTool ;
+    plg:connectorToolName "search_works" ;
+    plg:toolDescription "Search scholarly works by keyword." ;
+    plg:toolMethod "GET" ;
+    plg:toolPath "/works" ;
+    plg:toolParam
+        [ plg:paramName "query" ; plg:paramValue "{query}" ],
+        [ plg:paramName "rows" ; plg:paramValue "10" ],
+        [ plg:paramName "select" ; plg:paramValue "DOI,title,author,issued,container-title" ] ;
+    plg:toolInput '''{
+      "type": "object",
+      "properties": {
+        "query": {"type": "string"}
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:toolReturns "message" ;
+    plg:toolMaxBytes 262144 .
+
+tool:crossref.get_work a plg:ConnectorTool ;
+    plg:connectorToolName "get_work" ;
+    plg:toolDescription "Look up one work. Write the DOI as doi:10.1000/182." ;
+    plg:toolMethod "GET" ;
+    plg:toolPath "/works" ;
+    plg:toolParam
+        [ plg:paramName "filter" ; plg:paramValue "{doi}" ],
+        [ plg:paramName "select" ; plg:paramValue "title,author,issued,container-title,volume,issue,page,abstract" ] ;
+    plg:toolInput '''{
+      "type": "object",
+      "properties": {
+        "doi": {"type": "string", "pattern": "^doi:10[.][0-9]+/[^,]+$"}
+      },
+      "required": ["doi"],
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:toolReturns "message" ;
+    plg:toolMaxBytes 65536 .

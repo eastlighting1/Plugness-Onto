@@ -1,0 +1,8 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# The Project has its own namespace, so it may share its name with a Blueprint.
+@prefix project: <https://example.org/project#> .
+
+project:my-app a plg:Project ;
+    owl:imports <https://plugness.dev/onto/plg-tools> ;
+    plg:use ( <plugness:pack/starter@1> ) .   # model classes fast, standard and deep

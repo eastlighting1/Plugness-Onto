@@ -1,0 +1,8 @@
+# EDIT: point this at your own documents, then run `plugness knowledge build company-notes`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:company-notes a plg:Knowledge ;
+    plg:source [ plg:sourceId "notes" ; plg:sourcePath "docs/market/**/*.md" ] ;
+    plg:chunkingStrategy "headings" ;
+    plg:chunkingMaxLines 80 .

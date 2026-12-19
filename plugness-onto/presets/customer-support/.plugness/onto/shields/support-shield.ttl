@@ -1,0 +1,10 @@
+# EDIT: add personal data that a reply must never contain. shield-basic covers card numbers.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:support-shield a plg:Shield ;
+    plg:piiPattern [
+        plg:patternId "mobile-phone" ;
+        plg:label "Mobile phone number" ;
+        plg:regex "01[016789]-?[0-9]{3,4}-?[0-9]{4}"
+    ] .

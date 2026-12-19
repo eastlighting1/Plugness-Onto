@@ -1,0 +1,27 @@
+# Pairs each claim of the report with its source.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:report-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["file", "claims", "estimates"],
+      "properties": {
+        "file": {"type": "string"},
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text", "source"],
+            "properties": {
+              "text": {"type": "string"},
+              "source": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "estimates": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

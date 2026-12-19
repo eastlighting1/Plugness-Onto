@@ -1,0 +1,29 @@
+# EDIT: set the address, paths and fields of your order API. It is read-only here.
+# The environment variable ORDERS_API holds the API token.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:orders a plg:Connector ;
+    plg:connectorType "http" ;
+    plg:baseUrl "https://orders.example.com" ;
+    plg:authScheme "bearer" ;
+    plg:authSecret "secret://orders_api" ;
+    plg:timeout "10s" ;
+    plg:hasTool tool:orders.get_order .
+
+tool:orders.get_order a plg:ConnectorTool ;
+    plg:connectorToolName "get_order" ;
+    plg:toolDescription "Read the status of one order." ;
+    plg:toolMethod "GET" ;
+    plg:toolPath "/v1/orders/{order_id}" ;
+    plg:toolInput '''{
+      "type": "object",
+      "properties": {
+        "order_id": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$"}
+      },
+      "required": ["order_id"],
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:toolReturns "order_id", "status", "items", "shipping" ;
+    plg:toolMaxBytes 16384 .

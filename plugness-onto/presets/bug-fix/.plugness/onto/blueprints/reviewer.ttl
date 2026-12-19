@@ -1,0 +1,18 @@
+# Reviews the diff on its own and reports problems instead of fixing them.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:reviewer a plg:Blueprint ;
+    plg:purpose "Review the fix against the issue and the tests." ;
+    plg:class "deep" ;
+    plg:uses plg:Read ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/bug-fix" ;
+    plg:policies ( ex:reviewer-policy ) ;
+    plg:check ex:review-check ;
+    plg:instructions """Compare each file in shared/bug-fix/default/agents/implementer/ with the original in the project.
+Check that the change fixes the cause and not only the symptom.
+Give evidence for each finding. List what you could not check.
+""" .

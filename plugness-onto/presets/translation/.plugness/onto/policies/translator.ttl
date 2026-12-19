@@ -1,0 +1,11 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/translator#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:translator-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:read-files rule:write-translation rule:search-glossary ) .
+
+rule:read-files        a plg:Rule ; plg:ruleId "read-files"        ; plg:appliesTo plg:Read                       ; plg:decide plg:Allow .
+rule:write-translation a plg:Rule ; plg:ruleId "write-translation" ; plg:appliesTo plg:Write                      ; plg:decide plg:Allow .   # the Fence allows the Workcell and its shared folder
+rule:search-glossary   a plg:Rule ; plg:ruleId "search-glossary"   ; plg:appliesTo tool:plugness_knowledge_search ; plg:decide plg:Allow .

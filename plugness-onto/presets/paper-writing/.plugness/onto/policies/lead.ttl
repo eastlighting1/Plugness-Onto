@@ -1,0 +1,15 @@
+# Without these rules the delegation tools are denied like any other call.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/lead#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:lead-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:read-files rule:delegate rule:check-status rule:collect rule:accept rule:request-changes ) .
+
+rule:read-files      a plg:Rule ; plg:ruleId "read-files"      ; plg:appliesTo plg:Read                      ; plg:decide plg:Allow .
+rule:delegate        a plg:Rule ; plg:ruleId "delegate"        ; plg:appliesTo tool:plugness_delegate        ; plg:decide plg:Allow .
+rule:check-status    a plg:Rule ; plg:ruleId "check-status"    ; plg:appliesTo tool:plugness_status          ; plg:decide plg:Allow .
+rule:collect         a plg:Rule ; plg:ruleId "collect"         ; plg:appliesTo tool:plugness_collect         ; plg:decide plg:Allow .
+rule:accept          a plg:Rule ; plg:ruleId "accept"          ; plg:appliesTo tool:plugness_accept          ; plg:decide plg:Allow .
+rule:request-changes a plg:Rule ; plg:ruleId "request-changes" ; plg:appliesTo tool:plugness_request_changes ; plg:decide plg:Allow .

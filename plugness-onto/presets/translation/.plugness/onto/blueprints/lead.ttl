@@ -1,0 +1,29 @@
+# Splits the document and accepts the results. Reads, but never translates.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:lead a plg:Blueprint ;
+    plg:purpose "Plan the translation, delegate each stage and accept the results." ;
+    plg:class "standard" ;
+    plg:uses plg:Read ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/translation" ;
+    plg:policies ( ex:lead-policy ) ;
+    plg:instructions """Run the stages in this order with plugness_delegate:
+1. blueprint translator, task_type translate, once for each chapter of a long document
+2. blueprint reviewer, task_type review
+3. blueprint translator, task_type revise, if the review found a problem
+A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+Leave out scope. Accept a stage when its check passed, then start the next one.
+""" ;
+    plg:delegate [
+        plg:delegateTo ex:translator ;
+        plg:delegateTaskType "translate", "revise" ;
+        plg:delegateTool plg:Read, plg:Write
+    ], [
+        plg:delegateTo ex:reviewer ;
+        plg:delegateTaskType "review" ;
+        plg:delegateTool plg:Read
+    ] .

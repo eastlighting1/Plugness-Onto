@@ -1,0 +1,6 @@
+# EDIT: list the folders that a fix may change. A diff that touches other files is blocked.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:code-shield a plg:Shield ;
+    plg:outputAllowedPath "src/**" .

@@ -1,0 +1,20 @@
+# EDIT: set `run` to the test command of your project. Plugness runs it, not the Agent.
+# List the program in check-executables.lock first: see "Test program for bug-fix" in the preset guide.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:fix-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["cause", "summary"],
+      "properties": {
+        "cause": {"type": "string"},
+        "summary": {"type": "string"}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:checkCommands ( [
+        plg:commandId "tests" ;
+        plg:commandRun ( "python" "-m" "unittest" "discover" "-s" "tests" ) ;
+        plg:commandTimeout "5m"
+    ] ) .

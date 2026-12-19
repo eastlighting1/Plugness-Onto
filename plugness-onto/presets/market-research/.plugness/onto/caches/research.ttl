@@ -1,0 +1,7 @@
+# Reuses the result of an identical research task instead of running it again.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:research-cache a plg:Cache ;
+    plg:cacheTaskType "research" ;
+    plg:ttl "1d" .

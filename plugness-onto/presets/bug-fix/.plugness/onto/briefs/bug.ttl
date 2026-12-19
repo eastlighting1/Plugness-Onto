@@ -1,0 +1,12 @@
+# The form that a task file fills in with `from: bug`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:bug a plg:Brief ;
+    plg:briefRequired "task_id", "goal", "base_commit", "done_criteria", "issue", "reproduce" ;
+    plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ] ;
+    plg:briefTemplate """Goal: {{goal}}
+Issue: {{issue}}
+How to reproduce: {{reproduce}}
+Base: {{base_commit}}
+Done when: {{#each done_criteria}}{{this}}; {{/each}}""" .

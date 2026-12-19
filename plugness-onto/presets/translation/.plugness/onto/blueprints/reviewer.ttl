@@ -1,0 +1,19 @@
+# Compares the translation with the source. Reports problems instead of fixing them.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:reviewer a plg:Blueprint ;
+    plg:purpose "Find omissions, wrong meanings and wrong terms in the translation." ;
+    plg:class "deep" ;
+    plg:uses plg:Read ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:knowledge ex:glossary ;
+    plg:sharedPath "shared/translation" ;
+    plg:policies ( ex:reviewer-policy ) ;
+    plg:check ex:review-check ;
+    plg:instructions """Read the translation in shared/translation/default/agents/translator/.
+Compare the source and the translation section by section.
+Check numbers, names and glossary terms. List the sections that you did not compare.
+""" .

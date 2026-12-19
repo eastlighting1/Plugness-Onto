@@ -4,6 +4,7 @@ pub mod loader;
 pub mod operations;
 pub mod profiles;
 pub mod protocol;
+pub mod task_presets;
 
 pub mod provenance;
 

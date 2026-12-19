@@ -1,0 +1,11 @@
+# EDIT: add the journals and archives of your field.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:scholarly-net a plg:Egress ;
+    plg:allowHost
+        "api.crossref.org",   # used by the crossref Connector
+        "arxiv.org",
+        "*.arxiv.org",
+        "doi.org" ;
+    plg:allowPort 443 .

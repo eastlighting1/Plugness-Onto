@@ -1,0 +1,19 @@
+# The only role that writes files. It stays offline and works from the notes.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:writer a plg:Blueprint ;
+    plg:purpose "Write and revise the manuscript." ;
+    plg:class "deep" ;
+    plg:uses plg:Read, plg:Write ;
+    plg:fenceFs "workcell" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:knowledge ex:my-sources ;
+    plg:sharedPath "shared/paper" ;
+    plg:policies ( ex:writer-policy ) ;
+    plg:check ex:draft-check ;
+    plg:instructions """Write the manuscript from the shared notes (notes/log.md) and the indexed sources only.
+Cite a source for every claim that is not your own. Never invent a citation.
+Save the same text in your own shared folder: the reviewer and a later revision read it there.
+""" .

@@ -1,0 +1,50 @@
+# EDIT: set the address, paths and fields of your help desk API.
+# The environment variable HELPDESK_API holds the API token.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:helpdesk a plg:Connector ;
+    plg:connectorType "http" ;
+    plg:baseUrl "https://helpdesk.example.com" ;
+    plg:authScheme "bearer" ;
+    plg:authSecret "secret://helpdesk_api" ;
+    plg:timeout "10s" ;
+    plg:hasTool tool:helpdesk.get_ticket, tool:helpdesk.send_reply .
+
+tool:helpdesk.get_ticket a plg:ConnectorTool ;
+    plg:connectorToolName "get_ticket" ;
+    plg:toolDescription "Read one support ticket." ;
+    plg:toolMethod "GET" ;
+    plg:toolPath "/v1/tickets/{ticket_id}" ;
+    plg:toolInput '''{
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$"}
+      },
+      "required": ["ticket_id"],
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:toolReturns "ticket_id", "message_id", "subject", "body", "order_id" ;
+    plg:toolMaxBytes 32768 .
+
+tool:helpdesk.send_reply a plg:ConnectorTool ;
+    plg:connectorToolName "send_reply" ;
+    plg:toolDescription "Send a reply to one customer message. A person approves it first." ;
+    plg:toolMethod "POST" ;
+    plg:toolPath "/v1/tickets/{ticket_id}/replies" ;
+    plg:toolInput '''{
+      "type": "object",
+      "properties": {
+        "ticket_id": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$"},
+        "message_id": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$"},
+        "body": {"type": "string"}
+      },
+      "required": ["ticket_id", "message_id", "body"],
+      "additionalProperties": false
+    }'''^^plg:JsonText ;
+    plg:toolReturns "reply_id", "status" ;
+    plg:toolMaxBytes 8192 ;
+    plg:toolWrite true ;
+    plg:idempotencyKey "message_id" ;   # one reply for each customer message
+    plg:statusPath "/v1/messages/{message_id}/reply" .

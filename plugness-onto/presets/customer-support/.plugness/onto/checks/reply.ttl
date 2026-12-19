@@ -1,0 +1,16 @@
+# Shows what the reply is based on and whether a person has to take over.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:reply-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["ticket_id", "reply", "sources", "needs_person"],
+      "properties": {
+        "ticket_id": {"type": "string"},
+        "reply": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string"}},
+        "needs_person": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

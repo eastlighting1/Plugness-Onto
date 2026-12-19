@@ -1,0 +1,13 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/researcher#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:researcher-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:search-papers rule:look-up-doi rule:open-page rule:search-my-sources rule:add-note ) .
+
+rule:search-papers     a plg:Rule ; plg:ruleId "search-papers"     ; plg:appliesTo tool:crossref.search_works     ; plg:decide plg:Allow .
+rule:look-up-doi       a plg:Rule ; plg:ruleId "look-up-doi"       ; plg:appliesTo tool:crossref.get_work         ; plg:decide plg:Allow .
+rule:open-page         a plg:Rule ; plg:ruleId "open-page"         ; plg:appliesTo tool:WebFetch                  ; plg:decide plg:Allow .
+rule:search-my-sources a plg:Rule ; plg:ruleId "search-my-sources" ; plg:appliesTo tool:plugness_knowledge_search ; plg:decide plg:Allow .
+rule:add-note          a plg:Rule ; plg:ruleId "add-note"          ; plg:appliesTo tool:plugness_note_append      ; plg:decide plg:Allow .

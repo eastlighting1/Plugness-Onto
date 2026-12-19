@@ -1,0 +1,19 @@
+# Writes the report from the notes. It cannot query the database.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:writer a plg:Blueprint ;
+    plg:purpose "Write the report from the recorded figures." ;
+    plg:class "standard" ;
+    plg:uses plg:Read, plg:Write ;
+    plg:fenceFs "workcell" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/analysis" ;
+    plg:policies ( ex:writer-policy ) ;
+    plg:shield "shield-basic", ex:privacy-shield ;
+    plg:check ex:report-check ;
+    plg:instructions """Use only figures from the shared notes (notes/log.md), and name the period of each one.
+Keep facts and interpretation apart. State the limits of the data.
+Save the same text in your own shared folder, where a later revision starts.
+""" .

@@ -1,0 +1,25 @@
+# Pairs each claim of the draft with its source.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:draft-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["file", "claims"],
+      "properties": {
+        "file": {"type": "string"},
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "source"],
+            "properties": {
+              "text": {"type": "string"},
+              "source": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

@@ -1,0 +1,14 @@
+# Marks text in web results that reads like an instruction to the Agent.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:web-shield a plg:Shield ;
+    plg:onFlag "mark" ;
+    plg:inputMaxBytes 524288 ;
+    plg:inputAllowedMime "application/json", "text/html", "text/markdown", "text/plain" ;
+    plg:inputPattern [
+        plg:patternId "embedded-instruction" ;
+        plg:regex "[Ii]gnore (all|any|previous|the above)|[Yy]ou must now" ;
+        plg:patternAction "flag" ;
+        plg:appliesToSource "retrieval", "tool_result"
+    ] .

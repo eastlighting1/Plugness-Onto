@@ -1,0 +1,27 @@
+# An empty list is an answer; a missing list is not.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:review-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["verdict", "findings", "unchecked_items"],
+      "properties": {
+        "verdict": {"type": "string", "enum": ["approve", "request_changes"]},
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["problem", "evidence", "blocking"],
+            "properties": {
+              "problem": {"type": "string"},
+              "evidence": {"type": "string"},
+              "blocking": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "unchecked_items": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

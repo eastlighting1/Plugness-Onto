@@ -981,6 +981,9 @@ mod audit_tests {
 
 /// Shared neutral preset definitions generate equivalent authoring files.
 pub fn preset(preset: &str, root: &str) -> Result<Value, Error> {
+    if let Some(files) = crate::task_presets::init(preset, root) {
+        return Ok(files);
+    }
     let files =
         iac_packs::presentation::init(preset, root).map_err(|e| error(e.code, e.message))?;
     let mut result = Vec::new();

@@ -1,0 +1,12 @@
+# The form that a task file fills in with `from: document`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:document a plg:Brief ;
+    plg:briefRequired "task_id", "goal", "base_commit", "done_criteria", "source_file", "target_language", "audience" ;
+    plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ] ;
+    plg:briefTemplate """Goal: {{goal}}
+Source file: {{source_file}}
+Target language: {{target_language}}
+Audience and tone: {{audience}}
+Done when: {{#each done_criteria}}{{this}}; {{/each}}""" .

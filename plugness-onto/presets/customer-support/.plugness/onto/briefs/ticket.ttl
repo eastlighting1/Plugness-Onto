@@ -1,0 +1,10 @@
+# The form that a task file fills in with `from: ticket`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:ticket a plg:Brief ;
+    plg:briefRequired "task_id", "goal", "base_commit", "done_criteria", "ticket_id" ;
+    plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ] ;
+    plg:briefTemplate """Goal: {{goal}}
+Ticket: {{ticket_id}}
+Done when: {{#each done_criteria}}{{this}}; {{/each}}""" .

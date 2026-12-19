@@ -1,0 +1,22 @@
+# The only role that reaches the database, and only through the fixed queries.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:analyst a plg:Blueprint ;
+    plg:purpose "Answer the question with figures from the database." ;
+    plg:class "deep" ;
+    plg:uses tool:sales-db.sales_by_category, tool:sales-db.sales_by_month ;
+    plg:secrets [ plg:forConnector ex:sales-db ; plg:secretRef "secret://sales_db" ] ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/analysis" ;
+    plg:sharedNotes "log.md" ;
+    plg:policies ( ex:analyst-policy ) ;
+    plg:shield "shield-basic", ex:privacy-shield ;
+    plg:check ex:analysis-check ;
+    plg:instructions """Use the query tools only. Say so when they cannot answer the question.
+Append each figure to the notes with the query and the period behind it.
+Never record data about a single person.
+""" .

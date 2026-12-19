@@ -1,0 +1,11 @@
+# The first matching rule wins, so the deny comes first.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/reviewer#> .
+
+ex:reviewer-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:no-env-files rule:read-files ) .
+
+rule:no-env-files a plg:Rule ; plg:ruleId "no-env-files" ; plg:appliesTo plg:Read ; plg:decide plg:Deny ;
+    plg:match [ plg:path [ plg:globs ( "**/.env" "**/.env.*" ) ] ] .
+rule:read-files   a plg:Rule ; plg:ruleId "read-files"   ; plg:appliesTo plg:Read ; plg:decide plg:Allow .

@@ -1,0 +1,22 @@
+# Checks citations against Crossref. Reports problems instead of fixing them.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:reviewer a plg:Blueprint ;
+    plg:purpose "Check the citations and the argument of a draft." ;
+    plg:class "deep" ;
+    plg:uses plg:Read, tool:crossref.get_work ;
+    plg:web "on" ;
+    plg:egress ex:scholarly-net ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "egress" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/paper" ;
+    plg:policies ( ex:reviewer-policy ) ;
+    plg:shield ex:web-shield ;
+    plg:check ex:review-check ;
+    plg:instructions """Read the draft in shared/paper/default/agents/writer/.
+Look up every cited DOI and compare the record with the claim that cites it.
+Report unsupported claims and weak arguments. List what you could not check.
+""" .

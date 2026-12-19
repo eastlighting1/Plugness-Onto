@@ -1,0 +1,5 @@
+# Tools that the plg-tools module does not declare. Connector tools are in connectors/.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+tool:plugness_knowledge_search a plg:Tool .

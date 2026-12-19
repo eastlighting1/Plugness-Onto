@@ -1,0 +1,9 @@
+# EDIT: use the same hosts as the Connectors. No other address can be reached.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:support-net a plg:Egress ;
+    plg:allowHost
+        "helpdesk.example.com",
+        "orders.example.com" ;
+    plg:allowPort 443 .

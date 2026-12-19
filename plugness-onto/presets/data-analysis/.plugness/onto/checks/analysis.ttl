@@ -1,0 +1,27 @@
+# Each figure names the query and the period that it came from.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:analysis-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["figures", "limits"],
+      "properties": {
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "query", "period"],
+            "properties": {
+              "name": {"type": "string"},
+              "value": {"type": "string"},
+              "query": {"type": "string"},
+              "period": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "limits": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

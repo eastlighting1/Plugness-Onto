@@ -1,0 +1,14 @@
+# EDIT: add the identifiers that your data holds. A result that contains one is blocked.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:privacy-shield a plg:Shield ;
+    plg:piiPattern [
+        plg:patternId "email" ;
+        plg:label "Email address" ;
+        plg:regex "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+[.][A-Za-z.]{2,}"
+    ], [
+        plg:patternId "mobile-phone" ;
+        plg:label "Mobile phone number" ;
+        plg:regex "01[016789]-?[0-9]{3,4}-?[0-9]{4}"
+    ] .

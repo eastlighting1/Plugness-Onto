@@ -1,0 +1,30 @@
+# Splits the question by company or topic and accepts the results. Never browses.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:lead a plg:Blueprint ;
+    plg:purpose "Plan the research, delegate each topic and accept the results." ;
+    plg:class "deep" ;
+    plg:uses plg:Read ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/market" ;
+    plg:policies ( ex:lead-policy ) ;
+    plg:instructions """Run the stages in this order with plugness_delegate:
+1. blueprint scout, task_type research, once for each company or topic
+2. blueprint writer, task_type report
+3. blueprint writer, task_type revise, if a claim has no source
+A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+Leave out scope. Accept a stage when its check passed, then start the next one.
+""" ;
+    plg:delegate [
+        plg:delegateTo ex:scout ;
+        plg:delegateTaskType "research" ;
+        plg:delegateTool tool:WebFetch
+    ], [
+        plg:delegateTo ex:writer ;
+        plg:delegateTaskType "report", "revise" ;
+        plg:delegateTool plg:Read, plg:Write
+    ] .

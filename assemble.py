@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
             subprocess.run(["git", "init", "-q", src], check=True)
             fetch(src, name, rev)
         archive = Path(tmp) / "source.zip"
-        paths = (["Cargo.toml", "crates", "vendor", "spec/ir", "spec/api", "hosts", "ci/notices", "bindings/python", "examples/direct-ir"]
+        paths = (["Cargo.toml", "crates", "vendor", "spec/ir", "spec/api", "hosts", "ci/notices", "bindings/python", "examples/direct-ir", "docs/user"]
                  if name == "Plugness" else ["crates", "plugness-iac"])
         subprocess.run(["git", "-C", src, "archive", "--format=zip", "-o", archive,
                         rev, *paths], check=True)

@@ -1,0 +1,8 @@
+# EDIT: point this at your help documents, then run `plugness knowledge build help-center`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:help-center a plg:Knowledge ;
+    plg:source [ plg:sourceId "articles" ; plg:sourcePath "help/**/*.md" ] ;
+    plg:chunkingStrategy "headings" ;
+    plg:chunkingMaxLines 60 .

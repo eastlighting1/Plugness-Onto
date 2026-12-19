@@ -1,0 +1,13 @@
+# The form that a task file fills in with `from: market`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:market a plg:Brief ;
+    plg:briefRequired "task_id", "goal", "base_commit", "done_criteria", "question", "companies", "period" ;
+    plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ],
+        [ plg:varName "companies" ; plg:varType "list" ] ;
+    plg:briefTemplate """Goal: {{goal}}
+Question: {{question}}
+Companies or topics: {{#each companies}}{{this}}; {{/each}}
+Period: {{period}}
+Done when: {{#each done_criteria}}{{this}}; {{/each}}""" .

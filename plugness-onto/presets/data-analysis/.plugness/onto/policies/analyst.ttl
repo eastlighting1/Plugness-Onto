@@ -1,0 +1,11 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/analyst#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:analyst-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:query-months rule:query-categories rule:add-note ) .
+
+rule:query-months     a plg:Rule ; plg:ruleId "query-months"     ; plg:appliesTo tool:sales-db.sales_by_month    ; plg:decide plg:Allow .
+rule:query-categories a plg:Rule ; plg:ruleId "query-categories" ; plg:appliesTo tool:sales-db.sales_by_category ; plg:decide plg:Allow .
+rule:add-note         a plg:Rule ; plg:ruleId "add-note"         ; plg:appliesTo tool:plugness_note_append       ; plg:decide plg:Allow .

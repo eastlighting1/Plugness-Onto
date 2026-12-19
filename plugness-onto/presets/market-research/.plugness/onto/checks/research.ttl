@@ -1,0 +1,26 @@
+# Every finding needs a link and a date, and the search must say what it did not find.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:research-check a plg:Check ;
+    plg:checkSchema '''{
+      "type": "object",
+      "required": ["findings", "gaps"],
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "link", "published"],
+            "properties": {
+              "text": {"type": "string"},
+              "link": {"type": "string", "pattern": "^https://"},
+              "published": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "gaps": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }'''^^plg:JsonText .

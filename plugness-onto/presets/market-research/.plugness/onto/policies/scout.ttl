@@ -1,0 +1,11 @@
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/scout#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:scout-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:open-page rule:search-documents rule:add-note ) .
+
+rule:open-page        a plg:Rule ; plg:ruleId "open-page"        ; plg:appliesTo tool:WebFetch                  ; plg:decide plg:Allow .
+rule:search-documents a plg:Rule ; plg:ruleId "search-documents" ; plg:appliesTo tool:plugness_knowledge_search ; plg:decide plg:Allow .
+rule:add-note         a plg:Rule ; plg:ruleId "add-note"         ; plg:appliesTo tool:plugness_note_append      ; plg:decide plg:Allow .

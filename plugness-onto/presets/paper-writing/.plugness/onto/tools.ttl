@@ -1,0 +1,12 @@
+# Tools that the plg-tools module does not declare. Connector tools are in connectors/.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+tool:WebFetch a plg:Tool .
+tool:plugness_accept a plg:Tool .
+tool:plugness_collect a plg:Tool .
+tool:plugness_delegate a plg:Tool .
+tool:plugness_knowledge_search a plg:Tool .
+tool:plugness_note_append a plg:Tool .
+tool:plugness_request_changes a plg:Tool .
+tool:plugness_status a plg:Tool .

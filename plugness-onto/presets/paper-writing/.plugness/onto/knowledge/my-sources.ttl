@@ -1,0 +1,8 @@
+# EDIT: point this at your own notes, then run `plugness knowledge build my-sources`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:my-sources a plg:Knowledge ;
+    plg:source [ plg:sourceId "notes" ; plg:sourcePath "sources/**/*.md" ] ;
+    plg:chunkingStrategy "headings" ;
+    plg:chunkingMaxLines 80 .

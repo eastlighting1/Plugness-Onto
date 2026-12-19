@@ -1,0 +1,12 @@
+# The form that a task file fills in with `from: analysis`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:analysis a plg:Brief ;
+    plg:briefRequired "task_id", "goal", "base_commit", "done_criteria", "question", "period", "audience" ;
+    plg:briefType [ plg:varName "done_criteria" ; plg:varType "list" ] ;
+    plg:briefTemplate """Goal: {{goal}}
+Question: {{question}}
+Period: {{period}}
+Audience: {{audience}}
+Done when: {{#each done_criteria}}{{this}}; {{/each}}""" .

@@ -1,0 +1,13 @@
+# A reply waits for `plugness approve` before it is sent.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix rule: <https://example.org/my-app/rule/product#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:product-policy a plg:Policy ;
+    plg:rulesOrdered ( rule:read-ticket rule:search-help rule:send-reply ) .
+
+rule:read-ticket a plg:Rule ; plg:ruleId "read-ticket" ; plg:appliesTo tool:helpdesk.get_ticket       ; plg:decide plg:Allow .
+rule:search-help a plg:Rule ; plg:ruleId "search-help" ; plg:appliesTo tool:plugness_knowledge_search ; plg:decide plg:Allow .
+rule:send-reply  a plg:Rule ; plg:ruleId "send-reply"  ; plg:appliesTo tool:helpdesk.send_reply       ; plg:decide plg:Ask ;
+    plg:reason "A person approves every reply." .

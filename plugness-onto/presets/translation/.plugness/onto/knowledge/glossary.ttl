@@ -1,0 +1,8 @@
+# EDIT: point this at your glossary and style guide, then run `plugness knowledge build glossary`.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:glossary a plg:Knowledge ;
+    plg:source [ plg:sourceId "terms" ; plg:sourcePath "glossary/**/*.md" ] ;
+    plg:chunkingStrategy "headings" ;
+    plg:chunkingMaxLines 40 .

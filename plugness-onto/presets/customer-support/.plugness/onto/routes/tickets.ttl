@@ -1,0 +1,17 @@
+# EDIT: add the words that your customers use. An unmatched request waits for a person.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:tickets a plg:Routes ;
+    plg:intentTaskType [ plg:taskType "order" ; plg:taskBlueprint ex:order-support ],
+        [ plg:taskType "product" ; plg:taskBlueprint ex:product-support ] ;
+    plg:intentKeywords ( [
+        plg:keywordId "order-words" ;
+        plg:keywordAny "delivery", "order", "refund", "shipping" ;
+        plg:keywordBlueprint ex:order-support
+    ] [
+        plg:keywordId "product-words" ;
+        plg:keywordAny "how do i", "how to", "manual", "setup" ;
+        plg:keywordBlueprint ex:product-support
+    ] ) ;
+    plg:intentOnNoMatch "human_review" .

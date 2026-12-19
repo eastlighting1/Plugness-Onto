@@ -1,0 +1,10 @@
+# EDIT: list the company, news and filing sites that the research may open.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:market-net a plg:Egress ;
+    plg:allowHost
+        "www.sec.gov",   # company filings
+        "data.worldbank.org",   # economic indicators
+        "*.example.com" ;   # replace with the sites of the companies
+    plg:allowPort 443 .

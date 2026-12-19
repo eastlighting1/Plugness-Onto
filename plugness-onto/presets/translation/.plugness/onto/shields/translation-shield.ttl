@@ -1,0 +1,6 @@
+# EDIT: set the folder for translations. A change to any other file is blocked.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+
+ex:translation-shield a plg:Shield ;
+    plg:outputAllowedPath "translations/**" .

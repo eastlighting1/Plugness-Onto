@@ -152,6 +152,96 @@ fn six_presets_real_process_yaml_onto_yaml_preserve_snapshot() {
         );
     }
 }
+/// A call without a matching rule is denied, so a Blueprint that delegates needs rules for it.
+fn delegation_is_allowed(preset: &str, ir: &Value) {
+    let resources = ir["resources"].as_array().unwrap();
+    for lead in resources.iter().filter(|r| {
+        r["kind"] == "Blueprint"
+            && r["spec"]["delegate"]
+                .as_array()
+                .is_some_and(|d| !d.is_empty())
+    }) {
+        let policies = lead["spec"]["policy"].as_array().unwrap();
+        for tool in [
+            "plugness_delegate",
+            "plugness_collect",
+            "plugness_accept",
+            "plugness_request_changes",
+        ] {
+            let allowed = resources.iter().any(|r| {
+                r["kind"] == "Policy"
+                    && policies.contains(&r["name"])
+                    && r["spec"]["rules"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|rule| rule["tool"] == tool && rule["decide"] == "allow")
+            });
+            assert!(allowed, "{preset}: {} cannot call {tool}", lead["name"]);
+        }
+    }
+}
+/// Codex sends a Check schema to the model as a strict output schema: every object must be closed
+/// and must require each of its properties, or the provider rejects the turn.
+fn check_schemas_are_strict(preset: &str, ir: &Value) {
+    fn strict(schema: &Value) -> bool {
+        let closed = match schema["properties"].as_object() {
+            Some(properties) => {
+                let required = schema["required"].as_array();
+                schema["additionalProperties"] == false
+                    && properties
+                        .keys()
+                        .all(|key| required.is_some_and(|r| r.iter().any(|v| v == key.as_str())))
+                    && properties.values().all(strict)
+            }
+            None => schema["type"] != "object",
+        };
+        closed && (schema["items"].is_null() || strict(&schema["items"]))
+    }
+    for check in ir["resources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|r| r["kind"] == "Check")
+    {
+        assert!(
+            strict(&check["spec"]["schema"]),
+            "{preset}: {} is not strict",
+            check["name"]
+        );
+    }
+}
+#[test]
+fn authored_task_presets_compile_to_the_yaml_snapshot() {
+    let onto = Path::new(env!("CARGO_BIN_EXE_plugness-frontend-onto"));
+    let yaml = onto.parent().unwrap().join(format!(
+        "plugness-frontend-yaml{}",
+        std::env::consts::EXE_SUFFIX
+    ));
+    for (preset, project) in [
+        ("paper-writing", "my-paper"),
+        ("paper-writing", "lead"), // also the name of a Blueprint in the preset
+        ("market-research", "my-market"),
+        ("bug-fix", "my-code"),
+        ("data-analysis", "my-data"),
+        ("translation", "my-translation"),
+        ("customer-support", "my-support"),
+    ] {
+        let f = Fixture::new();
+        let mut ids = Vec::new();
+        for (side, exe) in [("yaml", yaml.as_path()), ("onto", onto)] {
+            f.dir(side);
+            let root = f.dir(&format!("{side}/{project}"));
+            let plan = call(exe, &root, "init", json!({"preset":preset}));
+            files(&root, &plan);
+            let ir = compile(exe, &root);
+            delegation_is_allowed(preset, &ir);
+            check_schemas_are_strict(preset, &ir);
+            ids.push(plugness_ir::snapshot::candidate(&ir).unwrap().id);
+        }
+        assert_eq!(ids[0], ids[1], "{preset} in {project}");
+    }
+}
 #[test]
 fn all_fifteen_kinds_cross_real_frontend_boundaries() {
     let onto = Path::new(env!("CARGO_BIN_EXE_plugness-frontend-onto"));
@@ -183,14 +273,17 @@ fn user_guides_two_file_starts_compile_as_written() {
         "plugness-frontend-yaml{}",
         std::env::consts::EXE_SUFFIX
     ));
+    // The core repository holds the guides. Here they are part of the SDK.
+    let repository = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let guides = [repository.join("docs/user"), repository.join(".sdk/docs/user")]
+        .into_iter()
+        .find(|directory| directory.join("ontology.md").is_file())
+        .expect("run assemble.py to fetch the user guides");
     let f = Fixture::new();
     let mut ids = Vec::new();
     for (name, exe) in [("yaml", yaml.as_path()), ("ontology", onto)] {
         let root = f.dir(name);
-        let guide = fs::read_to_string(
-            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../docs/user/{name}.md")),
-        )
-        .unwrap();
+        let guide = fs::read_to_string(guides.join(format!("{name}.md"))).unwrap();
         let mut count = 0;
         for part in guide.split("<!-- runnable: ").skip(1) {
             let (path, tail) = part.split_once(" -->").unwrap();

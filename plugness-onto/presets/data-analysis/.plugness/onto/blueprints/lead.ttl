@@ -1,0 +1,30 @@
+# Turns the question into an analysis and a report. Has no access to the database.
+@prefix plg: <https://plugness.dev/onto/core#> .
+@prefix ex: <https://example.org/my-app#> .
+@prefix tool: <https://example.org/my-app/tool#> .
+
+ex:lead a plg:Blueprint ;
+    plg:purpose "Plan the analysis, delegate each stage and accept the results." ;
+    plg:class "deep" ;
+    plg:uses plg:Read ;
+    plg:fenceFs "read_only" ;
+    plg:fenceNet "off" ;
+    plg:fenceShell "off" ;
+    plg:sharedPath "shared/analysis" ;
+    plg:policies ( ex:lead-policy ) ;
+    plg:instructions """Run the stages in this order with plugness_delegate:
+1. blueprint analyst, task_type analysis
+2. blueprint writer, task_type report
+3. blueprint writer, task_type revise, if a figure does not match the notes
+A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+Leave out scope. Accept a stage when its check passed, then start the next one.
+""" ;
+    plg:delegate [
+        plg:delegateTo ex:analyst ;
+        plg:delegateTaskType "analysis" ;
+        plg:delegateTool tool:sales-db.sales_by_category, tool:sales-db.sales_by_month
+    ], [
+        plg:delegateTo ex:writer ;
+        plg:delegateTaskType "report", "revise" ;
+        plg:delegateTool plg:Read, plg:Write
+    ] .
